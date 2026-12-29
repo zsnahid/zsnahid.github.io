@@ -15,7 +15,7 @@ export function readingTime(post: Post): string {
 	return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
-export const storyCount = (n: number) => `${n} ${n === 1 ? 'story' : 'stories'}`;
+export const articleCount = (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`;
 
 export const longDate = (date: Date) =>
 	date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });

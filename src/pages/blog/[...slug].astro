@@ -1,13 +1,13 @@
 ---
 import { render } from 'astro:content';
-import Story from '../../layouts/Story.astro';
+import Article from '../../layouts/Article.astro';
 import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
 	return posts.map((post, i) => ({
 		params: { slug: post.id },
-		// "Next" is the next older story, wrapping round to the newest.
+		// "Next" is the next older article, wrapping round to the newest.
 		props: { post, next: posts.length > 1 ? posts[(i + 1) % posts.length] : undefined },
 	}));
 }
@@ -16,6 +16,6 @@ const { post, next } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<Story post={post} next={next} headings={headings}>
+<Article post={post} next={next} headings={headings}>
 	<Content />
-</Story>
+</Article>

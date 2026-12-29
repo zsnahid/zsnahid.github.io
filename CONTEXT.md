@@ -38,10 +38,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is | File |
 | --- | --- | --- |
 | **Header** | The bar that stays at the top | `Header.astro` |
-| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on article pages, `Story.astro` |
+| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on article pages, `Article.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
 | **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge | `Page.astro` |
-| **Section** | A section heading with its content, such as "Recent Stories" | `Section.astro` |
+| **Section** | A section heading with its content, such as "Recent Articles" | `Section.astro` |
 | **Footer** | Everything from the footer wordmark down | `Footer.astro` |
 
 ## Parts
@@ -88,7 +88,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Metadata** | Date / category / reading time |
 | **Hero image** | The article's main picture, with an optional **caption** over it. The same picture is the thumbnail on an article card |
 | **Prose** | The article's own text, including its headings, code blocks and images |
-| **Share buttons** | The square buttons under "Share this story" |
+| **Share buttons** | The square buttons under "Share this article" |
 | **Article outline** | On desktop, the list of the article's main headings under the hero image. The **current section** is bold and blue, with a blue bar beside it |
 | **Next article** | The link to another article near the end |
 
@@ -100,7 +100,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Contact panel** | The tinted block holding the contact form |
 | **Field** | Any text box, dropdown or message box |
 | **Primary button** | Solid blue: Subscribe, Send message |
-| **Outline button** | Pill with a thin border: "View all", "All stories" |
+| **Outline button** | Pill with a thin border: "View all", "All articles" |
 | **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
 
 ## Colors
@@ -147,7 +147,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | What it means here |
 | --- | --- |
-| **Article** | A blog post. Most of the site's own text still says "story"; files and code say "post", "blog" or "story" |
+| **Article** | A blog post. Some files and code say "post" or "blog" |
 | **Frontmatter** | The settings between `---` lines at the top of a post: title, description, date, category and so on |
 | **Category** | Every article has exactly one. Defined in `src/lib/categories.ts` |
 | **Site details** | Title, tagline, author, social links and form addresses, all in `src/consts.ts` |

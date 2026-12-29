@@ -1,11 +1,11 @@
 import { type APIRequestContext, expect, type Locator, type Page, test } from '@playwright/test';
 import { CONTACT_FORM_ACTION } from '../src/consts';
 
-// Read real stories from the site so these tests don't depend on particular posts.
-async function newestStory(request: APIRequestContext) {
-	const stories: { title: string; url: string }[] = await (await request.get('/search.json')).json();
-	expect(stories.length).toBeGreaterThan(0);
-	return stories[0];
+// Read real articles from the site so these tests don't depend on particular posts.
+async function newestArticle(request: APIRequestContext) {
+	const articles: { title: string; url: string }[] = await (await request.get('/search.json')).json();
+	expect(articles.length).toBeGreaterThan(0);
+	return articles[0];
 }
 
 async function pagePaths(request: APIRequestContext) {
@@ -66,7 +66,7 @@ test.describe('search', () => {
 			await input.click();
 			await expect.poll(() => width(input)).toBeGreaterThan(closed + 80);
 			await input.fill('zzqxzzqx');
-			await expect(search.getByRole('status')).toContainText('No stories match');
+			await expect(search.getByRole('status')).toContainText('No articles match');
 			expect((await search.locator('.panel').boundingBox())!.x).toBeGreaterThanOrEqual(0);
 			expect(
 				await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
@@ -77,23 +77,23 @@ test.describe('search', () => {
 		});
 	}
 
-	test('finds a story and opens it with Enter', async ({ page, request }) => {
-		const story = await newestStory(request);
+	test('finds an article and opens it with Enter', async ({ page, request }) => {
+		const article = await newestArticle(request);
 		await page.goto('/');
 		const { input, results } = parts(page);
 		await input.click();
-		await input.fill(story.title);
-		await expect(results.first()).toContainText(story.title);
+		await input.fill(article.title);
+		await expect(results.first()).toContainText(article.title);
 		await page.keyboard.press('Enter');
-		await expect(page).toHaveURL(story.url);
+		await expect(page).toHaveURL(article.url);
 	});
 
 	test('Esc closes it from a result and keeps focus in the field', async ({ page, request }) => {
-		const story = await newestStory(request);
+		const article = await newestArticle(request);
 		await page.goto('/');
 		const { search, input, results } = parts(page);
 		await input.click();
-		await input.fill(story.title);
+		await input.fill(article.title);
 		await expect(results.first()).toBeVisible();
 		await page.keyboard.press('ArrowDown');
 		await expect(results.first()).toBeFocused();
@@ -175,7 +175,7 @@ test('unconnected contact form says nothing was sent', async ({ page }) => {
 
 test('reading progress bar follows the scroll', async ({ page, request }) => {
 	await page.setViewportSize({ width: 1440, height: 500 });
-	await page.goto((await newestStory(request)).url);
+	await page.goto((await newestArticle(request)).url);
 	const width = () =>
 		page.locator('[data-progress]').evaluate((bar) => bar.getBoundingClientRect().width);
 	expect(await width()).toBeLessThan(1);
@@ -184,8 +184,8 @@ test('reading progress bar follows the scroll', async ({ page, request }) => {
 });
 
 test('article outline links to each main heading and marks the current one', async ({ page, request }) => {
-	const stories: { url: string }[] = await (await request.get('/search.json')).json();
-	for (const { url } of stories) {
+	const articles: { url: string }[] = await (await request.get('/search.json')).json();
+	for (const { url } of articles) {
 		await page.goto(url);
 		const headings = page.locator('.prose h2[id]:not(#footnote-label)');
 		const links = page.getByRole('navigation', { name: 'In this article' }).getByRole('link');
@@ -293,7 +293,7 @@ test.describe('motion', () => {
 		expect(moving.filter((name) => name.includes('site-header'))).toEqual([]);
 	});
 
-	test('pointing at a date badge shows the year, and it still opens the story', async ({ page }) => {
+	test('pointing at a date badge shows the year, and it still opens the article', async ({ page }) => {
 		await page.goto('/blog/');
 		const card = page.locator('.card').first();
 		const url = await card.locator('h3 a').getAttribute('href');
@@ -306,14 +306,14 @@ test.describe('motion', () => {
 });
 
 test('long-form text keeps to its maximum width', async ({ page, request }) => {
-	const story = (await newestStory(request)).url;
-	for (const path of [story, '/legal/privacy-policy/']) {
+	const article = (await newestArticle(request)).url;
+	for (const path of [article, '/legal/privacy-policy/']) {
 		for (const width of [700, 1199, 1440]) {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto(path);
 			const text = await page.locator('.prose').boundingBox();
-			// In one column, a story fills the page between its margins
-			const max = path !== story ? 575 : width >= 1200 ? 650 : width - (width < 810 ? 32 : 96);
+			// In one column, an article fills the page between its margins
+			const max = path !== article ? 575 : width >= 1200 ? 650 : width - (width < 810 ? 32 : 96);
 			expect(text?.width, `${path} at ${width}px`).toBeLessThanOrEqual(max);
 		}
 	}
@@ -323,7 +323,7 @@ test('long card titles are cut off after two lines', async ({ page }) => {
 	await page.goto('/blog/');
 	const title = page.locator('.card h3').first();
 	await title.getByRole('link').evaluate((link) => {
-		link.textContent = 'A very long story title '.repeat(12);
+		link.textContent = 'A very long article title '.repeat(12);
 	});
 	const lines = await title.evaluate(
 		(heading) => heading.clientHeight / Number.parseFloat(getComputedStyle(heading).lineHeight),

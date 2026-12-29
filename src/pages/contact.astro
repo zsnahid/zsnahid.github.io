@@ -3,7 +3,7 @@ import image from '../assets/blog-placeholder-5.jpg';
 import Icon from '../components/Icon.astro';
 import Rail from '../components/Rail.astro';
 import Section from '../components/Section.astro';
-import StoryCard from '../components/StoryCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 import { CONTACT_FORM_ACTION } from '../consts';
 import Page from '../layouts/Page.astro';
 import { getPosts } from '../lib/posts';
@@ -59,8 +59,8 @@ const posts = (await getPosts()).slice(0, 3);
 		</form>
 	</section>
 
-	<Section title="Recent Stories">
-		<div class="stories">{posts.map((post) => <StoryCard post={post} />)}</div>
+	<Section title="Recent Articles">
+		<div class="articles">{posts.map((post) => <ArticleCard post={post} />)}</div>
 	</Section>
 </Page>
 

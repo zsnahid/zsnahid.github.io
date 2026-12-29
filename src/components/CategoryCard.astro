@@ -1,6 +1,6 @@
 ---
 import { CATEGORIES, type CategorySlug } from '../lib/categories';
-import { getPosts, storyCount } from '../lib/posts';
+import { getPosts, articleCount } from '../lib/posts';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -15,7 +15,7 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 <article class="reveal">
 	<div class="top">
 		<Icon name={icon} size={32} />
-		{showCount && <span class="count">{storyCount(count)}</span>}
+		{showCount && <span class="count">{articleCount(count)}</span>}
 	</div>
 	<h3><a href={`/categories/${slug}/`}>{name}</a></h3>
 	<p>{description}</p>

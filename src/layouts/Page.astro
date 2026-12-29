@@ -90,7 +90,7 @@ const isArticle = variant === 'article';
 	}
 
 	@media (width < 1200px) {
-		/* The story's title, photo and text interleave, so both columns dissolve into one. */
+		/* The article's title, photo and text interleave, so both columns dissolve into one. */
 		.article main {
 			display: flex;
 			flex-direction: column;
@@ -161,7 +161,7 @@ const isArticle = variant === 'article';
 				top: var(--page-top);
 			}
 		}
-		/* A story's photo and outline shrink to fit, so its rail can stay in place sooner. */
+		/* An article's photo and outline shrink to fit, so its rail can stay in place sooner. */
 		@media (540px <= height < 700px) {
 			.article .rail {
 				position: sticky;

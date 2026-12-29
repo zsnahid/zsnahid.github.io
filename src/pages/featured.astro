@@ -2,19 +2,19 @@
 import image from '../assets/blog-placeholder-2.jpg';
 import Rail from '../components/Rail.astro';
 import Section from '../components/Section.astro';
-import StoryCard from '../components/StoryCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 import Page from '../layouts/Page.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).filter((post) => post.data.featured);
 ---
 
-<Page title="Featured stories" description="The best of the blog, all in one place.">
+<Page title="Featured articles" description="The best of the blog, all in one place.">
 	<Rail slot="rail" headline="New here? Start with these." image={image} form>
-		<p>The stories I would hand you first.</p>
+		<p>The articles I would hand you first.</p>
 	</Rail>
-	<Section title="Featured Stories" delay={0.65}>
-		<div class="stories">{posts.map((post) => <StoryCard post={post} />)}</div>
+	<Section title="Featured Articles" delay={0.65}>
+		<div class="articles">{posts.map((post) => <ArticleCard post={post} />)}</div>
 		{posts.length === 0 && <p class="muted">Nothing featured yet. Check back soon.</p>}
 	</Section>
 </Page>

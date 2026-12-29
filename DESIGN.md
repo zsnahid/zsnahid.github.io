@@ -210,12 +210,12 @@ components:
     textColor: "{colors.on-primary}"
     rounded: "{rounded.full}"
     size: 40px
-  card-story:
+  card-article:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
     rounded: "{rounded.none}"
     padding: 24px 0px
-  card-story-hover:
+  card-article-hover:
     borderColor: "{colors.primary}"
   card-category:
     backgroundColor: "{colors.surface}"
@@ -271,7 +271,7 @@ Derived from the live [Perspective Framer template](https://perspective-template
 
 ## Overview
 
-Perspective is a one-author blog that feels like a well-set printed page: personal, calm and unhurried. The author stays on the left and the stories scroll on the right, so every page reads as a person talking to you.
+Perspective is a one-author blog that feels like a well-set printed page: personal, calm and unhurried. The author stays on the left and the articles scroll on the right, so every page reads as a person talking to you.
 
 Four things carry the identity:
 
@@ -286,7 +286,7 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-story titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
+- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-article titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
 - **Midnight Ink (`on-surface`, #041626):** Headlines, card titles, navigation and typed input.
 - **Slate (`secondary` / `on-surface-variant`, #374557):** Article text, form labels, category names and social icons.
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links and outline button labels.
@@ -320,8 +320,8 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | Token | Use |
 | --- | --- |
 | `headline-lg` | One page headline (`h1`) |
-| `headline-md` | Section headings, category names, next-story title |
-| `title-md` | Story card title |
+| `headline-md` | Section headings, category names, next-article title |
+| `title-md` | Article card title |
 | `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
 | `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
 | `body-md` | Intros, category descriptions, main buttons |
@@ -338,7 +338,7 @@ The 404 numeral is an oversized one-off, so `display-404` leaves its size open.
 
 A centered container (1248px maximum) holds two columns split by a 1px vertical line:
 
-- **Left rail, 400px, sticky:** Portrait or page image, headline, short text and often the newsletter form. It stays fixed 148px from the top as stories scroll.
+- **Left rail, 400px, sticky:** Portrait or page image, headline, short text and often the newsletter form. It stays fixed 148px from the top as articles scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
 The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a text column of up to 650px, with a gap of about 100px. On tablet and mobile, article text fills the page between its margins.
@@ -348,16 +348,16 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 - The layout becomes one column and a horizontal rule, running from one screen edge to the other, replaces the vertical line.
 - Page margins are 48px on tablet and 16px on mobile.
 - Navigation collapses to a round blue menu button; Search stays visible.
-- On mobile, story cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
+- On mobile, article cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
 - The newsletter form leaves the intro area and becomes a Linen panel above the footer, on every page except legal and 404.
-- Articles run in one column: title, summary, metadata, image, text, share buttons, next story, newsletter panel.
-- The 404 page shows only the numeral, message and two buttons, centered, without the story list or footer.
+- Articles run in one column: title, summary, metadata, image, text, share buttons, next article, newsletter panel.
+- The 404 page shows only the numeral, message and two buttons, centered, without the article list or footer.
 
 ### Rhythm
 
 - 8px between title and excerpt, or between a field and its button
 - 16px between a section heading and its first card
-- No space between cards: one line separates neighbours. 24px above and below a story card's content, and none at its sides
+- No space between cards: one line separates neighbours. 24px above and below an article card's content, and none at its sides
 - 96px between major sections
 - 10px between gallery images
 
@@ -382,13 +382,13 @@ Photos, fields, Subscribe and the share buttons use squircle corners (`corner-sh
 | 18px | 10px | Fields and the Subscribe button |
 | 20px | 12px | Photos |
 
-Story and category cards have sharp corners. These parts keep ordinary round corners:
+Article and category cards have sharp corners. These parts keep ordinary round corners:
 
 | Radius | Use |
 | --- | --- |
 | 8px | Date badge |
 | 16px | Panels and the search results |
-| Full | The search field, pill buttons (outline and contact Submit), circular buttons (menu and social), portrait and story counts |
+| Full | The search field, pill buttons (outline and contact Submit), circular buttons (menu and social), portrait and article counts |
 
 Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): thin outlines with soft corners, drawn on a 16px grid. Use them at 16px in buttons, 32px in category cards and 48px as a page or panel lead. Brand logos are [Simple Icons](https://simpleicons.org) at 16px.
 
@@ -398,11 +398,11 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 
 - **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later, newsletter form at 0.3s. The content column follows: section heading at 0.65s, first card at 0.75s, then a card every 0.09s. On desktop, About's intro also enters line by line, 75ms apart.
-- **Story entry:** On desktop, the image, then the article outline (0.2s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
+- **Article entry:** On desktop, the image, then the article outline (0.2s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Clay over 200ms. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The story count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
+- **Hover:** Links turn Clay over 200ms. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The article count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
 - **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.
 - **Search field:** Widens to the left over 400ms, on the mobile menu's curve, and narrows the same way; the nav links slide to make room. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Form fields gain a 1px Blue border over 300ms.
@@ -414,8 +414,8 @@ Under `prefers-reduced-motion`, in print and without JavaScript, content is simp
 
 - **Tone:** Friendly, direct and lightly playful, in the first person. "Hey! I'm Jorn." and "Luckily, my latest stories aren't missing." set the level. Avoid corporate phrasing.
 - **Headlines:** Short, often two sentences: "Read. Learn. Build better websites."
-- **Capitalization:** Title Case for section headings and story titles; sentence case for page headlines, descriptions and form labels. Button labels are mixed on the site ("View all", "Load More"). **Recommendation:** use sentence case for all of them.
-- **Terminology:** Posts are "stories" in headings and counts ("8 stories").
+- **Capitalization:** Title Case for section headings and article titles; sentence case for page headlines, descriptions and form labels. Button labels are mixed on the site ("View all", "Load More"). **Recommendation:** use sentence case for all of them.
+- **Terminology:** Posts are "articles" in headings and counts ("8 articles").
 - **Actions:** One to three plain words: "Subscribe", "View all", "Back home", "Let me know".
 - **Reassurance:** Put a brief note under sign-up forms: "Only the good stuff. One click if you ever want out."
 - **Metadata:** `Category / 2 min read`, separated by pale slashes. No author name, since the blog has one writer. Cards split dates into month and day; articles write them out ("June 29, 2026").
@@ -431,7 +431,7 @@ A sticky 75px Paper bar with a thin line below. The wordmark and a small descrip
 
 A plain `headline-md` title, with no bullet. An outline button such as "View all" may sit at the far right.
 
-### Story card
+### Article card
 
 Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. The content runs the full width of the column, with no side padding. On hover, the lines above and below a card turn Blue.
 
@@ -441,7 +441,7 @@ A 50×54px outlined tile with the month on a Sand strip and the day below. On mo
 
 ### Category card
 
-Two per row on desktop, joined like story cards, with a vertical line between the columns and 28px on each side of it. The outer sides have no padding. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined story count at the top right, which fills on card hover.
+Two per row on desktop, joined like article cards, with a vertical line between the columns and 28px on each side of it. The outer sides have no padding. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined article count at the top right, which fills on card hover.
 
 ### Buttons
 
@@ -457,7 +457,7 @@ Two per row on desktop, joined like story cards, with a vertical line between th
 
 ### Article
 
-On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and there is no outline.
+On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next article and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and there is no outline.
 
 ### Search field
 

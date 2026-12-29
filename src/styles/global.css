@@ -191,24 +191,24 @@ hr {
 /* Joined cards: neighbours overlap by 1px to share a line. The lines above and below the group are
    transparent until hover. The cards have no space or line at the sides, except beside the line
    between two columns. They read --edges. */
-.stories,
+.articles,
 .category-grid {
 	display: grid;
 }
-:is(.stories, .category-grid) > * {
+:is(.articles, .category-grid) > * {
 	--edges: var(--top, var(--outline)) var(--outline) var(--bottom, var(--outline));
 }
-:is(.stories, .category-grid) > :first-child {
+:is(.articles, .category-grid) > :first-child {
 	--top: transparent;
 }
-:is(.stories, .category-grid) > :last-child {
+:is(.articles, .category-grid) > :last-child {
 	--bottom: transparent;
 }
-:is(.stories, .category-grid) > :not(:first-child) {
+:is(.articles, .category-grid) > :not(:first-child) {
 	margin-top: -1px;
 }
 /* Keeps the hover lines and focus outline above the neighbours */
-:is(.stories, .category-grid) > :is(:hover, :focus-within) {
+:is(.articles, .category-grid) > :is(:hover, :focus-within) {
 	z-index: 1;
 }
 @media (width >= 810px) {
@@ -289,7 +289,7 @@ hr {
 	text-decoration-thickness: 2px;
 }
 /* Only lists written in Markdown, which have no class unless they are task lists. Components
-   placed in a story, such as SocialLinks, keep their own list styles. */
+   placed in an article, such as SocialLinks, keep their own list styles. */
 .prose :is(ul, ol):is(:not([class]), .contains-task-list) {
 	padding-left: 24px;
 }

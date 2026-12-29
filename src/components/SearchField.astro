@@ -9,7 +9,7 @@ import Icon from './Icon.astro';
 			<input
 				type="search"
 				enterkeyhint="search"
-				aria-label="Search stories"
+				aria-label="Search articles"
 				placeholder="Search"
 				autocomplete="off"
 				spellcheck="false"
@@ -108,8 +108,8 @@ import Icon from './Icon.astro';
 		});
 		resize(() => {
 			status.textContent = hits.length
-				? `${hits.length} ${hits.length === 1 ? 'story' : 'stories'}`
-				: 'No stories match that. Try another word.';
+				? `${hits.length} ${hits.length === 1 ? 'article' : 'articles'}`
+				: 'No articles match that. Try another word.';
 			list.replaceChildren(...items);
 		});
 	}

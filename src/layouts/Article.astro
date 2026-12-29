@@ -52,9 +52,9 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		<ShareLinks title={title} url={new URL(postUrl(post), Astro.site)} />
 		{
 			next && (
-				<aside class="next" aria-label="Next story">
+				<aside class="next" aria-label="Next article">
 					<div>
-						<p>Next Story</p>
+						<p>Next Article</p>
 						<h2>
 							<a href={postUrl(next)}>{next.data.title}</a>
 						</h2>
