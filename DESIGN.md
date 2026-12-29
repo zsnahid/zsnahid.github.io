@@ -115,7 +115,6 @@ rounded:
   md: 10px
   lg: 12px
   xl: 16px
-  card: 28px
   photo: 20px
   control: 18px
   share: 7px
@@ -218,14 +217,14 @@ components:
   card-story:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
-    rounded: "{rounded.card}"
+    rounded: "{rounded.none}"
     padding: "{spacing.lg}"
   card-story-hover:
     borderColor: "{colors.primary}"
   card-category:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
-    rounded: "{rounded.card}"
+    rounded: "{rounded.none}"
     padding: "{spacing.xl}"
     height: 250px
   card-category-hover:
@@ -377,18 +376,17 @@ There are two exceptions:
 
 ## Shapes
 
-Corners are soft, and the radius follows the size and role of the element.
+Except on cards, corners are soft, and the radius follows the size and role of the element.
 
-Cards, photos, fields, Subscribe and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
+Photos, fields, Subscribe and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
 
 | Squircle | Round fallback | Use |
 | --- | --- | --- |
 | 7px | 4px | Article share buttons |
 | 18px | 10px | Fields and the Subscribe button |
 | 20px | 12px | Photos |
-| 28px | 16px | Story and category cards (outer corners of each joined group) |
 
-These keep ordinary round corners:
+Story and category cards have sharp corners. These parts keep ordinary round corners:
 
 | Radius | Use |
 | --- | --- |
@@ -439,7 +437,7 @@ A plain `headline-md` title, with no bullet. An outline button such as "View all
 
 ### Story card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: they share borders, and only the group's outer corners are round. On hover, a card's whole border turns Blue.
+Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: they share borders, and every corner is sharp. On hover, a card's whole border turns Blue.
 
 ### Date badge
 

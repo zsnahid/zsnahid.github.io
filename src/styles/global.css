@@ -15,7 +15,6 @@
 	--outline: #e9e7dd;
 	--error: #b3261e;
 
-	--card-radius: 16px;
 	--photo-radius: 12px;
 	--control-radius: 10px;
 	--share-radius: 4px;
@@ -36,7 +35,6 @@
    soft. Browsers without corner-shape keep the smaller round corners. */
 @supports (corner-shape: squircle) {
 	:root {
-		--card-radius: 28px;
 		--photo-radius: 20px;
 		--control-radius: 18px;
 		--share-radius: 7px;
@@ -190,23 +188,10 @@ hr {
 }
 
 /* Lists of cards */
-/* Joined cards: neighbours overlap by 1px to share a border, and only the group's outer corners
-   are round. The cards read --corners. */
+/* Joined cards: neighbours overlap by 1px to share a border */
 .stories,
 .category-grid {
-	--r: var(--card-radius);
 	display: grid;
-}
-:is(.stories, .category-grid) > * {
-	--corners: var(--top-left, 0) var(--top-right, 0) var(--bottom-right, 0) var(--bottom-left, 0);
-}
-:is(.stories, .category-grid) > :first-child {
-	--top-left: var(--r);
-	--top-right: var(--r);
-}
-:is(.stories, .category-grid) > :last-child {
-	--bottom-right: var(--r);
-	--bottom-left: var(--r);
 }
 :is(.stories, .category-grid) > :not(:first-child) {
 	margin-top: -1px;
@@ -219,25 +204,11 @@ hr {
 	.category-grid {
 		grid-template-columns: 1fr 1fr;
 	}
-	.category-grid > :first-child:not(:last-child) {
-		--top-right: 0;
-	}
 	.category-grid > :nth-child(2) {
-		--top-right: var(--r);
 		margin-top: 0;
 	}
 	.category-grid > :nth-child(even) {
 		margin-left: -1px;
-	}
-	.category-grid > :nth-child(even):last-child {
-		--bottom-left: 0;
-	}
-	.category-grid > :nth-child(odd):nth-last-child(2) {
-		--bottom-left: var(--r);
-	}
-	/* An odd number of cards leaves the last one alone in its row */
-	.category-grid > :nth-child(even):nth-last-child(2) {
-		--bottom-right: var(--r);
 	}
 }
 .section-action {

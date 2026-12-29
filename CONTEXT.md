@@ -76,7 +76,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Section heading** | The title above a list |
 | **Story card** | One story in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
 | **Byline** | "by: Name / Category / 2 min read" |
-| **Joined cards** | How cards sit in a list: no gap, shared borders, round corners only on the outside of the group |
+| **Joined cards** | How cards sit in a list: no gap, shared borders, sharp corners |
 | **Category card** | One category: **category icon**, name, description and, on the Categories page, the **story count** |
 
 ### Story page
@@ -130,7 +130,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | What it means here |
 | --- | --- |
-| **Squircle** | A corner that curves more gradually than a round one: cards, images, fields, Subscribe, share buttons. Safari and Firefox show round corners |
+| **Squircle** | A corner that curves more gradually than a round one: images, fields, Subscribe, share buttons. Safari and Firefox show round corners |
 | **Pill** | Fully rounded ends: Search, outline buttons, Send message |
 | **Circle** | Menu button, social buttons, portrait |
 | **Radius** | How large a corner's curve is |
