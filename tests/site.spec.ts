@@ -290,13 +290,15 @@ test.describe('motion', () => {
 	});
 });
 
-test('long-form text is never wider than 575px', async ({ page, request }) => {
-	for (const path of [(await newestStory(request)).url, '/legal/privacy-policy/']) {
+test('long-form text keeps to its maximum width', async ({ page, request }) => {
+	const story = (await newestStory(request)).url;
+	for (const path of [story, '/legal/privacy-policy/']) {
 		for (const width of [700, 1199, 1440]) {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto(path);
 			const text = await page.locator('.prose').boundingBox();
-			expect(text?.width, `${path} at ${width}px`).toBeLessThanOrEqual(575);
+			const max = path === story && width >= 1200 ? 650 : 575;
+			expect(text?.width, `${path} at ${width}px`).toBeLessThanOrEqual(max);
 		}
 	}
 });

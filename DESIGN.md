@@ -135,7 +135,7 @@ spacing:
   rail-width: 400px
   content-width: 650px
   article-rail-width: 500px
-  article-content-width: 575px
+  article-content-width: 650px
   header-height: 75px
   sm-page-margin: 16px
   sm-page-top: 120px
@@ -345,7 +345,7 @@ A centered container (1248px maximum) holds two columns split by a 1px vertical 
 - **Left rail, 400px, sticky:** Portrait or page image, headline, short text and often the newsletter form. It stays fixed 148px from the top as stories scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
-The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a 575px text column, keeping lines near 65 characters.
+The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a text column of up to 650px, with a gap of about 100px. In one column, article text stays within 575px.
 
 ### Tablet, 810–1199px, and mobile, below 810px
 
@@ -429,7 +429,7 @@ Under `prefers-reduced-motion`, in print and without JavaScript, content is simp
 
 ### Header
 
-A sticky 75px Paper bar with a thin line below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. The current page's link is Blue. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
+A sticky 75px Paper bar with a thin line below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. On desktop both ends line up with the outer edges of the two columns. The current page's link is Blue. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
 
 ### Section heading
 
@@ -482,4 +482,4 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 - Don't use pure white for page surfaces.
 - Don't use Mist or Clay for small text that readers depend on.
 - Don't add a second accent color.
-- Don't run article or legal text wider than 575px at any screen size.
+- Don't run article text wider than 650px on desktop or 575px on smaller screens, or legal text wider than 575px.
