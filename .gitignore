@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # design reference screenshots
 reference/
+
+# playwright
+test-results/
+playwright-report/

@@ -13,11 +13,17 @@ npm run build                # outputs to dist/; also validates post frontmatter
 npm run preview              # serves dist/; may detach, stop with `npx astro preview stop`
 ```
 
-There is no linter, test suite or `astro check` setup. `npm run build` is the only automated check, and it does not type-check.
+```sh
+npm run check                # type-check with astro check
+npm test                     # Playwright, against the existing dist/: run a build first
+npx playwright test -g "progress bar"   # one test, by name
+```
+
+The tests in `tests/` use the installed Google Chrome and read posts from the site itself, so they shouldn't name particular posts. There is no linter.
 
 ## Deployment
 
-Every push to `main` deploys to https://zsnahid.github.io through `.github/workflows/deploy.yml`. The repo is public. It is a root-level user site, so `astro.config.mjs` sets `site` but no `base`, and root-relative links such as `/blog/` work. GitHub Pages is static only: no server routes, and forms need an external service.
+Every push to `main` deploys to https://zsnahid.github.io through `.github/workflows/deploy.yml`, but only if the type check and tests pass. The repo is public. It is a root-level user site, so `astro.config.mjs` sets `site` but no `base`, and root-relative links such as `/blog/` work. GitHub Pages is static only: no server routes, and forms need an external service.
 
 ## Architecture
 
