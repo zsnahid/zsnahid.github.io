@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { AUTHOR } from '../consts';
 import { CATEGORIES } from '../lib/categories';
 import { type Post, postUrl, readingTime } from '../lib/posts';
 
@@ -22,7 +21,6 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		<h3><a href={postUrl(post)}>{title}</a></h3>
 		<p class="excerpt">{description}</p>
 		<div class="byline slashes">
-			<span>by: {AUTHOR.name}</span>
 			<span>{CATEGORIES[category].name}</span>
 			<span>{readingTime(post)}</span>
 		</div>
@@ -144,8 +142,6 @@ const { title, description, pubDate, category, heroImage } = post.data;
 	}
 	.byline {
 		margin-top: auto;
-		padding-top: 16px;
-		border-top: 1px solid var(--outline);
 		color: var(--mist);
 		font: var(--body-sm);
 	}
@@ -179,10 +175,6 @@ const { title, description, pubDate, category, heroImage } = post.data;
 			max-width: 350px;
 			-webkit-line-clamp: 2;
 			line-clamp: 2;
-		}
-		.byline {
-			padding-top: 0;
-			border: 0;
 		}
 		.thumb {
 			width: 150px;

@@ -422,7 +422,7 @@ Under `prefers-reduced-motion`, in print and without JavaScript, content is simp
 - **Terminology:** Posts are "stories" in headings and counts ("8 stories").
 - **Actions:** One to three plain words: "Subscribe", "View all", "Back home", "Let me know".
 - **Reassurance:** Put a brief note under sign-up forms: "Only the good stuff. One click if you ever want out."
-- **Metadata:** `by: Name / Category / 2 min read`, separated by pale slashes. Cards split dates into month and day; articles write them out ("June 29, 2026").
+- **Metadata:** `Category / 2 min read`, separated by pale slashes. No author name, since the blog has one writer. Cards split dates into month and day; articles write them out ("June 29, 2026").
 - **Emoji:** Fine as list markers on About and beside the Contact headline. Keep them out of navigation, cards and buttons.
 
 ## Components
