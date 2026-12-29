@@ -334,7 +334,10 @@ The line sits midway in the roughly 200px gap between columns. Articles use a 50
 - The layout becomes one column and a horizontal rule replaces the vertical line.
 - Page margins are 48px on tablet and 16px on mobile.
 - Navigation collapses to a round blue menu button; Search stays visible.
-- On mobile, story cards stack with a full-width 200px image on top, and the date badge moves to the right of the title.
+- On mobile, story cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
+- The newsletter form leaves the intro area and becomes a Linen panel above the footer, on every page except legal and 404.
+- Articles run in one column: title, summary, metadata, image, text, share buttons, author details, next story, newsletter panel.
+- The 404 page shows only the numeral, message and two buttons, centered, without the story list or footer.
 
 ### Rhythm
 
@@ -406,7 +409,7 @@ Three parts in a row: date badge, text, and a 150px-wide image. The title and ex
 
 ### Date badge
 
-A 50×54px outlined tile with the month on a Sand strip and the day below.
+A 50×54px outlined tile with the month on a Sand strip and the day below. On mobile it overlays the card image's bottom-right corner, with a near-white (#FCFCFC) fill behind the day.
 
 ### Category card
 
@@ -427,7 +430,7 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 
 ### Article
 
-A tall image with the photo credit overlaid stays in the left rail, with the author's details below. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow.
+On desktop, a tall image with the photo credit overlaid stays in the left rail, with the author's details below. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and the author's details follow the share buttons.
 
 ### Search dialog
 
