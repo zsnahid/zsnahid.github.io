@@ -13,7 +13,7 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: 'STIX Two Text',
+			name: 'Oranienbaum',
 			cssVariable: '--font-serif',
 			weights: [400],
 			styles: ['normal'],

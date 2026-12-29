@@ -2,7 +2,7 @@
 version: alpha
 name: Perspective
 description: >-
-  Calm, personal editorial blog system. Warm paper background, bookish serif
+  Calm, personal editorial blog system. Warm paper background, high-contrast serif
   headlines, neutral grotesque text, thin borders and one electric blue accent.
 colors:
   primary: "#0B4FFF"
@@ -21,16 +21,16 @@ colors:
   divider-vertical: "#A18A6F33"
 typography:
   display-404:
-    fontFamily: STIX Two Text
+    fontFamily: Oranienbaum
     fontWeight: 400
   headline-lg:
-    fontFamily: STIX Two Text
+    fontFamily: Oranienbaum
     fontSize: 48px
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: -0.03em
   headline-md:
-    fontFamily: STIX Two Text
+    fontFamily: Oranienbaum
     fontSize: 38px
     fontWeight: 400
     lineHeight: 1.15
@@ -75,25 +75,25 @@ typography:
     letterSpacing: -0.015em
   md:
     headline-lg:
-      fontFamily: STIX Two Text
+      fontFamily: Oranienbaum
       fontSize: 54px
       fontWeight: 400
       lineHeight: 1.1
       letterSpacing: -0.03em
     headline-md:
-      fontFamily: STIX Two Text
+      fontFamily: Oranienbaum
       fontSize: 40px
       fontWeight: 400
       lineHeight: 1.2
   sm:
     headline-lg:
-      fontFamily: STIX Two Text
+      fontFamily: Oranienbaum
       fontSize: 36px
       fontWeight: 400
       lineHeight: 1.2
       letterSpacing: -0.03em
     headline-md:
-      fontFamily: STIX Two Text
+      fontFamily: Oranienbaum
       fontSize: 28px
       fontWeight: 400
       lineHeight: 1.2
@@ -279,7 +279,7 @@ Perspective is a one-author blog that feels like a well-set printed page: person
 Four things carry the identity:
 
 1. **Warm paper, not white.** Everything sits on one off-white background.
-2. **Serif for voice, sans for information.** STIX Two Text speaks; Geist does the work.
+2. **Serif for voice, sans for information.** Oranienbaum speaks; Geist does the work.
 3. **One blue.** It marks actions, icons and article titles.
 4. **Thin lines, not shadows.** Structure comes from thin warm borders and generous space.
 
@@ -316,7 +316,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 
 ## Typography
 
-- **STIX Two Text (400):** Page headlines, section headings, category names and the 404 numeral. Never bold; size supplies the emphasis. (This blog's choice: the template uses Instrument Serif, which is narrower.)
+- **Oranienbaum (400):** Page headlines, section headings, category names and the 404 numeral. Never bold; size supplies the emphasis. (This blog's choice: the template uses Instrument Serif, which is narrower. Oranienbaum has a single weight.)
 - **Geist (400, 500, 600):** Navigation, cards, body text, labels and buttons. 500 is for card titles; 600 is for the author's name.
 - **Inter Display (400, 600):** Subheadings within articles, About page lists and the mobile menu.
 
@@ -478,7 +478,7 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 - Do keep the left rail focused on one image, one headline and one action.
 - Do let photography supply any extra color.
 - Don't add shadows, gradients or lift effects to cards.
-- Don't set STIX Two Text in bold, or use it for body text, buttons or labels.
+- Don't set Oranienbaum in bold, or use it for body text, buttons or labels.
 - Don't use pure white for page surfaces.
 - Don't use Mist or Clay for small text that readers depend on.
 - Don't add a second accent color.

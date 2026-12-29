@@ -121,7 +121,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Font | Used for |
 | --- | --- | --- |
-| **Serif** | STIX Two Text | Wordmark, page headlines, section headings, category names |
+| **Serif** | Oranienbaum | Wordmark, page headlines, section headings, category names |
 | **Sans** | Geist | Almost everything else |
 | **Display** | Inter Display | Headings inside prose, mobile menu, About lists |
 
