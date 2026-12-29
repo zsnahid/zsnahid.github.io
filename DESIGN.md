@@ -309,7 +309,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | `headline-lg` | One page headline (`h1`) |
 | `headline-md` | Section headings, category names, next-story title |
 | `title-md` | Story card title |
-| `article-heading` / `article-body` | Long-form reading only |
+| `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
 | `body-md` | Intros, category descriptions, main buttons |
 | `body-sm` | Navigation, excerpts, bylines, form fields |
 | `caption` | Copyright, opt-out note, photo credit, slash separators |
@@ -353,7 +353,7 @@ The interface is flat. Cards share the page color and are defined only by a 1px 
 
 There are two exceptions:
 
-- **Search dialog:** White, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.2)` shadow, over a dark page overlay.
+- **Search dialog:** Paper, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.2)` shadow, over a dark page overlay.
 - **Footer wordmark:** An oversized logo whose lower half dissolves behind a translucent Paper layer with an 8px backdrop blur. Use this effect once per page.
 
 ## Shapes
@@ -398,7 +398,7 @@ Both fades are plain CSS, so text never depends on JavaScript to become visible.
 
 ### Header
 
-A sticky 75px Paper bar with a hairline below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
+A sticky 75px Paper bar with a hairline below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. The current page's link is Blue. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
 
 ### Section heading
 
@@ -406,7 +406,7 @@ A 12px blue dot, a 12px gap and a `headline-md` title. An outline button such as
 
 ### Story card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt each run to two lines, with the excerpt truncated. The byline sits at the bottom. The whole card is one link.
+Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link.
 
 ### Date badge
 
@@ -425,7 +425,7 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 
 ### Forms
 
-- **Newsletter:** A Linen field and Subscribe button side by side, 8px apart, with the opt-out note below.
+- **Newsletter:** A Linen field and Subscribe button side by side, 8px apart, with the opt-out note below. In the Linen panel above the footer they stack instead, with 48px padding (24px on mobile) and a field and button about 458px wide.
 - **Contact:** A Linen panel with 96px padding and Sand fields. Labels sit 10px above fields, and rows are 32px apart.
 - **Errors (this blog's addition):** Error and success states were not observed on the site. An invalid field gets a #B3261E border with a short message in the same color below it. Form status is plain Slate text under the button.
 
@@ -435,7 +435,7 @@ On desktop, a tall image with the photo credit overlaid stays in the left rail, 
 
 ### Search dialog
 
-A 500px white dialog with a borderless field above a list of results. Each result shows a title and path; the active row is pale gray. On the site it uses Inter and neutral grays. **Recommendation:** restyle it with Geist, Paper and Sand to match the rest.
+A 500px dialog with a borderless field above a list of results. The live site uses white, Inter and neutral grays, and shows each result's path. This blog restyles it with Geist, Paper and Sand, and shows the title, category and description, with the active row in Sand.
 
 ### Footer
 
@@ -452,4 +452,4 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 - Don't use pure white for page surfaces.
 - Don't use Mist or Clay for small text that readers depend on.
 - Don't add a second accent color.
-- Don't run article text wider than 575px.
+- Don't run article or legal text wider than 575px at any screen size.

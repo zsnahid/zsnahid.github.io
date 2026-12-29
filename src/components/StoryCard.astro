@@ -81,6 +81,11 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		min-width: 0;
 	}
 	h3 {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
 		color: var(--ink);
 		font: var(--title-md);
 		text-wrap: balance;

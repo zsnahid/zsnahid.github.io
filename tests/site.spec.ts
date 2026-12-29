@@ -163,3 +163,26 @@ test.describe('scroll fade-in', () => {
 		expect(await opacity(page.locator('.reveal:visible').last())).toBe(1);
 	});
 });
+
+test('long-form text is never wider than 575px', async ({ page, request }) => {
+	for (const path of [(await newestStory(request)).url, '/legal/privacy-policy/']) {
+		for (const width of [700, 1199, 1440]) {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(path);
+			const text = await page.locator('.prose').boundingBox();
+			expect(text?.width, `${path} at ${width}px`).toBeLessThanOrEqual(575);
+		}
+	}
+});
+
+test('long card titles are cut off after two lines', async ({ page }) => {
+	await page.goto('/blog/');
+	const title = page.locator('.card h3').first();
+	await title.getByRole('link').evaluate((link) => {
+		link.textContent = 'A very long story title '.repeat(12);
+	});
+	const lines = await title.evaluate(
+		(heading) => heading.clientHeight / Number.parseFloat(getComputedStyle(heading).lineHeight),
+	);
+	expect(Math.round(lines)).toBe(2);
+});

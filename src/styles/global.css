@@ -239,6 +239,7 @@ hr {
 
 /* Long-form text from Markdown */
 .prose {
+	max-width: 575px;
 	color: var(--slate);
 	font: 400 18px/1.5 var(--font-sans);
 	letter-spacing: -0.4px;
