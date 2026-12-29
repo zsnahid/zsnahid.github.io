@@ -28,7 +28,8 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		flex-direction: column;
 		min-height: 250px;
 		padding: 27px;
-		border: 1px solid var(--outline);
+		border: 1px solid;
+		border-color: var(--edges, var(--outline));
 		transition: border-color 400ms var(--spring-hover);
 	}
 	article:hover {

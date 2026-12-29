@@ -47,7 +47,8 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		flex-direction: column;
 		gap: 12px;
 		padding: 15px;
-		border: 1px solid var(--outline);
+		border: 1px solid;
+		border-color: var(--edges, var(--outline));
 		transition: border-color 400ms var(--spring-hover);
 	}
 	.card:hover {

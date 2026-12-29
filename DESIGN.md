@@ -361,13 +361,13 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 
 - 8px between title and excerpt, or between a field and its button
 - 16px between a section heading and its first card
-- No space between cards: neighbours share one border. 24px inside story cards
+- No space between cards: one line separates neighbours. 24px inside story cards
 - 96px between major sections
 - 10px between gallery images
 
 ## Elevation & Depth
 
-The interface is flat. Cards share the page color and are defined only by a 1px Sand border. Depth comes from tone: Paper, then Linen, then Sand. Fields always sit one step darker than whatever is behind them.
+The interface is flat. Cards share the page color and are separated only by 1px Sand lines. Depth comes from tone: Paper, then Linen, then Sand. Fields always sit one step darker than whatever is behind them.
 
 There are two exceptions:
 
@@ -437,7 +437,7 @@ A plain `headline-md` title, with no bullet. An outline button such as "View all
 
 ### Story card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: they share borders, and every corner is sharp. On hover, a card's whole border turns Blue.
+Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. On hover, a card's whole border turns Blue.
 
 ### Date badge
 

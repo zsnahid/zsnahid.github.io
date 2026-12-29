@@ -188,10 +188,21 @@ hr {
 }
 
 /* Lists of cards */
-/* Joined cards: neighbours overlap by 1px to share a border */
+/* Joined cards: neighbours overlap by 1px to share a border. Borders on the outside of the group
+   are transparent until hover. The cards read --edges. */
 .stories,
 .category-grid {
 	display: grid;
+}
+:is(.stories, .category-grid) > * {
+	--edges: var(--top, var(--outline)) var(--right, transparent) var(--bottom, var(--outline))
+		var(--left, transparent);
+}
+:is(.stories, .category-grid) > :first-child {
+	--top: transparent;
+}
+:is(.stories, .category-grid) > :last-child {
+	--bottom: transparent;
 }
 :is(.stories, .category-grid) > :not(:first-child) {
 	margin-top: -1px;
@@ -205,10 +216,18 @@ hr {
 		grid-template-columns: 1fr 1fr;
 	}
 	.category-grid > :nth-child(2) {
+		--top: transparent;
 		margin-top: 0;
 	}
+	.category-grid > :nth-child(odd):not(:last-child) {
+		--right: var(--outline);
+	}
 	.category-grid > :nth-child(even) {
+		--left: var(--outline);
 		margin-left: -1px;
+	}
+	.category-grid > :nth-last-child(2) {
+		--bottom: transparent;
 	}
 }
 .section-action {
