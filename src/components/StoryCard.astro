@@ -15,7 +15,8 @@ const { title, description, pubDate, category, heroImage } = post.data;
 	<time datetime={pubDate.toISOString()}>
 		<span class="month">{pubDate.toLocaleDateString('en-US', { month: 'short' })}</span>
 		<span class="day">{pubDate.getDate()}</span>
-		<span class="sr-only">{pubDate.getFullYear()}</span>
+		<span class="year">{pubDate.getFullYear()}</span>
+		<a class="cover" href={postUrl(post)} tabindex="-1" aria-hidden="true"></a>
 	</time>
 	<div class="text">
 		<h3><a href={postUrl(post)}>{title}</a></h3>
@@ -49,12 +50,14 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		border: 1px solid var(--outline);
 		border-radius: var(--card-radius);
 		corner-shape: squircle;
-		transition: border-color 200ms var(--ease);
+		transition: border-color 400ms var(--spring-hover);
 	}
 	.card:hover {
 		border-color: var(--primary);
 	}
 	time {
+		position: relative;
+		z-index: 1;
 		flex: none;
 		width: 50px;
 		height: 54px;
@@ -74,6 +77,29 @@ const { title, description, pubDate, category, heroImage } = post.data;
 	.day {
 		display: block;
 		font: 400 16px/32px var(--font-sans);
+	}
+	.year {
+		position: absolute;
+		inset: 0;
+		font: 400 16px/52px var(--font-sans);
+		opacity: 0;
+	}
+	time > span {
+		transition: opacity 200ms var(--ease);
+	}
+	/* Pointing at the date badge swaps the month and day for the year */
+	@media (hover: hover) {
+		time:hover > :is(.month, .day) {
+			opacity: 0;
+		}
+		time:hover > .year {
+			opacity: 1;
+		}
+	}
+	/* The badge sits above the card's link so it can be hovered, so it links there too */
+	.cover {
+		position: absolute;
+		inset: 0;
 	}
 	.text {
 		display: flex;

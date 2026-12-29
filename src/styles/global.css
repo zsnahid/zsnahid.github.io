@@ -13,7 +13,6 @@
 	--mist: #596577;
 	--clay: #a18a6f;
 	--outline: #e9e7dd;
-	--divider: #a18a6f33;
 	--error: #b3261e;
 
 	--card-radius: 16px;
@@ -182,7 +181,7 @@ hr {
 	color: var(--mist);
 	font: var(--body-sm);
 	white-space: nowrap;
-	transition: background-color 200ms var(--ease);
+	transition: background-color 400ms var(--spring-hover);
 }
 .button-outline:hover {
 	background: var(--sand);
@@ -221,35 +220,6 @@ hr {
 }
 .field:user-invalid ~ .field-error {
 	display: block;
-}
-
-/* Entry: things fade, they do not travel. */
-@media (prefers-reduced-motion: no-preference) {
-	@keyframes fade-in {
-		from {
-			opacity: 0;
-		}
-	}
-	.fade {
-		animation: fade-in 500ms cubic-bezier(0.44, 0, 0.34, 0.98) backwards;
-	}
-	.fade-late {
-		animation-delay: 100ms;
-	}
-}
-/* Cards and panels fade in as they scroll into view. Without browser support, with reduced
-   motion and in print they are simply visible. */
-@media screen and (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) {
-		.reveal {
-			animation: fade-in auto linear both;
-		}
-		/* Kept in its own rule: the minifier merges it into the shorthand above, which browsers reject. */
-		:root .reveal {
-			animation-timeline: view();
-			animation-range: entry 0% entry 60%;
-		}
-	}
 }
 
 /* Long-form text from Markdown */

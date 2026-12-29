@@ -31,7 +31,7 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		border: 1px solid var(--outline);
 		border-radius: var(--card-radius);
 		corner-shape: squircle;
-		transition: border-color 200ms var(--ease);
+		transition: border-color 400ms var(--spring-hover);
 	}
 	article:hover {
 		border-color: var(--primary);
@@ -49,10 +49,10 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		border-radius: 9999px;
 		color: var(--mist);
 		font: var(--body-md);
-		transition: background-color 200ms var(--ease);
+		transition: background-color 400ms var(--spring-hover);
 	}
 	article:hover .count {
-		background: var(--sand);
+		background: var(--linen);
 	}
 	h3 {
 		margin-top: 24px;

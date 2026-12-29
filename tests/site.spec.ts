@@ -144,23 +144,100 @@ test('left column stays in place down to the footer', async ({ page }) => {
 	expect(await top()).toBe(start);
 });
 
-test.describe('scroll fade-in', () => {
-	const opacity = (card: Locator) => card.evaluate((element) => Number(getComputedStyle(element).opacity));
+test.describe('motion', () => {
+	const style = (element: Locator, property: string) =>
+		element.evaluate((node, name) => getComputedStyle(node).getPropertyValue(name), property);
 
-	test('cards fade in as they enter the window', async ({ page }) => {
+	test('parts further down fade in once they enter the window', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 500 });
 		await page.goto('/');
 		const card = page.locator('.reveal:visible').last();
-		expect(await opacity(card)).toBe(0);
+		expect(await style(card, 'opacity')).toBe('0');
 		await card.scrollIntoViewIfNeeded();
-		await expect.poll(() => opacity(card)).toBe(1);
+		await expect.poll(() => style(card, 'opacity')).toBe('1');
+		await page.evaluate(() => scrollTo(0, 0));
+		expect(await style(card, 'opacity')).toBe('1');
 	});
 
-	test('cards are visible from the start with reduced motion', async ({ page }) => {
+	test('everything is visible from the start with reduced motion', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.setViewportSize({ width: 1440, height: 500 });
 		await page.goto('/');
-		expect(await opacity(page.locator('.reveal:visible').last())).toBe(1);
+		expect(await style(page.locator('.reveal:visible').last(), 'opacity')).toBe('1');
+		const animations = await page.evaluate(() => document.getAnimations().length);
+		expect(animations).toBe(0);
+	});
+
+	test('everything is visible without JavaScript', async ({ browser, baseURL }) => {
+		const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+		await page.goto('/');
+		await expect(page.locator('.reveal:visible').last()).toHaveCSS('opacity', '1');
+		await page.close();
+	});
+
+	test('every part of every page ends up visible', async ({ page, request }) => {
+		for (const path of await pagePaths(request)) {
+			await page.goto(path);
+			await page.evaluate(() => {
+				for (const animation of document.getAnimations())
+					if (animation.timeline === document.timeline) animation.finish();
+			});
+			const hidden = await page
+				.locator(':is(.enter, .divider, .entering .card):visible')
+				.evaluateAll((parts) =>
+					parts.filter((part) => {
+						const { opacity, translate, scale } = getComputedStyle(part);
+						return Number(opacity) < 0.2 || translate !== 'none' || scale !== 'none';
+					}).length,
+				);
+			expect(hidden, path).toBe(0);
+		}
+	});
+
+	test('changing page runs the page transition and keeps the header still', async ({ page }) => {
+		await page.goto('/');
+		await page.addInitScript(() => {
+			addEventListener('pagereveal', async (event) => {
+				const { viewTransition } = event as Event & { viewTransition: ViewTransition | null };
+				if (!viewTransition) return void ((window as any).moving = ['no transition']);
+				await viewTransition.ready;
+				(window as any).moving = document
+					.getAnimations()
+					.map((animation) => {
+						const { pseudoElement } = animation.effect as KeyframeEffect;
+						return `${pseudoElement} ${(animation as CSSAnimation).animationName}`;
+					})
+					.filter((name) => name.startsWith('::view-transition'));
+			});
+		});
+		// On a busy machine Chrome sometimes drops the transition and just opens the page, so try again.
+		await expect(async () => {
+			await page.goto('/');
+			await page.getByRole('navigation').getByRole('link', { name: 'About' }).click();
+			await expect(page).toHaveURL('/about/');
+			await expect
+				.poll(() => page.evaluate(() => (window as any).moving), { timeout: 1500 })
+				.toEqual(
+					expect.arrayContaining([
+						'::view-transition-old(root) page-out',
+						'::view-transition-new(root) page-in',
+					]),
+				);
+		}).toPass();
+		const moving: string[] = await page.evaluate(() => (window as any).moving);
+		expect(moving.filter((name) => name.includes('site-header'))).toEqual([]);
+		await expect(page.locator('html')).not.toHaveClass(/first-load/);
+	});
+
+	test('pointing at a date badge shows the year, and it still opens the story', async ({ page }) => {
+		await page.goto('/blog/');
+		const card = page.locator('.card').first();
+		const url = await card.locator('h3 a').getAttribute('href');
+		await card.locator('time').hover();
+		await expect(card.locator('.year')).toHaveCSS('opacity', '1');
+		await expect(card.locator('.day')).toHaveCSS('opacity', '0');
+		await card.locator('time').click();
+		await expect(page).toHaveURL(url!);
 	});
 });
 

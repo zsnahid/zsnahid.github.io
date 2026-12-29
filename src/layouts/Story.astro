@@ -18,7 +18,7 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 	<div slot="rail" class="aside">
 		{
 			heroImage && (
-				<figure class="hero">
+				<figure class="hero enter">
 					<Image
 						src={heroImage}
 						widths={[500, 960]}
@@ -36,17 +36,17 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 
 	<article>
 		<header class="article-head">
-			<h1 class="headline">{title}</h1>
-			<p>{description}</p>
-			<div class="meta slashes">
+			<h1 class="headline enter">{title}</h1>
+			<p class="summary enter">{description}</p>
+			<div class="meta slashes enter">
 				<time datetime={pubDate.toISOString()}>{longDate(pubDate)}</time>
 				<span><a href={`/categories/${category}/`}>{CATEGORIES[category].name}</a></span>
 				<span>{readingTime(post)}</span>
 			</div>
-			{updatedDate && <p class="updated">Updated {longDate(updatedDate)}</p>}
+			{updatedDate && <p class="updated enter">Updated {longDate(updatedDate)}</p>}
 		</header>
-		<hr class="head-rule" />
-		<div class="prose"><slot /></div>
+		<hr class="head-rule enter" />
+		<div class="prose enter"><slot /></div>
 		<ShareLinks title={title} url={new URL(postUrl(post), Astro.site)} />
 		<div class="author-narrow">
 			<hr />
@@ -80,6 +80,20 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 	.aside,
 	article {
 		display: contents;
+	}
+	/* Entry order: down the single column, or on desktop the photo first, then the text column */
+	.hero {
+		--rise: 40px;
+		--delay: 0.3s;
+	}
+	.summary {
+		--delay: 0.1s;
+	}
+	:is(.meta, .updated) {
+		--delay: 0.2s;
+	}
+	.prose {
+		--delay: 0.4s;
 	}
 	.hero {
 		position: relative;
@@ -173,6 +187,24 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		}
 	}
 	@media (width >= 1200px) {
+		.hero {
+			--delay: 0s;
+		}
+		h1 {
+			--delay: 0.65s;
+		}
+		.summary {
+			--delay: 0.75s;
+		}
+		:is(.meta, .updated) {
+			--delay: 0.85s;
+		}
+		.head-rule {
+			--delay: 0.95s;
+		}
+		.prose {
+			--delay: 1.05s;
+		}
 		article {
 			display: block;
 		}

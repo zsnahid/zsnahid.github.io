@@ -13,7 +13,7 @@ const { title, description, updated } = Astro.props.frontmatter;
 		<p>Questions about this page? Send them through the <a href="/contact/">contact page</a>.</p>
 		<p class="updated">Last updated<strong>{longDate(new Date(updated))}</strong></p>
 	</Rail>
-	<div class="prose"><slot /></div>
+	<div class="prose enter" style="--delay:0.65s"><slot /></div>
 </Page>
 
 <style>

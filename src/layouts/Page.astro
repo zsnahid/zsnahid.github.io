@@ -37,11 +37,11 @@ const isArticle = variant === 'article';
 		<a class="sr-only skip-link" href="#content">Skip to content</a>
 		<Header progress={isArticle} />
 		<div class:list={['page', variant]}>
-			<main>
+			<main id="main">
 				<span id="content" class="target" tabindex="-1"></span>
-				<div class="rail fade"><slot name="rail" /></div>
+				<div class="rail"><slot name="rail" /></div>
 				<div class="divider"></div>
-				<div class="content fade fade-late"><slot /></div>
+				<div class="content"><slot /></div>
 			</main>
 			<div class="end">
 				{
@@ -54,10 +54,19 @@ const isArticle = variant === 'article';
 				<Footer />
 			</div>
 		</div>
+		<script>
+			import '../scripts/reveal';
+		</script>
 	</body>
 </html>
 
 <style>
+	@keyframes divider {
+		from {
+			scale: 1 0;
+			opacity: 1;
+		}
+	}
 	.page {
 		max-width: calc(1248px + 2 * var(--page-margin));
 		margin-inline: auto;
@@ -70,6 +79,11 @@ const isArticle = variant === 'article';
 	.divider {
 		margin-block: 48px;
 		border-top: 1px solid var(--outline);
+	}
+	@media (width < 1200px) and (prefers-reduced-motion: no-preference) {
+		.divider {
+			animation: enter 1100ms var(--spring-enter) 550ms backwards;
+		}
 	}
 	.content {
 		display: grid;
@@ -139,7 +153,15 @@ const isArticle = variant === 'article';
 			width: 1px;
 			margin: 0;
 			border: 0;
-			background: var(--divider);
+			background: var(--clay);
+			opacity: 0.2;
+			transform-origin: top;
+		}
+		/* Grows from top to bottom, fading from full Clay to its resting tint */
+		@media (prefers-reduced-motion: no-preference) {
+			.divider {
+				animation: divider 1s var(--ease-divider) backwards;
+			}
 		}
 		.content,
 		.end {

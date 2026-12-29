@@ -32,9 +32,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			</button>
 			<ul id="site-menu" class="links" popover>
 				{
-					links.map(({ href, label }) => (
+					links.map(({ href, label }, i) => (
 						<li>
-							<a href={href} aria-current={path === href ? 'page' : undefined}>
+							<a href={href} style={`--delay:${300 + i * 100}ms`} aria-current={path === href ? 'page' : undefined}>
 								{label}
 							</a>
 						</li>
@@ -43,7 +43,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			</ul>
 		</nav>
 	</div>
-	{progress && <div class="progress" data-progress />}
+	{progress && <div class="track"><div class="progress" data-progress /></div>}
 </header>
 <SearchDialog />
 
@@ -61,7 +61,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	) {
 		const update = () => {
 			const max = document.documentElement.scrollHeight - innerHeight;
-			bar.style.scale = `${max > 0 ? Math.min(1, scrollY / max) : 0} 1`;
+			bar.style.setProperty('--progress', String(max > 0 ? Math.min(1, scrollY / max) : 0));
 		};
 		addEventListener('scroll', update, { passive: true });
 		update();
@@ -70,6 +70,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 <style>
 	header {
+		view-transition-name: site-header;
 		position: sticky;
 		z-index: 10;
 		top: 0;
@@ -130,8 +131,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		background: var(--on-primary);
 		translate: 0 -3.5px;
 		transition:
-			translate 200ms var(--ease),
-			rotate 200ms var(--ease);
+			translate 600ms var(--spring-slow),
+			rotate 600ms var(--spring-slow);
 	}
 	.menu span + span {
 		translate: 0 3.5px;
@@ -170,14 +171,40 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			letter-spacing: -0.015em;
 		}
 		@media (prefers-reduced-motion: no-preference) {
+			/* Unrolls from under the header, and rolls back up */
+			.links {
+				clip-path: inset(0 0 100%);
+				transition:
+					clip-path 400ms var(--spring-menu),
+					display 400ms allow-discrete,
+					overlay 400ms allow-discrete;
+			}
 			.links:popover-open {
-				animation: menu 200ms var(--ease);
+				clip-path: inset(0);
+				@starting-style {
+					clip-path: inset(0 0 100%);
+				}
 			}
 		}
 	}
-	@keyframes menu {
-		from {
-			opacity: 0;
+	/* First page of a visit: the bar fades in, then its parts from left to right */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.first-load) header {
+			animation: fade-in 500ms var(--ease-surface) backwards;
+		}
+		:global(.first-load) .search {
+			animation: fade-in 500ms var(--ease-surface) 700ms backwards;
+		}
+		@media (width >= 1200px) {
+			:global(.first-load) :is(.home, .tagline) {
+				animation: fade-in 700ms var(--ease-surface) 200ms backwards;
+			}
+			:global(.first-load) .links a {
+				animation: fade-in 500ms var(--ease-surface) var(--delay) backwards;
+			}
+			:global(.first-load) .links li + li::before {
+				animation: fade-in 500ms var(--ease-surface) 300ms backwards;
+			}
 		}
 	}
 	@media (width >= 810px) {
@@ -234,25 +261,26 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		height: 2px;
 		background: var(--primary);
 		transform-origin: 0 50%;
-		scale: 0 1;
+		scale: var(--progress, 0) 1;
 	}
 	@media (prefers-reduced-motion: no-preference) {
+		.progress {
+			transition: scale 300ms ease-out;
+		}
 		@supports (animation-timeline: scroll()) {
-			.progress {
+			/* The scroll position drives --progress on the track; the bar trails slightly behind it. */
+			.track {
 				animation: progress auto linear both;
 			}
 			/* Kept in its own rule: the minifier merges it into the shorthand above, which browsers reject. */
-			header .progress {
+			header .track {
 				animation-timeline: scroll(root);
 			}
 		}
 	}
 	@keyframes progress {
-		from {
-			scale: 0 1;
-		}
 		to {
-			scale: 1 1;
+			--progress: 1;
 		}
 	}
 </style>

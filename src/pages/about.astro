@@ -31,30 +31,30 @@ const photos = [
 ---
 
 <Page title="About" description={`About ${AUTHOR.name} and this blog.`}>
-	<Rail slot="rail" headline="Hello. Here’s the longer version." image={portrait}>
-		<p>
+	<Rail slot="rail" headline="Hello. Here’s the longer version." image={portrait} delay={0.1}>
+		<p data-lines>
 			I’m {AUTHOR.name}. A paragraph about your background, what you do, and what you care about goes
 			here. Keep it to three or four sentences.
 		</p>
 	</Rail>
 
 	<div class="sections">
-		<Section title="Fun Facts">
-			<p>A few small things that say more about you than a job title does.</p>
-			<ul class="facts">
+		<Section title="Fun Facts" delay={0.65}>
+			<p class="enter" style="--delay:0.75s">A few small things that say more about you than a job title does.</p>
+			<ul class="facts enter" style="--delay:0.85s">
 				{facts.map(([emoji, text]) => <li><span aria-hidden="true">{emoji}</span>{text}</li>)}
 			</ul>
 		</Section>
-		<hr />
-		<Section title="Why I Blog">
-			<p>One or two sentences on why this blog exists and who it is for.</p>
-			<ul class="facts">
+		<hr class="enter" style="--delay:0.95s" />
+		<Section title="Why I Blog" delay={1.05}>
+			<p class="enter" style="--delay:1.15s">One or two sentences on why this blog exists and who it is for.</p>
+			<ul class="facts enter" style="--delay:1.25s">
 				{blogging.map(([emoji, text]) => <li><span aria-hidden="true">{emoji}</span>{text}</li>)}
 			</ul>
 		</Section>
-		<hr />
-		<Section title="Behind the Lens">
-			<p>A small collection of your own photos goes here.</p>
+		<hr class="enter" style="--delay:1.35s" />
+		<Section title="Behind the Lens" delay={1.35}>
+			<p class="enter" style="--delay:1.45s">A small collection of your own photos goes here.</p>
 			<div class="photos">
 				{
 					photos.map(({ src, alt }) => (
@@ -79,6 +79,14 @@ const photos = [
 	}
 	p {
 		max-width: 500px;
+	}
+	/* The intro's lines enter one after another; reveal.ts finds the lines. */
+	@media (width >= 1200px) and (prefers-reduced-motion: no-preference) {
+		[data-lines] :global(.word) {
+			--rise: 10px;
+			display: inline-block;
+			animation: enter 1100ms var(--spring-enter) calc(75ms * var(--line)) backwards;
+		}
 	}
 	.facts {
 		display: grid;

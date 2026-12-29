@@ -37,11 +37,26 @@ import Icon from './Icon.astro';
 				throw error;
 			}));
 
+	// Lets the dialog grow or shrink to fit new results instead of jumping.
+	function resize(update: () => void) {
+		const from = dialog.offsetHeight;
+		update();
+		const to = dialog.offsetHeight;
+		if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const height = (px: number) => ({ height: `${px}px`, overflow: 'hidden' });
+		dialog.animate([height(from), height(to)], {
+			duration: 350,
+			easing: 'cubic-bezier(0.22, 0.7, 0.36, 1)',
+		});
+	}
+
 	async function search() {
 		const query = input.value.trim().toLowerCase();
 		if (!query) {
-			status.textContent = '';
-			list.replaceChildren();
+			resize(() => {
+				status.textContent = '';
+				list.replaceChildren();
+			});
 			return;
 		}
 		let entries: Entry[];
@@ -61,23 +76,24 @@ import Icon from './Icon.astro';
 				return words.every((w) => text.includes(w));
 			})
 			.sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
-		status.textContent = hits.length
-			? `${hits.length} ${hits.length === 1 ? 'story' : 'stories'}`
-			: 'No stories match that. Try another word.';
-		list.replaceChildren(
-			...hits.map((e) => {
-				const item = document.createElement('li');
-				const link = document.createElement('a');
-				const title = document.createElement('strong');
-				const meta = document.createElement('span');
-				link.href = e.url;
-				title.textContent = e.title;
-				meta.textContent = `${e.category} · ${e.description}`;
-				link.append(title, meta);
-				item.append(link);
-				return item;
-			}),
-		);
+		const items = hits.map((e) => {
+			const item = document.createElement('li');
+			const link = document.createElement('a');
+			const title = document.createElement('strong');
+			const meta = document.createElement('span');
+			link.href = e.url;
+			title.textContent = e.title;
+			meta.textContent = `${e.category} · ${e.description}`;
+			link.append(title, meta);
+			item.append(link);
+			return item;
+		});
+		resize(() => {
+			status.textContent = hits.length
+				? `${hits.length} ${hits.length === 1 ? 'story' : 'stories'}`
+				: 'No stories match that. Try another word.';
+			list.replaceChildren(...items);
+		});
 	}
 
 	document.querySelectorAll('[data-open-search]').forEach((button) =>
@@ -140,6 +156,21 @@ import Icon from './Icon.astro';
 		overflow: hidden;
 		overscroll-behavior: contain;
 		background: rgb(4 22 38 / 0.6);
+	}
+	/* Opens with a slight zoom while the page darkens; closes at once */
+	@media (prefers-reduced-motion: no-preference) {
+		@keyframes search-in {
+			from {
+				opacity: 0;
+				scale: 0.95;
+			}
+		}
+		#search[open] {
+			animation: search-in 350ms var(--spring-dialog);
+		}
+		#search[open]::backdrop {
+			animation: fade-in 600ms var(--spring-slow);
+		}
 	}
 	#search .bar {
 		position: sticky;

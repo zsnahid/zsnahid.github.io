@@ -25,7 +25,7 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 8);
 
 	{
 		featured.length > 0 && (
-			<Section title="Featured Stories" action={{ label: 'View all', href: '/featured/' }}>
+			<Section title="Featured Stories" action={{ label: 'View all', href: '/featured/' }} delay={0.65}>
 				<div class="stories">
 					{featured.map((post) => (
 						<StoryCard post={post} />
@@ -36,7 +36,7 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 8);
 	}
 	{
 		recent.length > 0 && (
-			<Section title="Recent Stories">
+			<Section title="Recent Stories" delay={featured.length ? undefined : 0.65}>
 				<div class="stories">
 					{recent.map((post) => (
 						<StoryCard post={post} />

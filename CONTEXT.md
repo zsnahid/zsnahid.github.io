@@ -138,8 +138,11 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Page margin** | Space between the content and the screen edge |
 | **Section gap** | Vertical space between sections |
 | **Padding** / **gap** | Space inside a part / space between parts |
-| **Page-load fade** | Both columns fading in when a page opens |
-| **Scroll fade** | Cards, panels and gallery photos fading in as they enter the window |
+| **Page transition** | The old page dropping and fading away while the new one appears, after clicking a link |
+| **Entry** | Parts rising and fading in one after another when a page opens |
+| **Divider growth** | The column divider drawing itself from top to bottom; desktop only |
+| **Header entry** | The header's parts fading in, on the first page of a visit |
+| **Scroll fade** | Parts further down the page fading in the first time they enter the window |
 | **Hover** / **focus** | How a part looks under the pointer / when reached with the keyboard |
 
 ## Content

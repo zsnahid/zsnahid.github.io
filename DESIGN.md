@@ -144,10 +144,26 @@ motion:
     duration: 300ms
     delay: 0ms
     timingFunction: cubic-bezier(0.44, 0, 0.56, 1)
-  surface-enter:
+  header-enter:
     duration: 500ms
     delay: 0ms
     timingFunction: cubic-bezier(0.44, 0, 0.34, 0.98)
+  scroll-fade:
+    duration: 800ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.44, 0, 0.34, 0.98)
+  page-exit:
+    duration: 800ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.96, -0.05, 0.3, 1)
+  page-enter:
+    duration: 600ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.96, -0.05, 0.3, 1)
+  divider-grow:
+    duration: 1000ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.85, -0.02, 0.31, 0.96)
 components:
   header:
     backgroundColor: "{colors.surface}"
@@ -381,15 +397,21 @@ Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): th
 
 ## Motion & Micro-interaction
 
-Motion is almost invisible: things fade, they do not travel.
+Motion is quiet and brief: parts rise a short way into place as they fade in, one after another. Values were measured from the template's published code and its running pages. Springs are given as stiffness/damping with a mass of 1, and are written in CSS as sampled `linear()` curves in `src/styles/motion.css`.
 
-- **Page load:** The two columns fade from transparent over 500ms, the right one 100ms after the left.
-- **Scroll into view:** Story cards, category cards, gallery photos and the newsletter panel fade in as they enter from the bottom of the window. The fade follows the scroll position and finishes once 60% of the item is visible. Opacity only: nothing moves or scales. Headings, article text and the footer don't fade on scroll.
-- **Hover:** Links turn Clay, card borders turn Blue, and outline buttons fill with Sand. Cards do not lift or scale.
-- **Focus:** Contact form fields gain a 1px Blue border.
-- **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position.
+- **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
+- **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later, newsletter form at 0.3s. The content column follows: section heading at 0.65s, first card at 0.75s, then a card every 0.09s. On desktop, About's intro also enters line by line, 75ms apart.
+- **Story entry:** On desktop, the image, then the author (0.2–0.4s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
+- **Column divider:** On desktop it grows from top to bottom over 1s, going from solid Clay to 20%. In one column the rule rises in at 0.55s.
+- **Header:** On the first page of a visit only, the bar fades in over 500ms, then the wordmark (0.2s), nav links (0.3s, 0.1s apart) and Search (0.7s).
+- **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
+- **Hover:** Links turn Clay over 200ms. Card borders turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The story count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
+- **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.
+- **Search dialog:** Zooms from 95% while fading in, on a 600/40 spring, as the page darkens. It closes at once, and its height eases to fit new results.
+- **Focus:** Form fields gain a 1px Blue border over 300ms.
+- **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it.
 
-Both fades are plain CSS, so text never depends on JavaScript to become visible. Show content immediately under `prefers-reduced-motion`, in print, and in browsers without scroll-driven animations. **Recommendation:** Give links and buttons a visible 2px Blue `:focus-visible` outline.
+Under `prefers-reduced-motion`, in print and without JavaScript, content is simply visible. Browsers without cross-document view transitions (Firefox) load the next page directly, then play the entry. **Recommendation:** Give links and buttons a visible 2px Blue `:focus-visible` outline.
 
 ## Voice & Content Strategy
 

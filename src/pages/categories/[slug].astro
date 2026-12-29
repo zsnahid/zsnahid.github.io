@@ -21,7 +21,7 @@ const posts = (await getPosts()).filter((post) => post.data.category === slug);
 		<div slot="lead" class="icon"><Icon name={icon} size={48} /></div>
 		<p>{description}</p>
 	</Rail>
-	<Section title="Recent Stories">
+	<Section title="Recent Stories" delay={0.65}>
 		<div class="stories">{posts.map((post) => <StoryCard post={post} />)}</div>
 		{posts.length === 0 && <p class="muted">No stories here yet. Check back soon.</p>}
 	</Section>

@@ -8,14 +8,16 @@ interface Props {
 	headline: string;
 	image?: ImageMetadata;
 	form?: boolean;
+	/** Seconds before the headline enters; the text follows 0.1s later. */
+	delay?: number;
 }
-const { headline, image, form = false } = Astro.props;
+const { headline, image, form = false, delay = image ? 0.2 : 0.1 } = Astro.props;
 ---
 
 {
 	image && (
 		<Image
-			class="image"
+			class="image enter"
 			src={image}
 			widths={[400, 800]}
 			sizes="(width >= 1200px) 400px, calc(100vw - 32px)"
@@ -25,12 +27,12 @@ const { headline, image, form = false } = Astro.props;
 		/>
 	)
 }
-<slot name="lead" />
-<h1 class="headline" set:html={headline} />
-<div class="text"><slot /></div>
+{Astro.slots.has('lead') && <div class="enter"><slot name="lead" /></div>}
+<h1 class="headline enter" style={`--delay:${delay}s`} set:html={headline} />
+<div class="text enter" style={`--delay:calc(${delay}s + 0.1s)`}><slot /></div>
 {
 	form && (
-		<div class="form">
+		<div class="form enter" style="--delay:0.3s">
 			<NewsletterForm id="newsletter-rail" variant="rail" />
 		</div>
 	)
@@ -38,6 +40,7 @@ const { headline, image, form = false } = Astro.props;
 
 <style>
 	.image {
+		--rise: 40px;
 		width: 100%;
 		height: 300px;
 		margin-bottom: 28px;

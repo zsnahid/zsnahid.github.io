@@ -4,15 +4,15 @@ import Avatar from './Avatar.astro';
 import SocialLinks from './SocialLinks.astro';
 ---
 
-<div class="who">
+<div class="who enter" style="--delay:0.2s">
 	<Avatar size={56} />
 	<div>
 		<p class="name">by: <strong>{AUTHOR.name}</strong></p>
 		<p class="role">{AUTHOR.role}</p>
 	</div>
 </div>
-<p class="bio">{AUTHOR.bio}</p>
-<SocialLinks />
+<p class="bio enter" style="--delay:0.3s">{AUTHOR.bio}</p>
+<div class="enter" style="--delay:0.4s"><SocialLinks /></div>
 
 <style>
 	.who {

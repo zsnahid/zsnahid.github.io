@@ -37,7 +37,8 @@ Static Astro site implementing `DESIGN.md`. Personal details, page copy, photos,
 - **Search:** `SearchDialog.astro` fetches `/search.json`, generated at build by `src/pages/search.json.ts`.
 - **Icons:** `src/lib/icons.ts` imports SVGs from `@vscode/codicons` (interface) and `simple-icons` (brands), which are inlined at build time. To add one, import it there. Codicons require the credit on the terms page; keep it when replacing that page's placeholder text.
 - **Fonts:** Astro's fonts API downloads them from Google at build time, so builds need network access. A new font is declared in `astro.config.mjs`, loaded by `<Font>` in `BaseHead.astro`, and used through its `cssVariable`. Inter Display is Inter with `font-variation-settings: 'opsz' 32`.
-- **CSS minifier:** it merges `animation-timeline` into the `animation` shorthand, which browsers reject. Keep `animation-timeline` in a separate rule, as in `Header.astro` and `.reveal` in `global.css`, and check scroll effects in a production build.
+- **Motion:** shared curves, the page transition, `.enter` (on load, timed by `--delay`) and `.reveal` (on scroll, marked by `src/scripts/reveal.ts`) are in `src/styles/motion.css`. `<Section delay={…}>` makes a section and its first list enter on load; without it they fade in on scroll. `--delay` is inherited, so a nested `.enter` needs its own.
+- **CSS minifier:** it merges `animation-timeline` into the `animation` shorthand, which browsers reject. Keep `animation-timeline` in a separate rule, as in `Header.astro`, and check scroll effects in a production build.
 
 ## Design
 

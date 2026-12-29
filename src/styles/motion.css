@@ -1,0 +1,142 @@
+/* Motion measured from the Perspective template. Values are listed in DESIGN.md. */
+:root {
+	--ease-surface: cubic-bezier(0.44, 0, 0.34, 0.98);
+	--ease-page: cubic-bezier(0.96, -0.05, 0.3, 1);
+	--ease-divider: cubic-bezier(0.85, -0.02, 0.31, 0.96);
+	/* Springs as sampled curves. Each belongs with the duration beside it. */
+	/* 1100ms, stiffness 300, damping 60 */
+	--spring-enter: linear(0, 0.015 1%, 0.069 2.5%, 0.316 8%, 0.446 11.5%, 0.565 15.5%, 0.669 20%, 0.763 25.5%, 0.84 32%, 0.901 40%, 0.949 51%, 0.981 67.5%, 1);
+	/* 400ms, bounce 0.2 */
+	--spring-hover: linear(0, 0.015 2%, 0.066 4.5%, 0.176 8%, 0.527 17.5%, 0.67 22%, 0.783 26.5%, 0.869 31%, 0.934 36%, 0.982 42%, 1.009 50%, 1.013 64.5%, 1);
+	/* 400ms, no bounce */
+	--spring-menu: linear(0, 0.015 2%, 0.066 4.5%, 0.186 8.5%, 0.45 16.5%, 0.59 21.5%, 0.702 26.5%, 0.794 32%, 0.87 38.5%, 0.928 46.5%, 0.968 57%, 0.992 74.5%, 1);
+	/* 600ms, stiffness 500, damping 60 */
+	--spring-slow: linear(0, 0.017 1.5%, 0.074 3.5%, 0.381 11.5%, 0.523 16%, 0.635 20.5%, 0.729 25.5%, 0.811 31.5%, 0.88 39%, 0.932 48.5%, 0.97 62%, 0.993 85.5%, 1);
+	/* 350ms, stiffness 600, damping 40 */
+	--spring-dialog: linear(0, 0.013 2%, 0.06 4.5%, 0.161 8%, 0.526 18.5%, 0.673 23.5%, 0.788 28.5%, 0.873 33.5%, 0.937 39%, 0.983 46%, 1.008 55.5%, 1.008 76.5%, 1);
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes enter {
+	from {
+		opacity: 0;
+		translate: 0 var(--rise, 20px);
+	}
+}
+
+/* How far the story is scrolled, 0 to 1, for the reading progress bar */
+@property --progress {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+/* How far the wipe in the page transition has travelled, 0 to 1 */
+@property --wipe {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@keyframes page-out {
+	from {
+		--wipe: 0;
+	}
+	to {
+		--wipe: 1;
+		opacity: 0;
+		transform: translateY(60px);
+	}
+}
+@keyframes page-in {
+	from {
+		--wipe: 0;
+		opacity: 0;
+	}
+	to {
+		--wipe: 1;
+	}
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+	/* Entry: parts rise and fade in one after another. Set --delay, and --rise for a longer path. */
+	.enter {
+		animation: enter 1100ms var(--spring-enter) var(--delay, 0s) backwards;
+	}
+
+	/* Scroll fade: runs once, when reveal.ts sees the part enter the window. The .js class is set
+	   in BaseHead, so without scripts everything is simply visible. */
+	.js .reveal:not(.seen) {
+		opacity: 0;
+	}
+	.js .reveal.seen {
+		animation: fade-in 800ms var(--ease-surface) var(--reveal-delay, 0s) backwards;
+	}
+
+	/* The first list on a page enters card by card instead. Later cards keep the scroll fade. */
+	.entering :is(.stories, .category-grid) > :nth-child(-n + 8) {
+		opacity: 1;
+		animation: enter 1100ms var(--spring-enter) calc(var(--delay) + 100ms + 90ms * var(--index, 0))
+			backwards;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(2) {
+		--index: 1;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(3) {
+		--index: 2;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(4) {
+		--index: 3;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(5) {
+		--index: 4;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(6) {
+		--index: 5;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(7) {
+		--index: 6;
+	}
+	.entering :is(.stories, .category-grid) > :nth-child(8) {
+		--index: 7;
+	}
+}
+
+/* Page transition: the old page drops 60px and fades while a soft wipe clears it from the top
+   down; the new page is wiped in the same way. The header stays put. Browsers without
+   cross-document view transitions just load the next page. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+	animation: page-out 800ms var(--ease-page) both;
+	mask-image: linear-gradient(
+		180deg,
+		transparent calc(-100% + 200% * var(--wipe)),
+		black calc(200% * var(--wipe))
+	);
+}
+::view-transition-new(root) {
+	animation: page-in 600ms var(--ease-page) both;
+	mask-image: linear-gradient(
+		180deg,
+		black calc(-100% + 200% * var(--wipe)),
+		transparent calc(200% * var(--wipe))
+	);
+}
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+	animation: none;
+}
+::view-transition-old(site-header) {
+	display: none;
+}
