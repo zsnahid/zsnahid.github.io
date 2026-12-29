@@ -296,7 +296,8 @@ test('long-form text keeps to its maximum width', async ({ page, request }) => {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto(path);
 			const text = await page.locator('.prose').boundingBox();
-			const max = path === story && width >= 1200 ? 650 : 575;
+			// In one column, a story fills the page between its margins
+			const max = path !== story ? 575 : width >= 1200 ? 650 : width - (width < 810 ? 32 : 96);
 			expect(text?.width, `${path} at ${width}px`).toBeLessThanOrEqual(max);
 		}
 	}

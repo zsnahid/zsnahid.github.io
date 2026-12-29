@@ -92,8 +92,10 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 	:is(.meta, .updated) {
 		--delay: 0.2s;
 	}
+	/* Fills the page between its margins, or the content column on desktop */
 	.prose {
 		--delay: 0.4s;
+		max-width: none;
 	}
 	.hero {
 		position: relative;
@@ -187,10 +189,6 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		}
 	}
 	@media (width >= 1200px) {
-		/* Fills the content column, up to 650px */
-		.prose {
-			max-width: none;
-		}
 		.hero {
 			--delay: 0s;
 		}

@@ -341,7 +341,7 @@ A centered container (1248px maximum) holds two columns split by a 1px vertical 
 - **Left rail, 400px, sticky:** Portrait or page image, headline, short text and often the newsletter form. It stays fixed 148px from the top as stories scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
-The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a text column of up to 650px, with a gap of about 100px. In one column, article text stays within 575px.
+The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a text column of up to 650px, with a gap of about 100px. On tablet and mobile, article text fills the page between its margins.
 
 ### Tablet, 810–1199px, and mobile, below 810px
 
@@ -478,4 +478,4 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 - Don't use pure white for page surfaces.
 - Don't use Mist or Clay for small text that readers depend on.
 - Don't add a second accent color.
-- Don't run article text wider than 650px on desktop or 575px on smaller screens, or legal text wider than 575px.
+- Don't run article text wider than 650px on desktop, or legal text wider than 575px.
