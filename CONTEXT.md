@@ -110,10 +110,8 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
 | **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, hover borders | `--primary` |
-| **Midnight Ink** | `#041626` | Headlines, card titles | `--ink` |
-| **Slate** | `#374557` | Article text, labels | `--slate` |
-| **Mist** | `#596577` | Excerpts, bylines, other quiet text | `--mist` |
-| **Clay** | `#A18A6F` | Link hover | `--clay` |
+| **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
+| **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
 | **Linen** | `#F0EFE9` | Panels, search field, social buttons | `--linen` |
 | **Sand** | `#E9E7DD` | Borders, and fields inside panels | `--outline`, `--sand` |

@@ -7,11 +7,9 @@
 	--surface-translucent: #faf9f599;
 	--linen: #f0efe9;
 	--sand: #e9e7dd;
-	--ink: #041626;
 	--slate: #374557;
 	/* DESIGN.md's Mist (#748296), darkened to pass WCAG AA on Paper, Linen and Sand. */
 	--mist: #596577;
-	--clay: #a18a6f;
 	--outline: #e9e7dd;
 	--error: #b3261e;
 
@@ -112,7 +110,7 @@ a {
 	transition: color 200ms var(--ease);
 }
 a:hover {
-	color: var(--clay);
+	color: var(--mist);
 }
 :focus-visible {
 	outline: 2px solid var(--primary);
@@ -125,7 +123,7 @@ hr {
 }
 
 .headline {
-	color: var(--ink);
+	color: var(--slate);
 	font: var(--headline-lg);
 	letter-spacing: -0.03em;
 	text-wrap: balance;
@@ -263,7 +261,7 @@ hr {
 	margin-top: 20px;
 }
 .prose :is(h1, h2, h3, h4, h5, h6) {
-	color: var(--ink);
+	color: var(--slate);
 	font: 600 20px/1.35 var(--font-text);
 	letter-spacing: -0.4px;
 }
@@ -298,7 +296,7 @@ hr {
 	margin-top: 8px;
 }
 .prose strong {
-	color: var(--ink);
+	color: var(--slate);
 	font-weight: 600;
 }
 .prose img {
@@ -350,7 +348,7 @@ hr {
 	text-align: left;
 }
 .prose th {
-	color: var(--ink);
+	color: var(--slate);
 	font-weight: 500;
 }
 .prose :is(iframe, video) {

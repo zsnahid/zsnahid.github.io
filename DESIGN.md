@@ -8,17 +8,14 @@ colors:
   primary: "#0B4FFF"
   primary-hover: "#336DFF"
   on-primary: "#FCFCFC"
-  secondary: "#374557"
-  tertiary: "#A18A6F"
   surface: "#FAF9F5"
   surface-translucent: "#FAF9F599"
   surface-container: "#F0EFE9"
   surface-container-high: "#E9E7DD"
-  on-surface: "#041626"
-  on-surface-variant: "#374557"
+  on-surface: "#374557"
   on-surface-muted: "#748296"
   outline: "#E9E7DD"
-  divider-vertical: "#A18A6F33"
+  divider-vertical: "#59657733"
 typography:
   display-404:
     fontFamily: Oranienbaum
@@ -171,7 +168,7 @@ components:
     textColor: "{colors.on-surface}"
     typography: "{typography.body-sm}"
   nav-link-hover:
-    textColor: "{colors.tertiary}"
+    textColor: "{colors.on-surface-muted}"
   field-search:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
@@ -233,7 +230,7 @@ components:
     height: 54px
   date-badge-month:
     backgroundColor: "{colors.surface-container-high}"
-    textColor: "{colors.on-surface-variant}"
+    textColor: "{colors.on-surface}"
     height: 20px
   input-newsletter:
     backgroundColor: "{colors.surface-container}"
@@ -257,7 +254,7 @@ components:
     borderColor: "{colors.primary}"
   button-social:
     backgroundColor: "{colors.surface-container}"
-    textColor: "{colors.on-surface-variant}"
+    textColor: "{colors.on-surface}"
     rounded: "{rounded.full}"
     size: 44px
   reading-progress:
@@ -287,10 +284,8 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
 - **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-article titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
-- **Midnight Ink (`on-surface`, #041626):** Headlines, card titles, navigation and typed input.
-- **Slate (`secondary` / `on-surface-variant`, #374557):** Article text, form labels, category names and social icons.
-- **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links and outline button labels.
-- **Clay (`tertiary`, #A18A6F):** Text link hover. At 20% opacity it draws the column divider between the left rail and the content.
+- **Slate (`on-surface`, #374557):** Headlines, card titles, navigation, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
+- **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
 - **Linen (`surface-container`, #F0EFE9):** Search pill, newsletter field, social buttons and large panels.
 - **Sand (`surface-container-high`, #E9E7DD):** Fields inside panels, the month strip, and outline button hover. The same value is the `outline` for borders and horizontal rules.
@@ -299,7 +294,6 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 
 | Pair | Ratio | WCAG AA, normal text |
 | --- | --- | --- |
-| Ink on Paper | 17.4:1 | Pass |
 | Slate on Paper | 9.3:1 | Pass |
 | Blue on Paper | 5.6:1 | Pass |
 | White on Blue | 5.7:1 | Pass |
@@ -307,7 +301,6 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | Mist on Paper | 3.7:1 | Fail |
 | Mist on Linen | 3.4:1 | Fail |
 | Mist on Sand | 3.2:1 | Fail |
-| Clay on Paper | 3.1:1 | Fail |
 
 **Recommendation:** Mist is used on the site at 12–16px, below AA. This blog darkens Mist to #596577, which passes AA on Paper, Linen and Sand (5.6, 5.1 and 4.8:1).
 
@@ -402,7 +395,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Clay over 200ms. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The article count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
+- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The article count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
 - **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.
 - **Search field:** Widens to the left over 400ms, on the mobile menu's curve, and narrows the same way; the nav links slide to make room. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Form fields gain a 1px Blue border over 300ms.
@@ -476,6 +469,6 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 - Don't add shadows, gradients or lift effects to cards.
 - Don't set Oranienbaum in bold, or use it for body text, buttons or labels.
 - Don't use pure white for page surfaces.
-- Don't use Mist or Clay for small text that readers depend on.
+- Don't use the template's lighter Mist (#748296) for small text that readers depend on.
 - Don't add a second accent color.
 - Don't run article text wider than 650px on desktop, or legal text wider than 575px.
