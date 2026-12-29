@@ -8,10 +8,8 @@ export const SITE_TITLE = 'Untitled';
 export const SITE_TAGLINE = 'Personal Blog';
 export const SITE_DESCRIPTION = 'A one-line description of this blog goes here.';
 
-export const AUTHOR: { name: string; role: string; bio: string; photo?: ImageMetadata } = {
+export const AUTHOR: { name: string; photo?: ImageMetadata } = {
 	name: 'Your Name',
-	role: 'What you do',
-	bio: 'Two or three short sentences about you and what you write about. They appear beside every story.',
 	// Import an image from src/assets and set it here. Initials are shown until then.
 	photo: undefined,
 };

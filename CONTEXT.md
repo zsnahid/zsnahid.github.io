@@ -6,21 +6,21 @@ Shared names for the parts of this blog, so feedback can be short and exact. `DE
 
 Name the **page**, the **part**, the **screen size** if it matters, and the **change**:
 
-> Home, story card, mobile: make the excerpt two lines.
+> Home, article card, mobile: make the excerpt two lines.
 
-- A part named without a page means **everywhere it appears**. "Story card" changes every list; "story card on the 404 page" changes one.
+- A part named without a page means **everywhere it appears**. "Article card" changes every list; "article card on the 404 page" changes one.
 - A change with no screen size applies to **all sizes**.
 
 ## Pages
 
 | Name | Address | What it is |
 | --- | --- | --- |
-| **Home** | `/` | Introduction, featured stories, recent stories, categories |
-| **All stories** | `/blog/` | Every story, newest first |
-| **Featured** | `/featured/` | Stories marked `featured: true` |
-| **Categories** | `/categories/` | All category cards, with story counts |
-| **Category page** | `/categories/notes/` | The stories in one category |
-| **Story page** | `/blog/first-post/` | One story, open for reading |
+| **Home** | `/` | Introduction, featured articles, recent articles, categories |
+| **All articles** | `/blog/` | Every article, newest first |
+| **Featured** | `/featured/` | Articles marked `featured: true` |
+| **Categories** | `/categories/` | All category cards, with article counts |
+| **Category page** | `/categories/notes/` | The articles in one category |
+| **Article page** | `/blog/first-post/` | One article, open for reading |
 | **About**, **Contact** | `/about/`, `/contact/` | |
 | **Legal pages** | `/legal/…/` | Privacy policy and terms of service |
 | **404** | any wrong address | "Page not found" |
@@ -38,7 +38,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is | File |
 | --- | --- | --- |
 | **Header** | The bar that stays at the top | `Header.astro` |
-| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on story pages, `Story.astro` |
+| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on article pages, `Story.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
 | **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge | `Page.astro` |
 | **Section** | A section heading with its content, such as "Recent Stories" | `Section.astro` |
@@ -54,17 +54,17 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
 | **Nav links** | Home, About, Categories, Contact. The **current link** is blue |
 | **Search field** | The pill in the header. Clicking it makes it wider, ready for typing |
-| **Search results** | The box of matching stories that drops down below the search field |
+| **Search results** | The box of matching articles that drops down below the search field |
 | **Menu button** | The round blue button on mobile and tablet |
 | **Mobile menu** | The large links it opens, on tablet too |
-| **Reading progress bar** | The thin blue line under the header on story pages |
+| **Reading progress bar** | The thin blue line under the header on article pages |
 
 ### Left rail
 
 | Name | What it is |
 | --- | --- |
 | **Portrait** | The round author picture, or initials |
-| **Lead image** | The large picture at the top of the rail on All stories, Featured, Categories, About and Contact |
+| **Lead image** | The large picture at the top of the rail on All articles, Featured, Categories, About and Contact |
 | **Page headline** | The page's largest text, in the headline font |
 | **Intro** | The short grey text under the page headline |
 | **Rail newsletter form** | The email field and Subscribe button at the bottom of the rail; desktop only |
@@ -74,23 +74,23 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is |
 | --- | --- |
 | **Section heading** | The title above a list |
-| **Story card** | One story in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
-| **Byline** | "Category / 2 min read", at the bottom of a story card |
+| **Article card** | One article in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
+| **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
-| **Category card** | One category: **category icon**, name, description and, on the Categories page, the **story count** |
+| **Category card** | One category: **category icon**, name, description and, on the Categories page, the **article count** |
 
-### Story page
+### Article page
 
 | Name | What it is |
 | --- | --- |
-| **Story title** | The blue headline |
-| **Summary** | The grey text under it. The same text is the excerpt on a story card |
+| **Article title** | The blue headline |
+| **Summary** | The grey text under it. The same text is the excerpt on an article card |
 | **Metadata** | Date / category / reading time |
-| **Hero image** | The story's main picture, with an optional **caption** over it. The same picture is the thumbnail on a story card |
-| **Prose** | The story's own text, including its headings, code blocks and images |
+| **Hero image** | The article's main picture, with an optional **caption** over it. The same picture is the thumbnail on an article card |
+| **Prose** | The article's own text, including its headings, code blocks and images |
 | **Share buttons** | The square buttons under "Share this story" |
-| **Author note** | Portrait, name, role, bio and social buttons |
-| **Next story** | The link to another story near the end |
+| **Article outline** | On desktop, the list of the article's main headings under the hero image. The **current section** is bold and blue, with a blue bar beside it |
+| **Next article** | The link to another article near the end |
 
 ### Forms and buttons
 
@@ -109,9 +109,9 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, story titles, hover borders | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, hover borders | `--primary` |
 | **Midnight Ink** | `#041626` | Headlines, card titles | `--ink` |
-| **Slate** | `#374557` | Story text, labels | `--slate` |
+| **Slate** | `#374557` | Article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text | `--mist` |
 | **Clay** | `#A18A6F` | Link hover | `--clay` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
@@ -147,9 +147,9 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | What it means here |
 | --- | --- |
-| **Story** | A blog post. Readers see "story"; files and code say "post" or "blog" |
+| **Article** | A blog post. Most of the site's own text still says "story"; files and code say "post", "blog" or "story" |
 | **Frontmatter** | The settings between `---` lines at the top of a post: title, description, date, category and so on |
-| **Category** | Every story has exactly one. Defined in `src/lib/categories.ts` |
+| **Category** | Every article has exactly one. Defined in `src/lib/categories.ts` |
 | **Site details** | Title, tagline, author, social links and form addresses, all in `src/consts.ts` |
 | **Placeholder** | Stand-in content still to be replaced, such as "Untitled" and "Your Name" |
 
@@ -171,10 +171,10 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | If you say | It could mean | Say instead |
 | --- | --- | --- |
-| "The title" | Blog title, page headline, card title or story title | The exact name |
+| "The title" | Blog title, page headline, card title or article title | The exact name |
 | "The image" | Lead image, hero image, thumbnail or gallery photo | The exact name |
 | "The newsletter" | Rail newsletter form or newsletter panel | The exact name, or "both newsletter forms" |
-| "The card" | Story card or category card | The exact name, or "all cards" |
+| "The card" | Article card or category card | The exact name, or "all cards" |
 | "The panel" | Newsletter panel or contact panel | The exact name, or "both panels" |
 | "The buttons" | Primary, outline, menu, social or share buttons | The kind of button |
 | "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |

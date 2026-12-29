@@ -314,7 +314,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 ## Typography
 
 - **Oranienbaum (400):** Page headlines, section headings, category names and the 404 numeral. Never bold; size supplies the emphasis. (This blog's choice: the template uses Instrument Serif, which is narrower. Oranienbaum has a single weight.)
-- **Geist (400, 500, 600, with italics):** Navigation, cards, body text, subheadings within articles, labels and buttons. 500 is for card titles; 600 is for subheadings and the author's name. (This blog's choice: the template uses Inter Display for subheadings, About page lists and the mobile menu.)
+- **Geist (400, 500, 600, with italics):** Navigation, cards, body text, subheadings within articles, labels and buttons. 500 is for card titles; 600 is for subheadings and the current section in the article outline. (This blog's choice: the template uses Inter Display for subheadings, About page lists and the mobile menu.)
 - **JetBrains Mono (400, 700, with italics):** Code blocks and inline code. Bold and italic come from syntax highlighting.
 
 | Token | Use |
@@ -325,7 +325,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
 | `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
 | `body-md` | Intros, category descriptions, main buttons |
-| `body-sm` | Navigation, excerpts, bylines, form fields |
+| `body-sm` | Navigation, excerpts, bylines, form fields, the article outline |
 | `caption` | Copyright, opt-out note, photo credit, slash separators |
 
 Desktop values are the default; `md` and `sm` hold tablet and mobile overrides. The page headline is largest on tablet (54px), where it has the full page width, and drops to 48px in the narrow desktop rail.
@@ -350,7 +350,7 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 - Navigation collapses to a round blue menu button; Search stays visible.
 - On mobile, story cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
 - The newsletter form leaves the intro area and becomes a Linen panel above the footer, on every page except legal and 404.
-- Articles run in one column: title, summary, metadata, image, text, share buttons, author details, next story, newsletter panel.
+- Articles run in one column: title, summary, metadata, image, text, share buttons, next story, newsletter panel.
 - The 404 page shows only the numeral, message and two buttons, centered, without the story list or footer.
 
 ### Rhythm
@@ -398,7 +398,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 
 - **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later, newsletter form at 0.3s. The content column follows: section heading at 0.65s, first card at 0.75s, then a card every 0.09s. On desktop, About's intro also enters line by line, 75ms apart.
-- **Story entry:** On desktop, the image, then the author (0.2–0.4s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
+- **Story entry:** On desktop, the image, then the article outline (0.2s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
@@ -457,7 +457,7 @@ Two per row on desktop, joined like story cards, with a vertical line between th
 
 ### Article
 
-On desktop, a tall image with the photo credit overlaid stays in the left rail, with the author's details below. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and the author's details follow the share buttons.
+On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and there is no outline.
 
 ### Search field
 

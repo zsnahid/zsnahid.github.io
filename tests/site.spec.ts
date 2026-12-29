@@ -183,6 +183,22 @@ test('reading progress bar follows the scroll', async ({ page, request }) => {
 	await expect.poll(width).toBeGreaterThan(1400);
 });
 
+test('article outline links to each main heading and marks the current one', async ({ page, request }) => {
+	const stories: { url: string }[] = await (await request.get('/search.json')).json();
+	for (const { url } of stories) {
+		await page.goto(url);
+		const headings = page.locator('.prose h2[id]:not(#footnote-label)');
+		const links = page.getByRole('navigation', { name: 'In this article' }).getByRole('link');
+		await expect(links).toHaveText(await headings.allTextContents());
+		if (!(await links.count())) continue;
+		await links.last().click();
+		await expect(headings.last()).toBeInViewport();
+		await expect(links.last()).toHaveAttribute('aria-current', 'location');
+		await page.evaluate(() => scrollTo(0, 0));
+		await expect(links.last()).not.toHaveAttribute('aria-current');
+	}
+});
+
 test('left column stays in place down to the footer', async ({ page }) => {
 	await page.goto('/');
 	const top = () =>

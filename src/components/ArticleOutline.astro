@@ -1,0 +1,90 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+/** Links to an article's main headings. The section being read is marked. */
+interface Props {
+	headings: MarkdownHeading[];
+}
+// Markdown adds a hidden "Footnotes" heading to articles that have footnotes
+const sections = Astro.props.headings.filter(
+	({ depth, slug }) => depth === 2 && slug !== 'footnote-label',
+);
+---
+
+{
+	sections.length > 0 && (
+		<nav class="outline enter" style="--delay:0.2s" aria-labelledby="outline-title">
+			<p id="outline-title">In this article</p>
+			<ul>
+				{sections.map(({ slug, text }) => (
+					<li>
+						<a href={`#${slug}`}>{text}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<script>
+	const outline = document.querySelector<HTMLElement>('.outline');
+	if (outline) {
+		const sections = [...outline.querySelectorAll('a')].flatMap((link) => {
+			const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+			return heading ? [{ link, heading }] : [];
+		});
+		let current: HTMLAnchorElement | undefined;
+		const update = () => {
+			// A heading counts once it is near the top, where its link brings it. The last section may be
+			// too short to get there, so the end of the page always marks it.
+			const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+			const next = atEnd
+				? sections.at(-1)?.link
+				: sections.findLast(({ heading }) => heading.getBoundingClientRect().top < 160)?.link;
+			if (next === current) return;
+			current?.removeAttribute('aria-current');
+			next?.setAttribute('aria-current', 'location');
+			current = next;
+			// Keeps the marked link in view when the outline is too tall for the rail
+			outline.scrollTop = next ? next.offsetTop - outline.clientHeight / 2 : 0;
+		};
+		addEventListener('scroll', update, { passive: true });
+		addEventListener('resize', update);
+		update();
+	}
+</script>
+
+<style>
+	.outline {
+		position: relative;
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		font: var(--body-sm);
+	}
+	p {
+		margin-bottom: 8px;
+		color: var(--ink);
+		font-weight: 600;
+	}
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: block;
+		padding: 5px 0 5px 14px;
+		/* The links touch, so their borders form one line */
+		border-left: 2px solid var(--outline);
+		color: var(--mist);
+		outline-offset: -2px;
+	}
+	a:hover {
+		color: var(--clay);
+	}
+	a[aria-current] {
+		border-color: var(--primary);
+		color: var(--primary);
+		font-weight: 600;
+	}
+</style>
