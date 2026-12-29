@@ -1,0 +1,41 @@
+---
+interface Props {
+	title: string;
+	action?: { label: string; href: string };
+}
+const { title, action } = Astro.props;
+---
+
+<section>
+	<div class="head">
+		<h2>{title}</h2>
+		{action && <a class="button-outline" href={action.href}>{action.label}</a>}
+	</div>
+	<slot />
+</section>
+
+<style>
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		min-height: 42px;
+		margin-bottom: 16px;
+	}
+	h2 {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--ink);
+		font: var(--headline-md);
+	}
+	h2::before {
+		content: '';
+		flex: none;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--primary);
+	}
+</style>

@@ -1,0 +1,19 @@
+---
+import image from '../../assets/blog-placeholder-3.jpg';
+import CategoryCard from '../../components/CategoryCard.astro';
+import Rail from '../../components/Rail.astro';
+import Section from '../../components/Section.astro';
+import Page from '../../layouts/Page.astro';
+import { CATEGORY_SLUGS } from '../../lib/categories';
+---
+
+<Page title="Categories" description="Browse every story by topic.">
+	<Rail slot="rail" headline="Pick a topic. Wander off." image={image}>
+		<p>Everything I write lands in one of these. A sentence or two about your topics goes here.</p>
+	</Rail>
+	<Section title="Explore Categories">
+		<div class="category-grid">
+			{CATEGORY_SLUGS.map((slug) => <CategoryCard slug={slug} showCount />)}
+		</div>
+	</Section>
+</Page>

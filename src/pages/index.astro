@@ -1,59 +1,64 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Avatar from '../components/Avatar.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import Rail from '../components/Rail.astro';
+import Section from '../components/Section.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { AUTHOR, SITE_DESCRIPTION } from '../consts';
+import Page from '../layouts/Page.astro';
+import { CATEGORY_SLUGS } from '../lib/categories';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const featured = posts.filter((post) => post.data.featured).slice(0, 4);
+const recent = posts.filter((post) => !featured.includes(post)).slice(0, 8);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page description={SITE_DESCRIPTION} newsletter="narrow">
+	<Rail slot="rail" headline={`Hey! I’m ${AUTHOR.name}.<br>I write things down here.`} form>
+		<div slot="lead" class="portrait"><Avatar size={120} /></div>
+		<p>
+			A short, friendly introduction goes here. Say who you are, what you write about, and why someone
+			might want to stick around.
+		</p>
+	</Rail>
+
+	{
+		featured.length > 0 && (
+			<Section title="Featured Stories" action={{ label: 'View all', href: '/featured/' }}>
+				<div class="stories">
+					{featured.map((post) => (
+						<StoryCard post={post} />
+					))}
+				</div>
+			</Section>
+		)
+	}
+	{
+		recent.length > 0 && (
+			<Section title="Recent Stories">
+				<div class="stories">
+					{recent.map((post) => (
+						<StoryCard post={post} />
+					))}
+				</div>
+				<div class="section-action">
+					<a class="button-outline" href="/blog/">
+						All stories
+					</a>
+				</div>
+			</Section>
+		)
+	}
+	<Section title="Categories">
+		<div class="category-grid">
+			{CATEGORY_SLUGS.map((slug) => <CategoryCard slug={slug} />)}
+		</div>
+	</Section>
+</Page>
+
+<style>
+	.portrait {
+		margin-bottom: 24px;
+	}
+</style>

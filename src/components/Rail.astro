@@ -1,0 +1,71 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import NewsletterForm from './NewsletterForm.astro';
+
+/** The usual left-rail content: an image or lead slot, headline, text and optional form. */
+interface Props {
+	headline: string;
+	image?: ImageMetadata;
+	form?: boolean;
+}
+const { headline, image, form = false } = Astro.props;
+---
+
+{
+	image && (
+		<Image
+			class="image"
+			src={image}
+			widths={[400, 800]}
+			sizes="(width >= 1200px) 400px, calc(100vw - 32px)"
+			alt=""
+			loading="eager"
+			fetchpriority="high"
+		/>
+	)
+}
+<slot name="lead" />
+<h1 class="headline" set:html={headline} />
+<div class="text"><slot /></div>
+{
+	form && (
+		<div class="form">
+			<NewsletterForm id="newsletter-rail" variant="rail" />
+		</div>
+	)
+}
+
+<style>
+	.image {
+		width: 100%;
+		height: 300px;
+		margin-bottom: 28px;
+		border-radius: 12px;
+		object-fit: cover;
+	}
+	.text {
+		margin-top: 16px;
+		color: var(--mist);
+		text-wrap: pretty;
+	}
+	.form {
+		display: none;
+	}
+	@media (width >= 810px) {
+		.image {
+			height: 460px;
+		}
+	}
+	@media (width >= 1200px) {
+		.image {
+			flex: 0 1 375px;
+			min-height: 160px;
+		}
+		.form {
+			display: block;
+			margin-top: auto;
+			padding-top: 32px;
+		}
+	}
+</style>

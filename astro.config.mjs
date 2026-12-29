@@ -8,28 +8,34 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://zsnahid.github.io',
 	integrations: [mdx(), sitemap()],
+	markdown: { shikiConfig: { theme: 'github-light' } },
+	// Fonts are downloaded at build time and served from this site.
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			provider: fontProviders.google(),
+			name: 'Instrument Serif',
+			cssVariable: '--font-serif',
+			weights: [400],
+			styles: ['normal'],
+			fallbacks: ['serif'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Geist',
+			cssVariable: '--font-sans',
+			weights: ['400 600'],
+			styles: ['normal'],
 			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+		},
+		{
+			// Inter at its largest optical size is Inter Display.
+			provider: fontProviders.google(),
+			name: 'Inter',
+			cssVariable: '--font-display',
+			weights: ['400 600'],
+			styles: ['normal'],
+			fallbacks: ['sans-serif'],
+			options: { experimental: { variableAxis: { opsz: [['14', '32']] } } },
 		},
 	],
 });

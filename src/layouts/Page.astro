@@ -1,0 +1,160 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { SITE_TITLE } from '../consts';
+
+/**
+ * The shell for every page: a sticky left rail (slot "rail") and a right column
+ * (default slot) that ends with the newsletter panel and footer. One column below 1200px.
+ */
+interface Props {
+	title?: string;
+	description: string;
+	image?: ImageMetadata;
+	/** `article` widens the rail, narrows the text and adds the reading progress bar. */
+	variant?: 'default' | 'article' | 'not-found';
+	/** `narrow` shows the panel only below 1200px. */
+	newsletter?: 'always' | 'narrow' | 'never';
+}
+const { title, description, image, variant = 'default', newsletter = 'always' } = Astro.props;
+const isArticle = variant === 'article';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={title ? `${title} | ${SITE_TITLE}` : SITE_TITLE}
+			description={description}
+			image={image}
+			type={isArticle ? 'article' : 'website'}
+		/>
+	</head>
+	<body>
+		<a class="sr-only skip-link" href="#content">Skip to content</a>
+		<Header progress={isArticle} />
+		<div class:list={['page', variant]}>
+			<main>
+				<span id="content" class="target" tabindex="-1"></span>
+				<div class="rail fade"><slot name="rail" /></div>
+				<div class="divider"></div>
+				<div class="content fade fade-late"><slot /></div>
+			</main>
+			<div class="end">
+				{
+					newsletter !== 'never' && (
+						<div class:list={[{ narrow: newsletter === 'narrow' }]}>
+							<NewsletterForm id="newsletter-panel" variant="panel" />
+						</div>
+					)
+				}
+				<Footer />
+			</div>
+		</div>
+	</body>
+</html>
+
+<style>
+	.page {
+		max-width: calc(1248px + 2 * var(--page-margin));
+		margin-inline: auto;
+		padding: calc(var(--page-top) - var(--header-height)) var(--page-margin) 0;
+	}
+	.target {
+		position: absolute;
+		outline: 0;
+	}
+	.divider {
+		margin-block: 48px;
+		border-top: 1px solid var(--outline);
+	}
+	.content {
+		display: grid;
+		gap: var(--section-gap);
+	}
+	.content > :global(*),
+	.end > * {
+		min-width: 0;
+	}
+	.end {
+		display: grid;
+		gap: var(--section-gap);
+		margin-top: var(--section-gap);
+	}
+
+	@media (width < 1200px) {
+		/* The story's title, photo and text interleave, so both columns dissolve into one. */
+		.article main {
+			display: flex;
+			flex-direction: column;
+		}
+		.article :is(.rail, .content) {
+			display: contents;
+		}
+		.article .divider {
+			display: none;
+		}
+		.article :global(.article-head) {
+			order: -1;
+			margin-bottom: 40px;
+		}
+		.article :global(.hero) {
+			margin-bottom: 48px;
+		}
+		.not-found :is(.divider, .content, .end) {
+			display: none;
+		}
+	}
+
+	@media (width >= 1200px) {
+		.page {
+			display: grid;
+			grid-template-columns: 400px minmax(54px, 198px) minmax(600px, 650px);
+			grid-template-rows: auto 1fr;
+			align-items: start;
+		}
+		.page.article {
+			grid-template-columns: minmax(400px, 500px) minmax(80px, 121px) minmax(540px, 575px);
+		}
+		main {
+			display: contents;
+		}
+		.rail,
+		.divider {
+			grid-row: 1 / span 2;
+			height: calc(100vh - var(--page-top) - 32px);
+			min-height: 480px;
+		}
+		.rail {
+			display: flex;
+			grid-column: 1;
+			flex-direction: column;
+		}
+		.divider {
+			grid-column: 2;
+			justify-self: center;
+			width: 1px;
+			margin: 0;
+			border: 0;
+			background: var(--divider);
+		}
+		.content,
+		.end {
+			grid-column: 3;
+		}
+		.narrow {
+			display: none;
+		}
+		/* On short windows the rail scrolls with the page, so nothing is cut off. */
+		@media (min-height: 700px) {
+			.rail,
+			.divider {
+				position: sticky;
+				top: var(--page-top);
+			}
+		}
+	}
+</style>

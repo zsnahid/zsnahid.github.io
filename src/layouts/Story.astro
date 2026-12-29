@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import AuthorNote from '../components/AuthorNote.astro';
+import ShareLinks from '../components/ShareLinks.astro';
+import { CATEGORIES } from '../lib/categories';
+import { longDate, type Post, postUrl, readingTime } from '../lib/posts';
+import Page from './Page.astro';
+
+interface Props {
+	post: Post;
+	next?: Post;
+}
+const { post, next } = Astro.props;
+const { title, description, pubDate, updatedDate, category, heroImage, heroCaption } = post.data;
+---
+
+<Page title={title} description={description} image={heroImage} variant="article">
+	<div slot="rail" class="aside">
+		{
+			heroImage && (
+				<figure class="hero">
+					<Image
+						src={heroImage}
+						widths={[500, 960]}
+						sizes="(width >= 1200px) 500px, calc(100vw - 32px)"
+						alt=""
+						loading="eager"
+						fetchpriority="high"
+					/>
+					{heroCaption && <figcaption>{heroCaption}</figcaption>}
+				</figure>
+			)
+		}
+		<div class="author-wide"><AuthorNote /></div>
+	</div>
+
+	<article>
+		<header class="article-head">
+			<h1 class="headline">{title}</h1>
+			<p>{description}</p>
+			<div class="meta slashes">
+				<time datetime={pubDate.toISOString()}>{longDate(pubDate)}</time>
+				<span><a href={`/categories/${category}/`}>{CATEGORIES[category].name}</a></span>
+				<span>{readingTime(post)}</span>
+			</div>
+			{updatedDate && <p class="updated">Updated {longDate(updatedDate)}</p>}
+		</header>
+		<hr class="head-rule" />
+		<div class="prose"><slot /></div>
+		<ShareLinks title={title} url={new URL(postUrl(post), Astro.site)} />
+		<div class="author-narrow">
+			<hr />
+			<AuthorNote />
+		</div>
+		{
+			next && (
+				<aside class="next" aria-label="Next story">
+					<div>
+						<p>Next Story</p>
+						<h2>
+							<a href={postUrl(next)}>{next.data.title}</a>
+						</h2>
+					</div>
+					{next.data.heroImage && (
+						<Image
+							src={next.data.heroImage}
+							widths={[240, 800]}
+							sizes="(width >= 810px) 117px, calc(100vw - 32px)"
+							alt=""
+						/>
+					)}
+				</aside>
+			)
+		}
+	</article>
+</Page>
+
+<style>
+	/* Below 1200px these wrappers dissolve so Page can order the pieces in one column. */
+	.aside,
+	article {
+		display: contents;
+	}
+	.hero {
+		position: relative;
+		overflow: hidden;
+		border-radius: 12px;
+	}
+	.hero img {
+		width: 100%;
+		height: 300px;
+		object-fit: cover;
+	}
+	/* Darkens the photo's lower edge so the caption stays readable */
+	figcaption {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 80px 16px 14px;
+		background: linear-gradient(transparent, rgb(4 22 38 / 0.85));
+		color: var(--on-primary);
+		font: var(--caption);
+		text-align: center;
+	}
+	h1.headline {
+		color: var(--primary);
+	}
+	.article-head > p {
+		max-width: 520px;
+		margin-top: 16px;
+		color: var(--mist);
+		text-wrap: pretty;
+	}
+	.meta {
+		margin-top: 16px;
+		color: var(--ink);
+		font: var(--body-sm);
+	}
+	.article-head > .updated {
+		margin-top: 8px;
+		font: var(--body-sm);
+	}
+	.head-rule,
+	.author-wide {
+		display: none;
+	}
+	.author-narrow hr {
+		margin-block: 48px;
+	}
+	.next {
+		position: relative;
+		display: grid;
+		gap: 24px;
+		margin-top: 48px;
+		padding-block: 48px;
+		border-block: 1px solid var(--outline);
+	}
+	.next p {
+		margin-bottom: 8px;
+		color: var(--mist);
+		font: var(--body-sm);
+	}
+	.next h2 {
+		color: var(--primary);
+		font: var(--headline-md);
+		text-wrap: balance;
+	}
+	.next a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.next img {
+		width: 100%;
+		height: 300px;
+		border-radius: 8px;
+		object-fit: cover;
+	}
+	@media (width >= 810px) {
+		.hero img {
+			height: 480px;
+		}
+		.next {
+			align-items: center;
+		}
+		.next:has(img) {
+			grid-template-columns: 117px 1fr;
+		}
+		.next img {
+			order: -1;
+			height: 117px;
+		}
+	}
+	@media (width >= 1200px) {
+		article {
+			display: block;
+		}
+		.aside {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+		/* The photo gives up height first when the window is short */
+		.hero {
+			flex: 0 1 524px;
+			min-height: 200px;
+			margin-bottom: 24px;
+		}
+		.hero img {
+			height: 100%;
+		}
+		.author-wide {
+			display: block;
+		}
+		.author-narrow {
+			display: none;
+		}
+		.head-rule {
+			display: block;
+			margin-block: 48px;
+		}
+	}
+</style>

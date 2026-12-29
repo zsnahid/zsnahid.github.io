@@ -1,0 +1,34 @@
+---
+import { SITE_TITLE } from '../consts';
+
+// Split at the first "i" so its dot can be drawn in blue over a dotless "ı".
+const at = SITE_TITLE.indexOf('i');
+const [before, after] =
+	at === -1 ? [SITE_TITLE, ''] : [SITE_TITLE.slice(0, at), SITE_TITLE.slice(at + 1)];
+---
+
+<span class="wordmark" aria-hidden="true">{before}{at !== -1 && <span class="i">ı</span>}{after}</span>
+
+<style>
+	.wordmark {
+		font-family: var(--font-serif);
+		letter-spacing: -0.02em;
+		line-height: 1;
+		white-space: nowrap;
+		color: var(--ink);
+	}
+	.i {
+		position: relative;
+	}
+	.i::before {
+		content: '';
+		position: absolute;
+		top: 0.235em;
+		left: 50%;
+		width: 0.115em;
+		aspect-ratio: 1;
+		translate: -55% 0;
+		border-radius: 50%;
+		background: var(--primary);
+	}
+</style>

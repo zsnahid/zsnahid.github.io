@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { AUTHOR } from '../consts';
+
+interface Props {
+	size: number;
+}
+const { size } = Astro.props;
+const initials = AUTHOR.name
+	.split(/\s+/)
+	.map((word) => word[0])
+	.slice(0, 2)
+	.join('');
+---
+
+{
+	AUTHOR.photo ? (
+		<Image class="avatar" src={AUTHOR.photo} width={size} height={size} densities={[1, 2]} alt="" />
+	) : (
+		<span class="avatar" aria-hidden="true" style={`--size:${size}px`}>
+			{initials}
+		</span>
+	)
+}
+
+<style>
+	.avatar {
+		flex: none;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+	span.avatar {
+		display: grid;
+		place-items: center;
+		width: var(--size);
+		height: var(--size);
+		background: var(--sand);
+		color: var(--slate);
+		font: 400 calc(var(--size) * 0.42) / 1 var(--font-serif);
+	}
+</style>

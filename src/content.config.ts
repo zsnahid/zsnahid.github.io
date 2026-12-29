@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORY_SLUGS } from './lib/categories';
 
 const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
@@ -13,7 +14,11 @@ const blog = defineCollection({
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
+			category: z.enum(CATEGORY_SLUGS),
+			featured: z.boolean().default(false),
 			heroImage: z.optional(image()),
+			// Shown over the image on the story page, e.g. a photo credit
+			heroCaption: z.string().optional(),
 		}),
 });
 

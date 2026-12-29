@@ -1,0 +1,168 @@
+---
+import image from '../assets/blog-placeholder-5.jpg';
+import Icon from '../components/Icon.astro';
+import Rail from '../components/Rail.astro';
+import Section from '../components/Section.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { CONTACT_FORM_ACTION } from '../consts';
+import Page from '../layouts/Page.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Page title="Contact" description="Send me a message." newsletter="narrow">
+	<Rail slot="rail" headline="Say hello 👋" image={image}>
+		<p>Ideas, questions, or just a friendly note. Send it my way, I read everything.</p>
+	</Rail>
+
+	<section class="panel" aria-labelledby="contact-title">
+		<div class="icon"><Icon name="mail" size={48} strokeWidth={1.5} /></div>
+		<h2 id="contact-title">Tell me what’s on your mind.</h2>
+		<form method="post" action={CONTACT_FORM_ACTION || undefined} data-form>
+			<div>
+				<label for="name">Full name</label>
+				<input class="field" id="name" name="name" autocomplete="name" data-error="name-error" required />
+				<span class="field-error" id="name-error">Enter your name.</span>
+			</div>
+			<div>
+				<label for="email">Email</label>
+				<input
+					class="field"
+					id="email"
+					type="email"
+					name="email"
+					autocomplete="email"
+					data-error="email-error"
+					required
+				/>
+				<span class="field-error" id="email-error">Enter an email address like name@email.com.</span>
+			</div>
+			<div class="wide select">
+				<label for="reason">Reason</label>
+				<select class="field" id="reason" name="reason">
+					<option>Question</option>
+					<option>Idea</option>
+					<option>Just saying hi</option>
+				</select>
+			</div>
+			<div class="wide">
+				<label for="message">Message</label>
+				<textarea class="field" id="message" name="message" rows="4" data-error="message-error" required
+				></textarea>
+				<span class="field-error" id="message-error">Write a message first.</span>
+			</div>
+			<div class="wide">
+				<button type="submit">Send message</button>
+				<p class="form-status" role="status"></p>
+			</div>
+		</form>
+	</section>
+
+	<Section title="Recent Stories">
+		<div class="stories">{posts.map((post) => <StoryCard post={post} />)}</div>
+	</Section>
+</Page>
+
+<script>
+	import '../scripts/forms';
+</script>
+
+<style>
+	.panel {
+		padding: 32px 24px;
+		border-radius: 16px;
+		background: var(--linen);
+	}
+	.icon {
+		color: var(--primary);
+	}
+	h2 {
+		margin: 40px 0;
+		color: var(--ink);
+		font: 400 24px/1.3 var(--font-display);
+		font-variation-settings: 'opsz' 32;
+		letter-spacing: -0.02em;
+	}
+	form {
+		display: grid;
+		gap: 32px 12px;
+	}
+	label {
+		display: block;
+		margin-bottom: 10px;
+		font: var(--body-sm);
+	}
+	.field {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		padding: 12px;
+		border: 1px solid transparent;
+		border-radius: 10px;
+		background: var(--sand);
+		color: var(--ink);
+		/* 16px keeps iOS from zooming in on focus */
+		font: var(--body-md);
+		transition: border-color 300ms var(--ease);
+	}
+	.field:focus {
+		border-color: var(--primary);
+	}
+	textarea {
+		min-height: 100px;
+		resize: vertical;
+	}
+	.select {
+		position: relative;
+	}
+	select {
+		padding-right: 36px;
+		appearance: none;
+	}
+	.select::after {
+		content: '';
+		position: absolute;
+		right: 18px;
+		bottom: 19px;
+		width: 8px;
+		height: 8px;
+		border: solid var(--slate);
+		border-width: 0 1.5px 1.5px 0;
+		rotate: 45deg;
+		pointer-events: none;
+	}
+	button {
+		width: 100%;
+		height: 54px;
+		border: 0;
+		border-radius: 40px;
+		background: var(--primary);
+		color: var(--on-primary);
+		transition: background-color 200ms var(--ease);
+	}
+	button:hover {
+		background: var(--primary-hover);
+	}
+	.form-status:not(:empty) {
+		margin-top: 16px;
+		font: var(--body-sm);
+	}
+	@media (width >= 810px) {
+		.panel {
+			padding: 96px;
+		}
+		form {
+			grid-template-columns: 1fr 1fr;
+		}
+		.wide {
+			grid-column: 1 / -1;
+		}
+		.field {
+			font: var(--body-sm);
+		}
+		button {
+			width: 200px;
+		}
+	}
+</style>

@@ -1,0 +1,35 @@
+---
+import Icon from '../../components/Icon.astro';
+import Rail from '../../components/Rail.astro';
+import Section from '../../components/Section.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import Page from '../../layouts/Page.astro';
+import { CATEGORIES, CATEGORY_SLUGS } from '../../lib/categories';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return CATEGORY_SLUGS.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props;
+const { name, icon, description } = CATEGORIES[slug];
+const posts = (await getPosts()).filter((post) => post.data.category === slug);
+---
+
+<Page title={name} description={description}>
+	<Rail slot="rail" headline={name} form>
+		<div slot="lead" class="icon"><Icon name={icon} size={48} strokeWidth={1.4} /></div>
+		<p>{description}</p>
+	</Rail>
+	<Section title="Recent Stories">
+		<div class="stories">{posts.map((post) => <StoryCard post={post} />)}</div>
+		{posts.length === 0 && <p class="muted">No stories here yet. Check back soon.</p>}
+	</Section>
+</Page>
+
+<style>
+	.icon {
+		margin-bottom: 20px;
+		color: var(--primary);
+	}
+</style>

@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import { AUTHOR } from '../consts';
+import { CATEGORIES } from '../lib/categories';
+import { type Post, postUrl, readingTime } from '../lib/posts';
+
+interface Props {
+	post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, category, heroImage } = post.data;
+---
+
+<article class:list={['card', { 'has-image': heroImage }]}>
+	<time datetime={pubDate.toISOString()}>
+		<span class="month">{pubDate.toLocaleDateString('en-US', { month: 'short' })}</span>
+		<span class="day">{pubDate.getDate()}</span>
+		<span class="sr-only">{pubDate.getFullYear()}</span>
+	</time>
+	<div class="text">
+		<h3><a href={postUrl(post)}>{title}</a></h3>
+		<p class="excerpt">{description}</p>
+		<div class="byline slashes">
+			<span>by: {AUTHOR.name}</span>
+			<span>{CATEGORIES[category].name}</span>
+			<span>{readingTime(post)}</span>
+		</div>
+	</div>
+	{
+		heroImage && (
+			<Image
+				class="thumb"
+				src={heroImage}
+				widths={[300, 450, 800]}
+				sizes="(width >= 810px) 150px, calc(100vw - 64px)"
+				alt=""
+			/>
+		)
+	}
+</article>
+
+<style>
+	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 15px;
+		border: 1px solid var(--outline);
+		border-radius: 16px;
+		transition: border-color 200ms var(--ease);
+	}
+	.card:hover {
+		border-color: var(--primary);
+	}
+	time {
+		flex: none;
+		width: 50px;
+		height: 54px;
+		overflow: hidden;
+		border: 1px solid var(--outline);
+		border-radius: 8px;
+		color: var(--mist);
+		text-align: center;
+	}
+	.month {
+		display: block;
+		height: 20px;
+		background: var(--sand);
+		color: var(--slate);
+		font: 400 12px/20px var(--font-sans);
+	}
+	.day {
+		display: block;
+		font: 400 16px/32px var(--font-sans);
+	}
+	.text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+	h3 {
+		color: var(--ink);
+		font: var(--title-md);
+		text-wrap: balance;
+	}
+	h3 a:hover {
+		color: inherit;
+	}
+	/* The title's link covers the whole card */
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: -1px;
+		border-radius: 16px;
+	}
+	h3 a:focus-visible {
+		outline: 0;
+	}
+	h3 a:focus-visible::after {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+	.excerpt {
+		display: -webkit-box;
+		margin: 8px 0 24px;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		color: var(--mist);
+		font: var(--body-sm);
+	}
+	.byline {
+		margin-top: auto;
+		padding-top: 16px;
+		border-top: 1px solid var(--outline);
+		color: var(--mist);
+		font: var(--body-sm);
+	}
+	.thumb {
+		width: 100%;
+		height: 200px;
+		border-radius: 12px;
+		object-fit: cover;
+	}
+	@media (width < 810px) {
+		.thumb {
+			order: -1;
+		}
+		.has-image time {
+			position: absolute;
+			top: 153px;
+			right: 23px;
+			border-color: var(--on-primary);
+			background: var(--on-primary);
+		}
+	}
+	@media (width >= 810px) {
+		.card {
+			flex-direction: row;
+			gap: 16px;
+			min-height: 196px;
+			padding: 23px;
+		}
+		.excerpt {
+			max-width: 350px;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+		}
+		.byline {
+			padding-top: 0;
+			border: 0;
+		}
+		.thumb {
+			width: 150px;
+			height: 148px;
+			margin-left: 16px;
+		}
+	}
+</style>

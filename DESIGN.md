@@ -296,7 +296,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | Mist on Sand | 3.2:1 | Fail |
 | Clay on Paper | 3.1:1 | Fail |
 
-**Recommendation:** Mist is used on the site at 12–16px, below AA. Use Slate for any small text the reader needs, or darken Mist.
+**Recommendation:** Mist is used on the site at 12–16px, below AA. This blog darkens Mist to #596577, which passes AA on Paper, Linen and Sand (5.6, 5.1 and 4.8:1).
 
 ## Typography
 
@@ -426,7 +426,7 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 
 - **Newsletter:** A Linen field and Subscribe button side by side, 8px apart, with the opt-out note below.
 - **Contact:** A Linen panel with 96px padding and Sand fields. Labels sit 10px above fields, and rows are 32px apart.
-- **Recommendation:** Error and success states were not observed, so define them before building. Pair any color with text.
+- **Errors (this blog's addition):** Error and success states were not observed on the site. An invalid field gets a #B3261E border with a short message in the same color below it. Form status is plain Slate text under the button.
 
 ### Article
 

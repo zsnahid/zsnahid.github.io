@@ -1,0 +1,25 @@
+---
+import { brand, type IconName, outline } from '../lib/icons';
+
+interface Props {
+	name: IconName;
+	size?: number;
+	strokeWidth?: number;
+}
+const { name, size = 20, strokeWidth = 1.6 } = Astro.props;
+const isBrand = name in brand;
+const markup = { ...outline, ...brand }[name];
+---
+
+<svg
+	width={size}
+	height={size}
+	viewBox="0 0 24 24"
+	aria-hidden="true"
+	fill={isBrand ? 'currentColor' : 'none'}
+	stroke={isBrand ? 'none' : 'currentColor'}
+	stroke-width={strokeWidth}
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	set:html={markup}
+/>

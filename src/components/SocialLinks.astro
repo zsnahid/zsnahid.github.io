@@ -1,0 +1,38 @@
+---
+import { SOCIAL_LINKS } from '../consts';
+import Icon from './Icon.astro';
+---
+
+<ul class="social">
+	{
+		SOCIAL_LINKS.map(({ label, icon, href }) => (
+			<li>
+				<a href={href} aria-label={label}>
+					<Icon name={icon} size={icon === 'rss' ? 18 : 15} strokeWidth={2.2} />
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.social {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	a {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: var(--linen);
+		color: var(--slate);
+		transition: background-color 200ms var(--ease);
+	}
+	a:hover {
+		background: var(--sand);
+		color: var(--slate);
+	}
+</style>
