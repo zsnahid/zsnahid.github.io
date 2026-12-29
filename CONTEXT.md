@@ -1,0 +1,179 @@
+# Glossary
+
+Shared names for the parts of this blog, so feedback can be short and exact. `DESIGN.md` holds the full design rules; this file only says what things are called and where they live.
+
+## Giving feedback
+
+Name the **page**, the **part**, the **screen size** if it matters, and the **change**:
+
+> Home, story card, mobile: make the excerpt two lines.
+
+- A part named without a page means **everywhere it appears**. "Story card" changes every list; "story card on the 404 page" changes one.
+- A change with no screen size applies to **all sizes**.
+
+## Pages
+
+| Name | Address | What it is |
+| --- | --- | --- |
+| **Home** | `/` | Introduction, featured stories, recent stories, categories |
+| **All stories** | `/blog/` | Every story, newest first |
+| **Featured** | `/featured/` | Stories marked `featured: true` |
+| **Categories** | `/categories/` | All category cards, with story counts |
+| **Category page** | `/categories/notes/` | The stories in one category |
+| **Story page** | `/blog/first-post/` | One story, open for reading |
+| **About**, **Contact** | `/about/`, `/contact/` | |
+| **Legal pages** | `/legal/…/` | Privacy policy and terms of service |
+| **404** | any wrong address | "Page not found" |
+
+## Screen sizes
+
+| Name | Width | Layout |
+| --- | --- | --- |
+| **Mobile** | below 810px | One column, menu button |
+| **Tablet** | 810–1199px | One column, menu button, wider margins |
+| **Desktop** | 1200px and up | Two columns, links in the header |
+
+## Page layout
+
+| Name | What it is | File |
+| --- | --- | --- |
+| **Header** | The bar that stays at the top | `Header.astro` |
+| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on story pages, `Story.astro` |
+| **Content column** | On desktop, the right column that scrolls | `Page.astro` |
+| **Divider** | The thin line between the two: vertical on desktop, horizontal below | `Page.astro` |
+| **Section** | A section heading with its content, such as "Recent Stories" | `Section.astro` |
+| **Footer** | Everything from the footer wordmark down | `Footer.astro` |
+
+## Parts
+
+### Header and search
+
+| Name | What it is |
+| --- | --- |
+| **Wordmark** | The blog title drawn as a logo. The **footer wordmark** is the huge, half-blurred one |
+| **Wordmark dot** | The blue dot on the wordmark's "i" |
+| **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
+| **Nav links** | Home, About, Categories, Contact. The **current link** is blue |
+| **Search button** | The pill in the header |
+| **Search dialog** | The box that opens over the page, with its **results** |
+| **Menu button** | The round blue button on mobile and tablet |
+| **Mobile menu** | The large links it opens, on tablet too |
+| **Reading progress bar** | The thin blue line under the header on story pages |
+
+### Left rail
+
+| Name | What it is |
+| --- | --- |
+| **Portrait** | The round author picture, or initials |
+| **Lead image** | The large picture at the top of the rail on All stories, Featured, Categories, About and Contact |
+| **Page headline** | The page's largest serif text |
+| **Intro** | The short grey text under the page headline |
+| **Rail newsletter form** | The email field and Subscribe button at the bottom of the rail; desktop only |
+
+### Lists
+
+| Name | What it is |
+| --- | --- |
+| **Section heading** | The serif title above a list |
+| **Story card** | One story in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
+| **Byline** | "by: Name / Category / 2 min read" |
+| **Category card** | One category: **category icon**, name, description and, on the Categories page, the **story count** |
+
+### Story page
+
+| Name | What it is |
+| --- | --- |
+| **Story title** | The blue headline |
+| **Summary** | The grey text under it. The same text is the excerpt on a story card |
+| **Metadata** | Date / category / reading time |
+| **Hero image** | The story's main picture, with an optional **caption** over it. The same picture is the thumbnail on a story card |
+| **Prose** | The story's own text, including its headings, code blocks and images |
+| **Share buttons** | The square buttons under "Share this story" |
+| **Author note** | Portrait, name, role, bio and social buttons |
+| **Next story** | The link to another story near the end |
+
+### Forms and buttons
+
+| Name | What it is |
+| --- | --- |
+| **Newsletter panel** | The large tinted block above the footer. Separate from the rail newsletter form |
+| **Contact panel** | The tinted block holding the contact form |
+| **Field** | Any text box, dropdown or message box |
+| **Primary button** | Solid blue: Subscribe, Send message |
+| **Outline button** | See-through pill with a thin border: "View all", "All stories" |
+| **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
+
+## Colors
+
+Say the name, not the hex. Each is a variable in `src/styles/global.css`.
+
+| Name | Color | Used for | Variable |
+| --- | --- | --- | --- |
+| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, story titles, hover borders | `--primary` |
+| **Midnight Ink** | `#041626` | Headlines, card titles | `--ink` |
+| **Slate** | `#374557` | Story text, labels | `--slate` |
+| **Mist** | `#596577` | Excerpts, bylines, other quiet text | `--mist` |
+| **Clay** | `#A18A6F` | Link hover | `--clay` |
+| **Paper** | `#FAF9F5` | Page and card background | `--surface` |
+| **Linen** | `#F0EFE9` | Panels, search button, social buttons | `--linen` |
+| **Sand** | `#E9E7DD` | Borders, and fields inside panels | `--outline`, `--sand` |
+
+## Type
+
+| Name | Font | Used for |
+| --- | --- | --- |
+| **Serif** | Instrument Serif | Wordmark, page headlines, section headings, category names |
+| **Sans** | Geist | Almost everything else |
+| **Display** | Inter Display | Headings inside prose, mobile menu, About lists |
+
+## Shape, space and motion
+
+| Name | What it means here |
+| --- | --- |
+| **Squircle** | A corner that curves more gradually than a round one: cards, images, fields, Subscribe, share buttons. Safari and Firefox show round corners |
+| **Pill** | Fully rounded ends: Search, outline buttons, Send message |
+| **Circle** | Menu button, social buttons, portrait |
+| **Radius** | How large a corner's curve is |
+| **Hairline** | A 1px border or line. Not the Hairline skill, below |
+| **Page margin** | Space between the content and the screen edge |
+| **Section gap** | Vertical space between sections |
+| **Padding** / **gap** | Space inside a part / space between parts |
+| **Page-load fade** | Both columns fading in when a page opens |
+| **Scroll fade** | Cards, panels and gallery photos fading in as they enter the window |
+| **Hover** / **focus** | How a part looks under the pointer / when reached with the keyboard |
+
+## Content
+
+| Name | What it means here |
+| --- | --- |
+| **Story** | A blog post. Readers see "story"; files and code say "post" or "blog" |
+| **Frontmatter** | The settings between `---` lines at the top of a post: title, description, date, category and so on |
+| **Category** | Every story has exactly one. Defined in `src/lib/categories.ts` |
+| **Site details** | Title, tagline, author, social links and form addresses, all in `src/consts.ts` |
+| **Placeholder** | Stand-in content still to be replaced, such as "Untitled" and "Your Name" |
+
+## Working on the site
+
+| Name | What it means here |
+| --- | --- |
+| **Reference** | Screenshots of the Framer template the design is based on, in `reference/`. Only on this computer |
+| **Spec** | `DESIGN.md`, the design rules |
+| **Token** | A named design value, such as a color or radius, kept in one place |
+| **Codicons**, **Simple Icons** | The sources of the interface icons and the brand logos |
+| **Hairline skill** | The tool that makes interactive line figures: `/hairline-create`, `/hairline-adopt` |
+| **Checks** | The type check and browser tests that must pass before a deploy |
+| **Commit** | Save a change to the project's history on this computer |
+| **Push** | Send commits to GitHub. Pushing to `main` starts a deploy |
+| **Deploy** | Publish to https://zsnahid.github.io |
+
+## Easily confused
+
+| If you say | It could mean | Say instead |
+| --- | --- | --- |
+| "The title" | Blog title, page headline, card title or story title | The exact name |
+| "The image" | Lead image, hero image, thumbnail or gallery photo | The exact name |
+| "The newsletter" | Rail newsletter form or newsletter panel | The exact name, or "both newsletter forms" |
+| "The card" | Story card or category card | The exact name, or "all cards" |
+| "The panel" | Newsletter panel or contact panel | The exact name, or "both panels" |
+| "The buttons" | Primary, outline, search, menu, social or share buttons | The kind of button |
+| "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |

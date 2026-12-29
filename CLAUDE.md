@@ -41,6 +41,8 @@ Static Astro site implementing `DESIGN.md`. Personal details, page copy, photos,
 
 ## Design
 
+`CONTEXT.md` is the glossary the user gives feedback with. Read it before acting on design feedback, use its names in replies, and update it when a part is added, renamed or removed.
+
 `DESIGN.md` is the spec. Its tokens are CSS variables in `src/styles/global.css`, along with the Markdown (`.prose`) styles. Breakpoints are 810px and 1200px.
 
 `reference/` holds screenshots of the Framer template the spec is based on, named `<page>-<desktop|tablet|mobile>.png` (1440, 1024 and 390px wide) and `state-*.png`. It is gitignored, so it may be missing from a fresh clone. The template's photos, logo and copy are someone else's work: use them as a visual guide only, never in the site.
