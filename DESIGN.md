@@ -212,16 +212,12 @@ components:
     borderColor: "{colors.outline}"
     rounded: "{rounded.none}"
     padding: 24px 0px
-  card-article-hover:
-    borderColor: "{colors.primary}"
   card-category:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
     rounded: "{rounded.none}"
     padding: 28px 0px
     height: 250px
-  card-category-hover:
-    borderColor: "{colors.primary}"
   date-badge:
     borderColor: "{colors.outline}"
     textColor: "{colors.on-surface-muted}"
@@ -283,7 +279,7 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-article titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
+- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
 - **Slate (`on-surface`, #374557):** Headlines, card titles, navigation, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
@@ -395,7 +391,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The article count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
+- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline, social and share buttons fill with Sand on a 400ms spring with a slight bounce. Pointing at a date badge swaps the month and day for the year. Cards have no hover effect of their own for now.
 - **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.
 - **Search field:** Widens to the left over 400ms, on the mobile menu's curve, and narrows the same way; the nav links slide to make room. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Form fields gain a 1px Blue border over 300ms.
@@ -426,7 +422,7 @@ A plain `headline-md` title, with no bullet. An outline button such as "View all
 
 ### Article card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. The content runs the full width of the column, with no side padding. On hover, the lines above and below a card turn Blue.
+Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. The content runs the full width of the column, with no side padding.
 
 ### Date badge
 
@@ -434,7 +430,7 @@ A 50×54px outlined tile with the month on a Linen strip and the day below. On m
 
 ### Category card
 
-Two per row on desktop, joined like article cards, with a vertical line between the columns and 28px on each side of it. The outer sides have no padding. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined article count at the top right, which fills on card hover.
+Two per row on desktop, joined like article cards, with a vertical line between the columns and 28px on each side of it. The outer sides have no padding. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined article count at the top right.
 
 ### Buttons
 

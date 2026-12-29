@@ -109,7 +109,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, hover borders | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, field focus borders | `--primary` |
 | **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |

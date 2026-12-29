@@ -187,8 +187,8 @@ hr {
 
 /* Lists of cards */
 /* Joined cards: neighbours overlap by 1px to share a line. The lines above and below the group are
-   transparent until hover. The cards have no space or line at the sides, except beside the line
-   between two columns. They read --edges. */
+   transparent. The cards have no space or line at the sides, except beside the line between two
+   columns. They read --edges. */
 .articles,
 .category-grid {
 	display: grid;
@@ -205,8 +205,8 @@ hr {
 :is(.articles, .category-grid) > :not(:first-child) {
 	margin-top: -1px;
 }
-/* Keeps the hover lines and focus outline above the neighbours */
-:is(.articles, .category-grid) > :is(:hover, :focus-within) {
+/* Keeps the focus outline above the neighbours */
+:is(.articles, .category-grid) > :focus-within {
 	z-index: 1;
 }
 @media (width >= 810px) {
