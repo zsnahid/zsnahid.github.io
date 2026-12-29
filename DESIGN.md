@@ -247,10 +247,6 @@ components:
     textColor: "{colors.on-surface-variant}"
     rounded: "{rounded.full}"
     size: 44px
-  section-bullet:
-    backgroundColor: "{colors.primary}"
-    rounded: "{rounded.full}"
-    size: 12px
   reading-progress:
     backgroundColor: "{colors.primary}"
     height: 2px
@@ -268,7 +264,7 @@ Four things carry the identity:
 
 1. **Warm paper, not white.** Everything sits on one off-white background.
 2. **Serif for voice, sans for information.** Condensed Instrument Serif speaks; Geist does the work.
-3. **One blue.** It marks actions, icons, section bullets and article titles. The dot on the "i" in the wordmark is the same blue.
+3. **One blue.** It marks actions, icons and article titles. The dot on the "i" in the wordmark is the same blue.
 4. **Hairlines, not shadows.** Structure comes from thin warm borders and generous space.
 
 Color otherwise comes from photography. When a rule is missing, choose the quieter option.
@@ -277,7 +273,7 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, section bullets, article titles, next-story titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
+- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, article titles, next-story titles, card hover and field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the submit button's hover fill.
 - **Midnight Ink (`on-surface`, #041626):** Headlines, card titles, navigation and typed input.
 - **Slate (`secondary` / `on-surface-variant`, #374557):** Article text, form labels, category names and social icons.
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links and outline button labels.
@@ -379,7 +375,7 @@ These keep ordinary round corners:
 | --- | --- |
 | 8px | Date badge |
 | 16px | Panels and the search dialog |
-| Full | Pill buttons (Search, outline and contact Submit), circular buttons (menu and social), portrait, story counts and bullets |
+| Full | Pill buttons (Search, outline and contact Submit), circular buttons (menu and social), portrait and story counts |
 
 Icons are simple rounded blue outlines, about 36px in category cards.
 
@@ -414,7 +410,7 @@ A sticky 75px Paper bar with a hairline below. The wordmark and a small descript
 
 ### Section heading
 
-A 12px blue dot, a 12px gap and a `headline-md` title. An outline button such as "View all" may sit at the far right.
+A plain `headline-md` title, with no bullet. An outline button such as "View all" may sit at the far right.
 
 ### Story card
 
@@ -456,7 +452,7 @@ The blurred wordmark, a one-line description, social buttons, two columns of lin
 ## Do's and Don'ts
 
 - Do keep Paper as the background, and use Linen or Sand to add tone.
-- Do reserve blue for actions, active states, icons, bullets and article titles.
+- Do reserve blue for actions, active states, icons and article titles.
 - Do keep the left rail focused on one image, one headline and one action.
 - Do let photography supply any extra color.
 - Don't add shadows, gradients or lift effects to cards.
