@@ -199,6 +199,28 @@ test('article outline links to each main heading and marks the current one', asy
 	}
 });
 
+test('article outline lights up every section on the way to a far one', async ({ page, request }) => {
+	const articles: { url: string }[] = await (await request.get('/search.json')).json();
+	for (const { url } of articles) {
+		await page.goto(url);
+		if ((await page.locator('.outline a').count()) < 3) continue;
+		const brightest = await page.evaluate(async () => {
+			const links = [...document.querySelectorAll<HTMLElement>('.outline a')];
+			const most = links.map(() => 0);
+			scrollTo(0, document.documentElement.scrollHeight);
+			const lit = (link: HTMLElement) => Number(link.style.getPropertyValue('--lit'));
+			for (const start = performance.now(); performance.now() - start < 5000; ) {
+				await new Promise(requestAnimationFrame);
+				links.forEach((link, i) => (most[i] = Math.max(most[i], lit(link))));
+				if (lit(links.at(-1)!) === 1 && most.every((value) => value > 0.5)) break;
+			}
+			return most;
+		});
+		expect(Math.min(...brightest), url).toBeGreaterThan(0.5);
+		return;
+	}
+});
+
 test('left column stays in place down to the footer', async ({ page }) => {
 	await page.goto('/');
 	const top = () =>

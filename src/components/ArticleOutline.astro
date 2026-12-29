@@ -27,30 +27,87 @@ const sections = Astro.props.headings.filter(
 }
 
 <script>
+	// The highlight rolls down the outline like a notched wheel. It is a spring that chases the
+	// current section, so on the way to a far one it passes through, and lights up, every link
+	// between. The speed limit keeps each of them on screen for a few frames.
+	const STIFFNESS = 420;
+	const DAMPING = 29;
+	const MAX_SPEED = 24; // links per second
+
 	const outline = document.querySelector<HTMLElement>('.outline');
-	if (outline) {
-		const sections = [...outline.querySelectorAll('a')].flatMap((link) => {
+	const list = outline?.querySelector('ul');
+	if (outline && list) {
+		const sections = [...list.querySelectorAll('a')].flatMap((link) => {
 			const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
 			return heading ? [{ link, heading }] : [];
 		});
-		let current: HTMLAnchorElement | undefined;
+		const still = matchMedia('(prefers-reduced-motion: reduce)');
+		// Positions count links: 0 is the first, 1.5 is halfway from the second to the third, and -1
+		// is above the list, before the first section.
+		let target = -1;
+		let position = -1;
+		let speed = 0;
+		let frame = 0;
+		let last = 0;
+
+		const draw = () => {
+			const bounded = Math.min(Math.max(position, 0), sections.length - 1);
+			const from = sections[Math.floor(bounded)].link;
+			const to = sections[Math.ceil(bounded)].link;
+			const part = bounded % 1;
+			const top = from.offsetTop + (to.offsetTop - from.offsetTop) * part;
+			const height = from.offsetHeight + (to.offsetHeight - from.offsetHeight) * part;
+			// Keeps the highlight in view when the outline is too tall for the rail
+			outline.scrollTop = list.offsetTop + top + height / 2 - outline.clientHeight / 2;
+			list.style.setProperty('--bar-top', `${top}px`);
+			list.style.setProperty('--bar-height', `${height}px`);
+			list.style.setProperty('--bar-opacity', String(Math.min(Math.max(position + 1, 0), 1)));
+			sections.forEach(({ link }, i) =>
+				link.style.setProperty('--lit', Math.max(0, 1 - Math.abs(i - position)).toFixed(3)),
+			);
+		};
+		const roll = (now: number) => {
+			// Small steps keep the spring stable when frames are slow
+			for (let left = Math.min(now - last, 32); left > 0; left -= 4) {
+				const step = Math.min(left, 4) / 1000;
+				speed += (STIFFNESS * (target - position) - DAMPING * speed) * step;
+				speed = Math.min(Math.max(speed, -MAX_SPEED), MAX_SPEED);
+				position += speed * step;
+			}
+			last = now;
+			const settled = Math.abs(target - position) < 0.002 && Math.abs(speed) < 0.02;
+			if (settled) position = target;
+			draw();
+			frame = settled ? 0 : requestAnimationFrame(roll);
+		};
 		const update = () => {
 			// A heading counts once it is near the top, where its link brings it. The last section may be
 			// too short to get there, so the end of the page always marks it.
 			const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
 			const next = atEnd
-				? sections.at(-1)?.link
-				: sections.findLast(({ heading }) => heading.getBoundingClientRect().top < 160)?.link;
-			if (next === current) return;
-			current?.removeAttribute('aria-current');
-			next?.setAttribute('aria-current', 'location');
-			current = next;
-			// Keeps the marked link in view when the outline is too tall for the rail
-			outline.scrollTop = next ? next.offsetTop - outline.clientHeight / 2 : 0;
+				? sections.length - 1
+				: sections.findLastIndex(({ heading }) => heading.getBoundingClientRect().top < 160);
+			if (next === target) return;
+			sections[target]?.link.removeAttribute('aria-current');
+			sections[next]?.link.setAttribute('aria-current', 'location');
+			target = next;
+			if (still.matches) {
+				position = target;
+				draw();
+			} else if (!frame) {
+				speed = 0;
+				last = performance.now();
+				frame = requestAnimationFrame(roll);
+			}
 		};
-		addEventListener('scroll', update, { passive: true });
-		addEventListener('resize', update);
-		update();
+		if (sections.length) {
+			addEventListener('scroll', update, { passive: true });
+			addEventListener('resize', () => {
+				update();
+				draw();
+			});
+			update();
+		}
 	}
 </script>
 
@@ -68,23 +125,41 @@ const sections = Astro.props.headings.filter(
 		font-weight: 600;
 	}
 	ul {
+		position: relative;
 		padding: 0;
 		list-style: none;
 	}
+	ul::before,
+	ul::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		width: 2px;
+	}
+	ul::before {
+		inset-block: 0;
+		background: var(--outline);
+	}
+	/* The part of the line that rolls along with the highlight */
+	ul::after {
+		top: 0;
+		height: var(--bar-height, 0);
+		border-radius: 1px;
+		background: var(--primary);
+		opacity: var(--bar-opacity, 0);
+		translate: 0 var(--bar-top, 0);
+	}
+	/* --lit runs from 0 to 1 as the highlight rolls onto a link */
 	a {
 		display: block;
-		padding: 5px 0 5px 14px;
-		/* The links touch, so their borders form one line */
-		border-left: 2px solid var(--outline);
-		color: var(--mist);
+		padding: 5px 0 5px 16px;
+		color: color-mix(in oklab, var(--primary) calc(var(--lit, 0) * 100%), var(--mist));
+		font-weight: calc(400 + 200 * var(--lit, 0));
+		text-indent: calc(4px * var(--lit, 0));
 		outline-offset: -2px;
+		transition: none;
 	}
-	a:hover {
+	a:not([aria-current]):hover {
 		color: var(--clay);
-	}
-	a[aria-current] {
-		border-color: var(--primary);
-		color: var(--primary);
-		font-weight: 600;
 	}
 </style>

@@ -457,7 +457,7 @@ Two per row on desktop, joined like article cards, with a vertical line between 
 
 ### Article
 
-On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next article and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and there is no outline.
+On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The mark rolls like a notched wheel: it springs from link to link with a slight bounce (420/29) and lights up every section it passes, at most 24 a second. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next article and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and there is no outline.
 
 ### Search field
 
