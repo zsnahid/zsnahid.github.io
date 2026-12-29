@@ -377,7 +377,7 @@ These keep ordinary round corners:
 | 16px | Panels and the search dialog |
 | Full | Pill buttons (Search, outline and contact Submit), circular buttons (menu and social), portrait and story counts |
 
-Icons are simple rounded blue outlines, about 36px in category cards.
+Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): thin outlines with soft corners, drawn on a 16px grid. Use them at 16px in buttons, 32px in category cards and 48px as a page or panel lead. Brand logos are [Simple Icons](https://simpleicons.org) at 16px.
 
 ## Motion & Micro-interaction
 

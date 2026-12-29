@@ -4,17 +4,17 @@ import type { IconName } from './icons';
 export const CATEGORIES = {
 	notes: {
 		name: 'Notes',
-		icon: 'pencil',
+		icon: 'edit',
 		description: 'Short thoughts and things worth remembering.',
 	},
 	tutorials: {
 		name: 'Tutorials',
-		icon: 'lifebuoy',
+		icon: 'mortar-board',
 		description: 'Step-by-step guides to things I figured out.',
 	},
 	projects: {
 		name: 'Projects',
-		icon: 'cube',
+		icon: 'package',
 		description: 'What I am building, and how it is going.',
 	},
 	reading: {

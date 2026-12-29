@@ -17,7 +17,7 @@ const posts = (await getPosts()).slice(0, 3);
 	</Rail>
 
 	<section class="panel" aria-labelledby="contact-title">
-		<div class="icon"><Icon name="mail" size={48} strokeWidth={1.5} /></div>
+		<div class="icon"><Icon name="mail" size={48} /></div>
 		<h2 id="contact-title">Tell me what’s on your mind.</h2>
 		<form method="post" action={CONTACT_FORM_ACTION || undefined} data-form>
 			<div>

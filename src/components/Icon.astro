@@ -1,25 +1,25 @@
 ---
-import { brand, type IconName, outline } from '../lib/icons';
+import { type IconName, icons } from '../lib/icons';
 
 interface Props {
 	name: IconName;
+	/** Codicons are drawn on a 16px grid, so multiples of 16 look sharpest. */
 	size?: number;
-	strokeWidth?: number;
 }
-const { name, size = 20, strokeWidth = 1.6 } = Astro.props;
-const isBrand = name in brand;
-const markup = { ...outline, ...brand }[name];
+const { name, size = 16 } = Astro.props;
+const svg = icons[name];
+const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1];
+// Keep only the shapes: a <title> would show as a tooltip, and the icon is decorative.
+const shapes = svg
+	.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '')
+	.replace(/<title>.*?<\/title>/, '');
 ---
 
 <svg
 	width={size}
 	height={size}
-	viewBox="0 0 24 24"
+	viewBox={viewBox}
+	fill="currentColor"
 	aria-hidden="true"
-	fill={isBrand ? 'currentColor' : 'none'}
-	stroke={isBrand ? 'none' : 'currentColor'}
-	stroke-width={strokeWidth}
-	stroke-linecap="round"
-	stroke-linejoin="round"
-	set:html={markup}
+	set:html={shapes}
 />

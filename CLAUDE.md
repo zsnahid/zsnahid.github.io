@@ -35,6 +35,7 @@ Static Astro site implementing `DESIGN.md`. Personal details, page copy, photos,
 - **Page shell:** every page uses `src/layouts/Page.astro`, which has a sticky left rail (`slot="rail"`, usually filled by `Rail.astro`) and a right column that ends with the newsletter panel and footer. `Story.astro` and `Legal.astro` build on it.
 - **Story pages below 1200px:** the rail and content wrappers become `display: contents` so the title, photo and text can be reordered into one column. Changing the markup in `Story.astro` affects that order.
 - **Search:** `SearchDialog.astro` fetches `/search.json`, generated at build by `src/pages/search.json.ts`.
+- **Icons:** `src/lib/icons.ts` imports SVGs from `@vscode/codicons` (interface) and `simple-icons` (brands), which are inlined at build time. To add one, import it there. Codicons require the credit on the terms page; keep it when replacing that page's placeholder text.
 - **Fonts:** Astro's fonts API downloads them from Google at build time, so builds need network access. A new font is declared in `astro.config.mjs`, loaded by `<Font>` in `BaseHead.astro`, and used through its `cssVariable`. Inter Display is Inter with `font-variation-settings: 'opsz' 32`.
 - **CSS minifier:** it merges `animation-timeline` into the `animation` shorthand, which browsers reject. Keep `animation-timeline` in a separate rule, as in `Header.astro` and `.reveal` in `global.css`, and check scroll effects in a production build.
 

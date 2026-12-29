@@ -10,3 +10,7 @@ This is placeholder text, not a real policy. Replace it in `src/pages/legal/term
 ## What to write here
 
 Explain in plain words who owns the content here, how others may quote or reuse it, and any limits on your responsibility for it.
+
+## Credits
+
+Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their colors and sizes were changed. Brand logos are from [Simple Icons](https://simpleicons.org) and belong to their owners.
