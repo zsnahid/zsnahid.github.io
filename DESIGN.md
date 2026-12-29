@@ -166,10 +166,6 @@ motion:
     duration: 600ms
     delay: 0ms
     timingFunction: cubic-bezier(0.96, -0.05, 0.3, 1)
-  divider-grow:
-    duration: 1000ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.85, -0.02, 0.31, 0.96)
 components:
   header:
     backgroundColor: "{colors.surface}"
@@ -350,11 +346,11 @@ A centered container (1248px maximum) holds two columns split by a 1px vertical 
 - **Left rail, 400px, sticky:** Portrait or page image, headline, short text and often the newsletter form. It stays fixed 148px from the top as stories scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
-The line sits midway in the roughly 200px gap between columns. Articles use a 500px image rail and a 575px text column, keeping lines near 65 characters.
+The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a 575px text column, keeping lines near 65 characters.
 
 ### Tablet, 810–1199px, and mobile, below 810px
 
-- The layout becomes one column and a horizontal rule replaces the vertical line.
+- The layout becomes one column and a horizontal rule, running from one screen edge to the other, replaces the vertical line.
 - Page margins are 48px on tablet and 16px on mobile.
 - Navigation collapses to a round blue menu button; Search stays visible.
 - On mobile, story cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
@@ -409,7 +405,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later, newsletter form at 0.3s. The content column follows: section heading at 0.65s, first card at 0.75s, then a card every 0.09s. On desktop, About's intro also enters line by line, 75ms apart.
 - **Story entry:** On desktop, the image, then the author (0.2–0.4s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
-- **Column divider:** On desktop it grows from top to bottom over 1s, going from solid Clay to 20%. In one column the rule rises in at 0.55s.
+- **Column divider:** Does not animate.
 - **Header:** On the first page of a visit only, the bar fades in over 500ms, then the wordmark (0.2s), nav links (0.3s, 0.1s apart) and Search (0.7s).
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
 - **Hover:** Links turn Clay over 200ms. Card borders turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The story count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.

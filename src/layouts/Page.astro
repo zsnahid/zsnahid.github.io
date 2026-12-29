@@ -61,12 +61,6 @@ const isArticle = variant === 'article';
 </html>
 
 <style>
-	@keyframes divider {
-		from {
-			scale: 1 0;
-			opacity: 1;
-		}
-	}
 	.page {
 		max-width: calc(1248px + 2 * var(--page-margin));
 		margin-inline: auto;
@@ -77,13 +71,9 @@ const isArticle = variant === 'article';
 		outline: 0;
 	}
 	.divider {
-		margin-block: 48px;
+		/* Reaches past the page margin to both screen edges */
+		margin: 48px calc(-1 * var(--page-margin));
 		border-top: 1px solid var(--outline);
-	}
-	@media (width < 1200px) and (prefers-reduced-motion: no-preference) {
-		.divider {
-			animation: enter 1100ms var(--spring-enter) 550ms backwards;
-		}
 	}
 	.content {
 		display: grid;
@@ -129,6 +119,7 @@ const isArticle = variant === 'article';
 			grid-template-columns: 400px minmax(54px, 198px) minmax(600px, 650px);
 			grid-template-rows: auto 1fr;
 			align-items: start;
+			min-height: calc(100vh - var(--header-height));
 		}
 		.page.article {
 			grid-template-columns: minmax(400px, 500px) minmax(80px, 121px) minmax(540px, 575px);
@@ -136,32 +127,25 @@ const isArticle = variant === 'article';
 		main {
 			display: contents;
 		}
-		.rail,
-		.divider {
+		.rail {
+			display: flex;
 			grid-row: 1 / span 2;
+			grid-column: 1;
+			flex-direction: column;
 			height: calc(100vh - var(--page-top) - 32px);
 			min-height: 480px;
 		}
-		.rail {
-			display: flex;
-			grid-column: 1;
-			flex-direction: column;
-		}
+		/* Runs from the header to the bottom of the page */
 		.divider {
+			grid-row: 1 / span 2;
 			grid-column: 2;
+			align-self: stretch;
 			justify-self: center;
 			width: 1px;
-			margin: 0;
+			margin: calc(var(--header-height) - var(--page-top)) 0 0;
 			border: 0;
 			background: var(--clay);
 			opacity: 0.2;
-			transform-origin: top;
-		}
-		/* Grows from top to bottom, fading from full Clay to its resting tint */
-		@media (prefers-reduced-motion: no-preference) {
-			.divider {
-				animation: divider 1s var(--ease-divider) backwards;
-			}
 		}
 		.content,
 		.end {
@@ -172,8 +156,7 @@ const isArticle = variant === 'article';
 		}
 		/* On short windows the rail scrolls with the page, so nothing is cut off. */
 		@media (min-height: 700px) {
-			.rail,
-			.divider {
+			.rail {
 				position: sticky;
 				top: var(--page-top);
 			}

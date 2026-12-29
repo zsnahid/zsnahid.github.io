@@ -40,7 +40,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Header** | The bar that stays at the top | `Header.astro` |
 | **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on story pages, `Story.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
-| **Column divider** | The line between the left rail and the content column: vertical on desktop, horizontal on smaller screens | `Page.astro` |
+| **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge | `Page.astro` |
 | **Section** | A section heading with its content, such as "Recent Stories" | `Section.astro` |
 | **Footer** | Everything from the footer wordmark down | `Footer.astro` |
 
@@ -139,7 +139,6 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Padding** / **gap** | Space inside a part / space between parts |
 | **Page transition** | The old page dropping and fading away while the new one appears, after clicking a link |
 | **Entry** | Parts rising and fading in one after another when a page opens |
-| **Divider growth** | The column divider drawing itself from top to bottom; desktop only |
 | **Header entry** | The header's parts fading in, on the first page of a visit |
 | **Scroll fade** | Parts further down the page fading in the first time they enter the window |
 | **Hover** / **focus** | How a part looks under the pointer / when reached with the keyboard |
