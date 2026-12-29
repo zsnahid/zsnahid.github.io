@@ -3,7 +3,7 @@ import type { IconName } from './lib/icons';
 
 // PLACEHOLDERS: everything in this file is meant to be replaced with your own details.
 
-/** Also drawn as the wordmark. The dot on its first "i", if it has one, is blue. */
+/** Also drawn as the wordmark. */
 export const SITE_TITLE = 'Untitled';
 export const SITE_TAGLINE = 'Personal Blog';
 export const SITE_DESCRIPTION = 'A one-line description of this blog goes here.';

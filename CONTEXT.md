@@ -51,7 +51,6 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is |
 | --- | --- |
 | **Wordmark** | The blog title drawn as a logo. The **footer wordmark** is the huge, half-blurred one |
-| **Wordmark dot** | The blue dot on the wordmark's "i" |
 | **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
 | **Nav links** | Home, About, Categories, Contact. The **current link** is blue |
 | **Search button** | The pill in the header |
@@ -122,7 +121,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Font | Used for |
 | --- | --- | --- |
-| **Serif** | Instrument Serif | Wordmark, page headlines, section headings, category names |
+| **Serif** | STIX Two Text | Wordmark, page headlines, section headings, category names |
 | **Sans** | Geist | Almost everything else |
 | **Display** | Inter Display | Headings inside prose, mobile menu, About lists |
 

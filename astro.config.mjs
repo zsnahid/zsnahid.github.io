@@ -13,7 +13,7 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: 'Instrument Serif',
+			name: 'STIX Two Text',
 			cssVariable: '--font-serif',
 			weights: [400],
 			styles: ['normal'],
