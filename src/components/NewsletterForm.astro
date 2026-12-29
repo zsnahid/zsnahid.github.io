@@ -58,7 +58,8 @@ const { id, variant } = Astro.props;
 		height: 48px;
 		padding: 12px 12px 12px 16px;
 		border: 1px solid transparent;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
+		corner-shape: squircle;
 		color: var(--ink);
 		transition: border-color 300ms var(--ease);
 	}
@@ -72,7 +73,8 @@ const { id, variant } = Astro.props;
 	button {
 		height: 48px;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
+		corner-shape: squircle;
 		background: var(--primary);
 		color: var(--on-primary);
 		transition: background-color 200ms var(--ease);

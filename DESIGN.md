@@ -111,6 +111,8 @@ rounded:
   xl: 16px
   card: 28px
   photo: 20px
+  control: 18px
+  share: 7px
   full: 9999px
 spacing:
   xs: 4px
@@ -168,7 +170,7 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.control}"
     height: 48px
     width: 120px
   button-submit:
@@ -224,7 +226,7 @@ components:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.control}"
     padding: 12px 12px 12px 16px
     height: 48px
   panel:
@@ -235,7 +237,7 @@ components:
     backgroundColor: "{colors.surface-container-high}"
     textColor: "{colors.on-surface}"
     typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.control}"
     padding: "{spacing.md}"
     height: 44px
   input-panel-focus:
@@ -362,15 +364,23 @@ There are two exceptions:
 
 Corners are soft, and the radius follows the size and role of the element.
 
+Cards, photos, fields and buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
+
+| Squircle | Round fallback | Use |
+| --- | --- | --- |
+| 7px | 4px | Article share buttons |
+| 18px | 10px | Fields and the Subscribe button |
+| 20px | 12px | Photos |
+| 28px | 16px | Story and category cards |
+| Full | Full | Search, outline, menu, social and contact Submit buttons |
+
+These keep ordinary round corners:
+
 | Radius | Use |
 | --- | --- |
-| 4px | Article share buttons |
 | 8px | Date badge |
-| 10px | Fields and the Subscribe button |
-| 20px squircle | Photos, with `corner-shape: squircle`. 12px round corners where browsers lack support |
-| 28px squircle | Story and category cards, with `corner-shape: squircle`. 16px round corners where browsers lack support |
 | 16px | Panels and the search dialog |
-| Full | Search, outline and social buttons, portrait, bullets |
+| Full | Portrait, story counts and bullets |
 
 Icons are simple rounded blue outlines, about 36px in category cards.
 
@@ -421,10 +431,10 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 
 ### Buttons
 
-- **Primary:** Blue with near-white text. Subscribe is a 10px-radius rectangle matching its field; the contact form's Submit is a larger pill.
+- **Primary:** Blue with near-white text. Subscribe is a rectangle with the same corners as its field; the contact form's Submit is a larger pill.
 - **Outline:** Transparent pill with a Sand border and Mist label, for secondary actions.
 - **Search:** Linen pill with an icon and label.
-- **Social:** 44px Linen circles with Slate icons.
+- **Social:** 44px Linen squircles with Slate icons.
 
 ### Forms
 

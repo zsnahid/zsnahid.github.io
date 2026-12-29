@@ -18,6 +18,8 @@
 
 	--card-radius: 16px;
 	--photo-radius: 12px;
+	--control-radius: 10px;
+	--share-radius: 4px;
 	--header-height: 65px;
 	--page-margin: 16px;
 	--page-top: 120px;
@@ -37,6 +39,8 @@
 	:root {
 		--card-radius: 28px;
 		--photo-radius: 20px;
+		--control-radius: 18px;
+		--share-radius: 7px;
 	}
 }
 @media (width >= 810px) {
@@ -148,7 +152,8 @@ hr {
 	top: 12px;
 	left: 12px;
 	padding: 12px 20px;
-	border-radius: 10px;
+	border-radius: var(--control-radius);
+	corner-shape: squircle;
 	background: var(--primary);
 	color: var(--on-primary);
 }
@@ -173,6 +178,7 @@ hr {
 	padding: 0 16px;
 	border: 1px solid var(--outline);
 	border-radius: 9999px;
+	corner-shape: squircle;
 	background: transparent;
 	color: var(--mist);
 	font: var(--body-sm);
