@@ -48,7 +48,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		gap: 12px;
 		padding: 15px;
 		border: 1px solid var(--outline);
-		border-radius: var(--card-radius);
+		border-radius: var(--corners, var(--card-radius));
 		corner-shape: squircle;
 		transition: border-color 400ms var(--spring-hover);
 	}
@@ -125,7 +125,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		content: '';
 		position: absolute;
 		inset: -1px;
-		border-radius: var(--card-radius);
+		border-radius: var(--corners, var(--card-radius));
 		corner-shape: squircle;
 	}
 	h3 a:focus-visible {

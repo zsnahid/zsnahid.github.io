@@ -362,7 +362,7 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 
 - 8px between title and excerpt, or between a field and its button
 - 16px between a section heading and its first card
-- 24px between cards, and inside story cards
+- No space between cards: neighbours share one border. 24px inside story cards
 - 96px between major sections
 - 10px between gallery images
 
@@ -386,7 +386,7 @@ Cards, photos, fields, Subscribe and the share buttons use squircle corners (`co
 | 7px | 4px | Article share buttons |
 | 18px | 10px | Fields and the Subscribe button |
 | 20px | 12px | Photos |
-| 28px | 16px | Story and category cards |
+| 28px | 16px | Story and category cards (outer corners of each joined group) |
 
 These keep ordinary round corners:
 
@@ -439,7 +439,7 @@ A plain `headline-md` title, with no bullet. An outline button such as "View all
 
 ### Story card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link.
+Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: they share borders, and only the group's outer corners are round. On hover, a card's whole border turns Blue.
 
 ### Date badge
 
@@ -447,7 +447,7 @@ A 50×54px outlined tile with the month on a Sand strip and the day below. On mo
 
 ### Category card
 
-Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined story count at the top right, which fills on card hover.
+Two per row on desktop, joined like story cards. A blue icon sits at the top, with a serif name and two-line description at the bottom. The Categories page adds an outlined story count at the top right, which fills on card hover.
 
 ### Buttons
 
