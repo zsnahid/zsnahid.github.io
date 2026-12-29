@@ -222,6 +222,20 @@ hr {
 		animation-delay: 100ms;
 	}
 }
+/* Cards and panels fade in as they scroll into view. Without browser support, with reduced
+   motion and in print they are simply visible. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: fade-in auto linear both;
+		}
+		/* Kept in its own rule: the minifier merges it into the shorthand above, which browsers reject. */
+		:root .reveal {
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+	}
+}
 
 /* Long-form text from Markdown */
 .prose {

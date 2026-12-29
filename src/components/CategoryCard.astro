@@ -12,7 +12,7 @@ const { name, icon, description } = CATEGORIES[slug];
 const count = (await getPosts()).filter((post) => post.data.category === slug).length;
 ---
 
-<article>
+<article class="reveal">
 	<div class="top">
 		<Icon name={icon} size={36} strokeWidth={1.5} />
 		{showCount && <span class="count">{storyCount(count)}</span>}

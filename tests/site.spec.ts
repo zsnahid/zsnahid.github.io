@@ -1,4 +1,4 @@
-import { type APIRequestContext, expect, test } from '@playwright/test';
+import { type APIRequestContext, expect, type Locator, test } from '@playwright/test';
 import { CONTACT_FORM_ACTION } from '../src/consts';
 
 // Read real stories from the site so these tests don't depend on particular posts.
@@ -142,4 +142,24 @@ test('left column stays in place down to the footer', async ({ page }) => {
 	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
 	await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
 	expect(await top()).toBe(start);
+});
+
+test.describe('scroll fade-in', () => {
+	const opacity = (card: Locator) => card.evaluate((element) => Number(getComputedStyle(element).opacity));
+
+	test('cards fade in as they enter the window', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 500 });
+		await page.goto('/');
+		const card = page.locator('.reveal:visible').last();
+		expect(await opacity(card)).toBe(0);
+		await card.scrollIntoViewIfNeeded();
+		await expect.poll(() => opacity(card)).toBe(1);
+	});
+
+	test('cards are visible from the start with reduced motion', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width: 1440, height: 500 });
+		await page.goto('/');
+		expect(await opacity(page.locator('.reveal:visible').last())).toBe(1);
+	});
 });

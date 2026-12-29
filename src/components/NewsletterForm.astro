@@ -10,7 +10,7 @@ interface Props {
 const { id, variant } = Astro.props;
 ---
 
-<div class:list={['newsletter', variant]}>
+<div class:list={['newsletter', variant, { reveal: variant === 'panel' }]}>
 	{
 		variant === 'panel' ? (
 			<h2>

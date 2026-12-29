@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { title, description, pubDate, category, heroImage } = post.data;
 ---
 
-<article class:list={['card', { 'has-image': heroImage }]}>
+<article class:list={['card reveal', { 'has-image': heroImage }]}>
 	<time datetime={pubDate.toISOString()}>
 		<span class="month">{pubDate.toLocaleDateString('en-US', { month: 'short' })}</span>
 		<span class="day">{pubDate.getDate()}</span>

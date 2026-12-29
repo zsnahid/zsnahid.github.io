@@ -375,12 +375,13 @@ Icons are simple rounded blue outlines, about 36px in category cards.
 
 Motion is almost invisible: things fade, they do not travel.
 
-- **Entry:** Content fades from transparent over 500ms as the page loads or it scrolls into view. Load delays step by 100ms.
+- **Page load:** The two columns fade from transparent over 500ms, the right one 100ms after the left.
+- **Scroll into view:** Story cards, category cards, gallery photos and the newsletter panel fade in as they enter from the bottom of the window. The fade follows the scroll position and finishes once 60% of the item is visible. Opacity only: nothing moves or scales. Headings, article text and the footer don't fade on scroll.
 - **Hover:** Links turn Clay, card borders turn Blue, and outline buttons fill with Sand. Cards do not lift or scale.
 - **Focus:** Contact form fields gain a 1px Blue border.
 - **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position.
 
-**Recommendation:** Show content immediately under `prefers-reduced-motion`, and never let text depend on JavaScript to become visible. Give links and buttons a visible 2px Blue `:focus-visible` outline too.
+Both fades are plain CSS, so text never depends on JavaScript to become visible. Show content immediately under `prefers-reduced-motion`, in print, and in browsers without scroll-driven animations. **Recommendation:** Give links and buttons a visible 2px Blue `:focus-visible` outline.
 
 ## Voice & Content Strategy
 
