@@ -47,6 +47,8 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		padding: 5px 15px;
 		border: 1px solid var(--outline);
 		border-radius: 9999px;
+		/* Not transparent: the spring's overshoot would make the fill flash lighter on hover */
+		background: var(--surface);
 		color: var(--mist);
 		font: var(--body-md);
 		transition: background-color 400ms var(--spring-hover);

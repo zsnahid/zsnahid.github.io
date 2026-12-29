@@ -1,4 +1,4 @@
-import { type APIRequestContext, expect, type Locator, test } from '@playwright/test';
+import { type APIRequestContext, expect, type Locator, type Page, test } from '@playwright/test';
 import { CONTACT_FORM_ACTION } from '../src/consts';
 
 // Read real stories from the site so these tests don't depend on particular posts.
@@ -51,35 +51,84 @@ for (const width of [320, 1024, 1440]) {
 }
 
 test.describe('search', () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto('/');
-		await page.getByRole('button', { name: 'Search', exact: true }).click();
-	});
+	const parts = (page: Page) => {
+		const search = page.getByRole('search');
+		return { search, input: search.getByRole('searchbox'), results: search.getByRole('link') };
+	};
+	const width = (part: Locator) => part.evaluate((el) => el.getBoundingClientRect().width);
+
+	for (const size of [320, 1024, 1440]) {
+		test(`field expands on click and stays on screen at ${size}px`, async ({ page }) => {
+			await page.setViewportSize({ width: size, height: 800 });
+			await page.goto('/');
+			const { search, input } = parts(page);
+			const closed = await width(input);
+			await input.click();
+			await expect.poll(() => width(input)).toBeGreaterThan(closed + 80);
+			await input.fill('zzqxzzqx');
+			await expect(search.getByRole('status')).toContainText('No stories match');
+			expect((await search.locator('.panel').boundingBox())!.x).toBeGreaterThanOrEqual(0);
+			expect(
+				await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+			).toBeLessThanOrEqual(0);
+			await search.getByRole('button', { name: 'Close search' }).click();
+			await expect.poll(() => width(input)).toBeCloseTo(closed, 0);
+			await expect(input).toHaveValue('');
+		});
+	}
 
 	test('finds a story and opens it with Enter', async ({ page, request }) => {
 		const story = await newestStory(request);
-		const dialog = page.getByRole('dialog');
-		await dialog.getByRole('textbox').fill(story.title);
-		await expect(dialog.getByRole('link').first()).toContainText(story.title);
+		await page.goto('/');
+		const { input, results } = parts(page);
+		await input.click();
+		await input.fill(story.title);
+		await expect(results.first()).toContainText(story.title);
 		await page.keyboard.press('Enter');
 		await expect(page).toHaveURL(story.url);
 	});
 
-	test('says when nothing matches', async ({ page }) => {
-		await page.getByRole('dialog').getByRole('textbox').fill('zzqxzzqx');
-		await expect(page.getByRole('dialog').getByRole('status')).toContainText('No stories match');
-	});
-
-	test('closes with one Esc and returns focus', async ({ page }) => {
-		await page.getByRole('dialog').getByRole('textbox').fill('anything');
+	test('Esc closes it from a result and keeps focus in the field', async ({ page, request }) => {
+		const story = await newestStory(request);
+		await page.goto('/');
+		const { search, input, results } = parts(page);
+		await input.click();
+		await input.fill(story.title);
+		await expect(results.first()).toBeVisible();
+		await page.keyboard.press('ArrowDown');
+		await expect(results.first()).toBeFocused();
 		await page.keyboard.press('Escape');
-		await expect(page.getByRole('dialog')).toBeHidden();
-		await expect(page.getByRole('button', { name: 'Search', exact: true })).toBeFocused();
+		await expect(results).toHaveCount(0);
+		await expect(search).not.toHaveClass(/open/);
+		await expect(input).toBeFocused();
+		await page.keyboard.type('a');
+		await expect(search).toHaveClass(/open/);
 	});
 
-	test('closes on a click outside', async ({ page }) => {
+	test('closes on a click outside or when tabbing away', async ({ page }) => {
+		await page.goto('/');
+		const { search, input } = parts(page);
+		await input.click();
+		await expect(search).toHaveClass(/open/);
 		await page.mouse.click(10, 890);
-		await expect(page.getByRole('dialog')).toBeHidden();
+		await expect(search).not.toHaveClass(/open/);
+		await input.focus();
+		await expect(search).toHaveClass(/open/);
+		await page.keyboard.press('Shift+Tab');
+		await expect(search).not.toHaveClass(/open/);
+	});
+
+	test('nav links still work while it is open', async ({ page }) => {
+		await page.goto('/');
+		const { input } = parts(page);
+		await input.click();
+		await expect.poll(() => width(input)).toBeGreaterThan(200);
+		const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' });
+		await link.hover();
+		await page.mouse.down();
+		await page.waitForTimeout(500); // a slow press: the link must not move away
+		await page.mouse.up();
+		await expect(page).toHaveURL('/about/');
 	});
 });
 

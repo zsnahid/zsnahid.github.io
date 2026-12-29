@@ -25,12 +25,12 @@
 	--section-gap: 48px;
 	--ease: cubic-bezier(0.44, 0, 0.56, 1);
 
-	--headline-lg: 400 36px/1.2 var(--font-serif);
-	--headline-md: 400 28px/1.2 var(--font-serif);
-	--title-md: 500 18px/1.3 var(--font-sans);
-	--body-md: 400 16px/1.3 var(--font-sans);
-	--body-sm: 400 14px/1.3 var(--font-sans);
-	--caption: 400 12px/17.2px var(--font-sans);
+	--headline-lg: 400 36px/1.2 var(--font-headline);
+	--headline-md: 400 28px/1.2 var(--font-headline);
+	--title-md: 500 18px/1.3 var(--font-text);
+	--body-md: 400 16px/1.3 var(--font-text);
+	--body-sm: 400 14px/1.3 var(--font-text);
+	--caption: 400 12px/17.2px var(--font-text);
 }
 /* A squircle cuts less off a corner than a circle does, so it needs a larger radius to look as
    soft. Browsers without corner-shape keep the smaller round corners. */
@@ -48,15 +48,15 @@
 		--page-margin: 48px;
 		--page-top: 148px;
 		--section-gap: 96px;
-		--headline-lg: 400 54px/1.1 var(--font-serif);
-		--headline-md: 400 40px/1.2 var(--font-serif);
-		--title-md: 500 20px/1.3 var(--font-sans);
+		--headline-lg: 400 54px/1.1 var(--font-headline);
+		--headline-md: 400 40px/1.2 var(--font-headline);
+		--title-md: 500 20px/1.3 var(--font-text);
 	}
 }
 @media (width >= 1200px) {
 	:root {
-		--headline-lg: 400 48px/1.1 var(--font-serif);
-		--headline-md: 400 38px/1.15 var(--font-serif);
+		--headline-lg: 400 48px/1.1 var(--font-headline);
+		--headline-md: 400 38px/1.15 var(--font-headline);
 	}
 }
 
@@ -177,7 +177,8 @@ hr {
 	padding: 0 16px;
 	border: 1px solid var(--outline);
 	border-radius: 9999px;
-	background: transparent;
+	/* Not transparent: the spring's overshoot would make the fill flash lighter on hover */
+	background: var(--surface);
 	color: var(--mist);
 	font: var(--body-sm);
 	white-space: nowrap;
@@ -226,7 +227,7 @@ hr {
 .prose {
 	max-width: 575px;
 	color: var(--slate);
-	font: 400 18px/1.5 var(--font-sans);
+	font: 400 18px/1.5 var(--font-text);
 	letter-spacing: -0.4px;
 }
 .prose > * + * {
@@ -234,8 +235,7 @@ hr {
 }
 .prose :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--ink);
-	font: 600 20px/1.35 var(--font-display);
-	font-variation-settings: 'opsz' 32;
+	font: 600 20px/1.35 var(--font-text);
 	letter-spacing: -0.4px;
 }
 .prose h2 {
@@ -259,11 +259,13 @@ hr {
 .prose a:hover {
 	text-decoration-thickness: 2px;
 }
-.prose :is(ul, ol) {
+/* Only lists written in Markdown, which have no class unless they are task lists. Components
+   placed in a story, such as SocialLinks, keep their own list styles. */
+.prose :is(ul, ol):is(:not([class]), .contains-task-list) {
 	padding-left: 24px;
 }
-.prose li + li,
-.prose li > :is(ul, ol) {
+.prose :is(ul, ol):is(:not([class]), .contains-task-list) > li + li,
+.prose li > :is(ul, ol):is(:not([class]), .contains-task-list) {
 	margin-top: 8px;
 }
 .prose strong {
@@ -285,12 +287,15 @@ hr {
 .prose blockquote > * + * {
 	margin-top: 12px;
 }
+.prose :is(code, pre) {
+	font-family: var(--font-code);
+	letter-spacing: 0;
+}
 .prose code {
 	padding: 2px 6px;
 	border-radius: 4px;
 	background: var(--linen);
 	font-size: 0.85em;
-	letter-spacing: 0;
 }
 .prose pre {
 	padding: 20px;

@@ -34,9 +34,9 @@ const { title, description, image = FallbackImage, type = 'website' } = Astro.pr
 />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-serif" preload />
-<Font cssVariable="--font-sans" preload />
-<Font cssVariable="--font-display" />
+<Font cssVariable="--font-headline" preload />
+<Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
+<Font cssVariable="--font-code" />
 
 <!-- Before the first paint: .js turns on the scroll fade, and .first-load the header's entry, which
      is skipped when coming from another page of this site. -->

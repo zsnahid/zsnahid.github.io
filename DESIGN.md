@@ -41,7 +41,7 @@ typography:
     fontWeight: 500
     lineHeight: 1.3
   article-heading:
-    fontFamily: Inter Display
+    fontFamily: Geist
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.35
@@ -67,8 +67,14 @@ typography:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 17.2px
+  code-block:
+    fontFamily: JetBrains Mono
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0em
   menu-mobile:
-    fontFamily: Inter Display
+    fontFamily: Geist
     fontSize: 32px
     fontWeight: 400
     lineHeight: 1.3
@@ -175,7 +181,7 @@ components:
     typography: "{typography.body-sm}"
   nav-link-hover:
     textColor: "{colors.tertiary}"
-  button-search:
+  field-search:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
     typography: "{typography.body-sm}"
@@ -199,7 +205,7 @@ components:
   button-submit-hover:
     backgroundColor: "{colors.primary-hover}"
   button-outline:
-    backgroundColor: transparent
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface-muted}"
     borderColor: "{colors.outline}"
     typography: "{typography.body-sm}"
@@ -317,8 +323,8 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 ## Typography
 
 - **Oranienbaum (400):** Page headlines, section headings, category names and the 404 numeral. Never bold; size supplies the emphasis. (This blog's choice: the template uses Instrument Serif, which is narrower. Oranienbaum has a single weight.)
-- **Geist (400, 500, 600):** Navigation, cards, body text, labels and buttons. 500 is for card titles; 600 is for the author's name.
-- **Inter Display (400, 600):** Subheadings within articles, About page lists and the mobile menu.
+- **Geist (400, 500, 600, with italics):** Navigation, cards, body text, subheadings within articles, labels and buttons. 500 is for card titles; 600 is for subheadings and the author's name. (This blog's choice: the template uses Inter Display for subheadings, About page lists and the mobile menu.)
+- **JetBrains Mono (400, 700, with italics):** Code blocks and inline code. Bold and italic come from syntax highlighting.
 
 | Token | Use |
 | --- | --- |
@@ -326,6 +332,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | `headline-md` | Section headings, category names, next-story title |
 | `title-md` | Story card title |
 | `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
+| `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
 | `body-md` | Intros, category descriptions, main buttons |
 | `body-sm` | Navigation, excerpts, bylines, form fields |
 | `caption` | Copyright, opt-out note, photo credit, slash separators |
@@ -369,7 +376,7 @@ The interface is flat. Cards share the page color and are defined only by a 1px 
 
 There are two exceptions:
 
-- **Search dialog:** Paper, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.2)` shadow, over a dark page overlay.
+- **Search results:** Paper, Sand border, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.12)` shadow. The page behind stays as it is.
 - **Footer wordmark:** An oversized logo whose lower half dissolves behind a translucent Paper layer with an 8px backdrop blur. Use this effect once per page.
 
 ## Shapes
@@ -390,8 +397,8 @@ These keep ordinary round corners:
 | Radius | Use |
 | --- | --- |
 | 8px | Date badge |
-| 16px | Panels and the search dialog |
-| Full | Pill buttons (Search, outline and contact Submit), circular buttons (menu and social), portrait and story counts |
+| 16px | Panels and the search results |
+| Full | The search field, pill buttons (outline and contact Submit), circular buttons (menu and social), portrait and story counts |
 
 Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): thin outlines with soft corners, drawn on a 16px grid. Use them at 16px in buttons, 32px in category cards and 48px as a page or panel lead. Brand logos are [Simple Icons](https://simpleicons.org) at 16px.
 
@@ -407,7 +414,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
 - **Hover:** Links turn Clay over 200ms. Card borders turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The story count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
 - **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.
-- **Search dialog:** Zooms from 95% while fading in, on a 600/40 spring, as the page darkens. It closes at once, and its height eases to fit new results.
+- **Search field:** Widens to the left over 400ms, on the mobile menu's curve, and narrows the same way; the nav links slide to make room. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Form fields gain a 1px Blue border over 300ms.
 - **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it.
 
@@ -449,8 +456,7 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 ### Buttons
 
 - **Primary:** Blue with near-white text. Subscribe is a rectangle with the same corners as its field; the contact form's Submit is a larger pill.
-- **Outline:** Transparent pill with a Sand border and Mist label, for secondary actions.
-- **Search:** Linen pill with an icon and label.
+- **Outline:** Paper pill with a Sand border and Mist label, for secondary actions.
 - **Social:** 44px Linen circles with Slate icons.
 
 ### Forms
@@ -463,9 +469,9 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 
 On desktop, a tall image with the photo credit overlaid stays in the left rail, with the author's details below. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons, the next story and a newsletter panel follow. On tablet and mobile, the image moves below the metadata and the author's details follow the share buttons.
 
-### Search dialog
+### Search field
 
-A 500px dialog with a borderless field above a list of results. The live site uses white, Inter and neutral grays, and shows each result's path. This blog restyles it with Geist, Paper and Sand, and shows the title, category and description, with the active row in Sand.
+A 110px Linen pill with an icon and the word "Search". Clicking it widens it in place: to 360px on tablet and desktop, and across the header, over the wordmark, on mobile. It then has a Blue border and a close button. Results drop down just below the header at the same width, showing the title, category and description, with the active row in Sand. A click outside, Esc or the close button narrows it again and clears it. (This blog's choice: the template opens a dialog over a darkened page.)
 
 ### Footer
 

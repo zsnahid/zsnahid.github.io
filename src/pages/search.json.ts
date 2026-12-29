@@ -1,7 +1,7 @@
 import { CATEGORIES } from '../lib/categories';
 import { getPosts, postUrl } from '../lib/posts';
 
-/** The index read by SearchDialog. */
+/** The index read by SearchField. */
 export async function GET() {
 	const posts = await getPosts();
 	return Response.json(

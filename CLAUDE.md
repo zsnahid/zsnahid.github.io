@@ -34,9 +34,9 @@ Static Astro site implementing `DESIGN.md`. Personal details, page copy, photos,
 - **Categories:** defined only in `src/lib/categories.ts`. Its keys are the allowed `category` frontmatter values and the `/categories/<slug>/` URLs.
 - **Page shell:** every page uses `src/layouts/Page.astro`, which has a sticky left rail (`slot="rail"`, usually filled by `Rail.astro`) and a right column that ends with the newsletter panel and footer. `Story.astro` and `Legal.astro` build on it.
 - **Story pages below 1200px:** the rail and content wrappers become `display: contents` so the title, photo and text can be reordered into one column. Changing the markup in `Story.astro` affects that order.
-- **Search:** `SearchDialog.astro` fetches `/search.json`, generated at build by `src/pages/search.json.ts`.
+- **Search:** `SearchField.astro`, in the header, fetches `/search.json`, generated at build by `src/pages/search.json.ts`.
 - **Icons:** `src/lib/icons.ts` imports SVGs from `@vscode/codicons` (interface) and `simple-icons` (brands), which are inlined at build time. To add one, import it there. Codicons require the credit on the terms page; keep it when replacing that page's placeholder text.
-- **Fonts:** Astro's fonts API downloads them from Google at build time, so builds need network access. A new font is declared in `astro.config.mjs`, loaded by `<Font>` in `BaseHead.astro`, and used through its `cssVariable`. Inter Display is Inter with `font-variation-settings: 'opsz' 32`.
+- **Fonts:** Astro's fonts API downloads them from Google at build time, so builds need network access. A new font is declared in `astro.config.mjs`, loaded by `<Font>` in `BaseHead.astro`, and used through its `cssVariable`.
 - **Motion:** shared curves, the page transition, `.enter` (on load, timed by `--delay`) and `.reveal` (on scroll, marked by `src/scripts/reveal.ts`) are in `src/styles/motion.css`. `<Section delay={…}>` makes a section and its first list enter on load; without it they fade in on scroll. `--delay` is inherited, so a nested `.enter` needs its own.
 - **CSS minifier:** it merges `animation-timeline` into the `animation` shorthand, which browsers reject. Keep `animation-timeline` in a separate rule, as in `Header.astro`, and check scroll effects in a production build.
 

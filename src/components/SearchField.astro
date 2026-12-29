@@ -1,0 +1,356 @@
+---
+import Icon from './Icon.astro';
+---
+
+<search class="search">
+	<div class="field">
+		<label>
+			<Icon name="search" size={16} />
+			<input
+				type="search"
+				enterkeyhint="search"
+				aria-label="Search stories"
+				placeholder="Search"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+		</label>
+		<button type="button" aria-label="Close search"><Icon name="close" size={16} /></button>
+		<div class="panel">
+			<p class="status" role="status"></p>
+			<ul class="results"></ul>
+		</div>
+	</div>
+</search>
+
+<script>
+	type Entry = { title: string; description: string; category: string; url: string };
+
+	const root = document.querySelector<HTMLElement>('.search')!;
+	const input = root.querySelector('input')!;
+	const closeButton = root.querySelector('button')!;
+	const panel = root.querySelector<HTMLElement>('.panel')!;
+	const status = root.querySelector('.status')!;
+	const list = root.querySelector('.results')!;
+	let index: Promise<Entry[]> | undefined;
+
+	const load = () =>
+		(index ??= fetch('/search.json')
+			.then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+			.catch((error) => {
+				index = undefined; // allow a retry on the next keystroke
+				throw error;
+			}));
+
+	function open() {
+		root.classList.add('open');
+		load().catch(() => {});
+	}
+	function close() {
+		root.classList.remove('open');
+		input.value = '';
+		status.textContent = '';
+		list.replaceChildren();
+	}
+
+	// Lets the results grow or shrink to fit instead of jumping.
+	function resize(update: () => void) {
+		const from = panel.offsetHeight;
+		update();
+		const to = panel.offsetHeight;
+		if (!from || !to || from === to) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const height = (px: number) => ({ height: `${px}px`, overflow: 'hidden' });
+		panel.animate([height(from), height(to)], {
+			duration: 350,
+			easing: 'cubic-bezier(0.22, 0.7, 0.36, 1)',
+		});
+	}
+
+	async function search() {
+		const query = input.value.trim().toLowerCase();
+		if (!query) {
+			resize(() => {
+				status.textContent = '';
+				list.replaceChildren();
+			});
+			return;
+		}
+		let entries: Entry[];
+		try {
+			entries = await load();
+		} catch {
+			if (!input.value.trim()) return; // closed in the meantime
+			status.textContent = 'Search could not load. Check your connection and try again.';
+			list.replaceChildren();
+			return;
+		}
+		if (query !== input.value.trim().toLowerCase()) return; // a newer search is running
+		const words = query.split(/\s+/);
+		const inTitle = (e: Entry) => words.every((w) => e.title.toLowerCase().includes(w));
+		const hits = entries
+			.filter((e) => {
+				const text = `${e.title} ${e.description} ${e.category}`.toLowerCase();
+				return words.every((w) => text.includes(w));
+			})
+			.sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
+		const items = hits.map((e) => {
+			const item = document.createElement('li');
+			const link = document.createElement('a');
+			const title = document.createElement('strong');
+			const meta = document.createElement('span');
+			link.href = e.url;
+			title.textContent = e.title;
+			meta.textContent = `${e.category} · ${e.description}`;
+			link.append(title, meta);
+			item.append(link);
+			return item;
+		});
+		resize(() => {
+			status.textContent = hits.length
+				? `${hits.length} ${hits.length === 1 ? 'story' : 'stories'}`
+				: 'No stories match that. Try another word.';
+			list.replaceChildren(...items);
+		});
+	}
+
+	// Esc leaves the closed field focused, so a click or typing has to open it too.
+	for (const type of ['focus', 'click', 'input']) input.addEventListener(type, open);
+	input.addEventListener('input', search);
+	closeButton.addEventListener('click', (event) => {
+		if (event.detail === 0) input.focus(); // pressed from the keyboard, so keep the place
+		close();
+	});
+
+	// Closes when a press outside ends or the keyboard moves on. Closing as a press starts would
+	// slide the nav links away from under the pointer before the click lands.
+	let pressing = false;
+	addEventListener('pointerdown', () => (pressing = true), true);
+	addEventListener('pointercancel', () => (pressing = false), true);
+	addEventListener(
+		'pointerup',
+		(event) => {
+			pressing = false;
+			if (!root.contains(event.target as Node)) setTimeout(close);
+		},
+		true,
+	);
+	document.addEventListener('focusin', (event) => {
+		if (!pressing && !root.contains(event.target as Node)) close();
+	});
+	// Don't come back to an open search with the Back button.
+	addEventListener('pagehide', close);
+
+	// Arrow keys move between the field and results; Enter opens the first result.
+	root.addEventListener('keydown', (event) => {
+		// Safari ends composition before the Enter that confirms it, but still reports 229.
+		if (event.isComposing || event.keyCode === 229) return;
+		const links = [...list.querySelectorAll('a')];
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			input.focus();
+			close();
+		} else if (event.key === 'Enter' && event.target === input) {
+			event.preventDefault();
+			links[0]?.click();
+		} else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+			const stops: HTMLElement[] = [input, ...links];
+			const at = stops.indexOf(document.activeElement as HTMLElement);
+			if (at === -1) return;
+			event.preventDefault();
+			stops[at + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
+		}
+	});
+</script>
+
+<style>
+	/* Holds the closed field's place in the header. On mobile the open field covers the wordmark,
+	   so it is positioned against the header instead. */
+	.search {
+		flex: none;
+		width: 110px;
+		height: 42px;
+		margin-left: auto;
+	}
+	.field {
+		position: absolute;
+		z-index: 1;
+		inset-block: 0;
+		right: calc(var(--page-margin) + 48px);
+		display: flex;
+		width: 110px;
+		height: 42px;
+		margin-block: auto;
+		border: 1px solid transparent;
+		border-radius: 9999px;
+		background: var(--linen);
+		color: var(--ink);
+		font: var(--body-sm);
+		transition:
+			background-color 200ms var(--ease),
+			border-color 300ms var(--ease);
+	}
+	.open .field {
+		width: calc(100% - 2 * var(--page-margin) - 48px);
+	}
+	.search:not(.open) .field:hover {
+		background: var(--sand);
+	}
+	.field:has(input:focus) {
+		border-color: var(--primary);
+	}
+	label {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 7px;
+		min-width: 0;
+		padding-left: 19px;
+		cursor: pointer;
+	}
+	.open label {
+		cursor: text;
+	}
+	label :global(svg) {
+		flex: none;
+	}
+	input {
+		flex: 1;
+		width: 0;
+		min-width: 0;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		outline: 0;
+		appearance: none;
+		background: none;
+		cursor: inherit;
+	}
+	input::-webkit-search-cancel-button {
+		display: none;
+	}
+	input::placeholder {
+		color: var(--ink);
+		opacity: 1;
+	}
+	.open input::placeholder {
+		color: var(--mist);
+	}
+	/* iOS zooms the page when a field with smaller text is focused */
+	@media (pointer: coarse) {
+		input {
+			font-size: 16px;
+		}
+		.search,
+		.field {
+			width: 116px;
+		}
+	}
+	button {
+		display: none;
+		place-items: center;
+		width: 44px;
+		border: 0;
+		border-radius: 9999px;
+		background: none;
+		color: var(--mist);
+	}
+	.open button {
+		display: grid;
+	}
+	button:hover {
+		color: var(--ink);
+	}
+
+	/* Always present, so screen readers announce the status; only drawn when it has something */
+	.panel {
+		position: absolute;
+		top: calc(50% + var(--header-height) / 2 + 8px);
+		inset-inline: 0;
+		max-height: min(480px, 100dvh - var(--header-height) - 24px);
+		overflow: auto;
+		overscroll-behavior: contain;
+		border-radius: 16px;
+		background: var(--surface);
+	}
+	.panel:has(.status:not(:empty)) {
+		border: 1px solid var(--outline);
+		box-shadow: 0 20px 40px rgb(0 0 0 / 0.12);
+	}
+	.status:not(:empty) {
+		padding: 12px 20px;
+		color: var(--mist);
+		font: var(--caption);
+	}
+	.results:not(:empty) {
+		padding: 0 8px 8px;
+	}
+	.results :global(a) {
+		display: block;
+		padding: 12px;
+		border-radius: 10px;
+		outline-offset: -2px;
+	}
+	.results :global(a:is(:hover, :focus-visible)) {
+		background: var(--sand);
+		color: var(--ink);
+	}
+	.results :global(strong) {
+		display: block;
+		font: 500 16px/1.3 var(--font-text);
+	}
+	.results :global(span) {
+		display: block;
+		margin-top: 4px;
+		overflow: hidden;
+		color: var(--mist);
+		font: var(--body-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@media (width >= 810px) {
+		.search {
+			position: relative;
+		}
+		.search.open {
+			width: 360px;
+		}
+		.field,
+		.open .field {
+			right: 0;
+			width: 100%;
+		}
+	}
+	@media (width >= 1200px) {
+		.search {
+			order: 2;
+			margin-left: 24px;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.search {
+			transition: width 400ms var(--spring-menu);
+		}
+		.field {
+			transition:
+				width 400ms var(--spring-menu),
+				background-color 200ms var(--ease),
+				border-color 300ms var(--ease);
+		}
+		.panel:has(.status:not(:empty)) {
+			animation: fade-in 200ms var(--ease);
+		}
+		:global(.first-load) .search {
+			animation: fade-in 500ms var(--ease-surface) 700ms backwards;
+		}
+	}
+	@media (width >= 810px) and (prefers-reduced-motion: no-preference) {
+		/* Follows .search, which is already animating */
+		.field {
+			transition:
+				background-color 200ms var(--ease),
+				border-color 300ms var(--ease);
+		}
+	}
+</style>

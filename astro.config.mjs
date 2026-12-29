@@ -14,7 +14,7 @@ export default defineConfig({
 		{
 			provider: fontProviders.google(),
 			name: 'Oranienbaum',
-			cssVariable: '--font-serif',
+			cssVariable: '--font-headline',
 			weights: [400],
 			styles: ['normal'],
 			fallbacks: ['serif'],
@@ -22,20 +22,18 @@ export default defineConfig({
 		{
 			provider: fontProviders.google(),
 			name: 'Geist',
-			cssVariable: '--font-sans',
+			cssVariable: '--font-text',
 			weights: ['400 600'],
-			styles: ['normal'],
+			styles: ['normal', 'italic'],
 			fallbacks: ['sans-serif'],
 		},
 		{
-			// Inter at its largest optical size is Inter Display.
 			provider: fontProviders.google(),
-			name: 'Inter',
-			cssVariable: '--font-display',
-			weights: ['400 600'],
-			styles: ['normal'],
-			fallbacks: ['sans-serif'],
-			options: { experimental: { variableAxis: { opsz: [['14', '32']] } } },
+			name: 'JetBrains Mono',
+			cssVariable: '--font-code',
+			weights: ['400 700'],
+			styles: ['normal', 'italic'],
+			fallbacks: ['monospace'],
 		},
 	],
 });

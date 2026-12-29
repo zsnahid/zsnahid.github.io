@@ -53,8 +53,8 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Wordmark** | The blog title drawn as a logo. The **footer wordmark** is the huge, half-blurred one |
 | **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
 | **Nav links** | Home, About, Categories, Contact. The **current link** is blue |
-| **Search button** | The pill in the header |
-| **Search dialog** | The box that opens over the page, with its **results** |
+| **Search field** | The pill in the header. Clicking it makes it wider, ready for typing |
+| **Search results** | The box of matching stories that drops down below the search field |
 | **Menu button** | The round blue button on mobile and tablet |
 | **Mobile menu** | The large links it opens, on tablet too |
 | **Reading progress bar** | The thin blue line under the header on story pages |
@@ -65,7 +65,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | --- | --- |
 | **Portrait** | The round author picture, or initials |
 | **Lead image** | The large picture at the top of the rail on All stories, Featured, Categories, About and Contact |
-| **Page headline** | The page's largest serif text |
+| **Page headline** | The page's largest text, in the headline font |
 | **Intro** | The short grey text under the page headline |
 | **Rail newsletter form** | The email field and Subscribe button at the bottom of the rail; desktop only |
 
@@ -73,7 +73,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Section heading** | The serif title above a list |
+| **Section heading** | The title above a list |
 | **Story card** | One story in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
 | **Byline** | "by: Name / Category / 2 min read" |
 | **Category card** | One category: **category icon**, name, description and, on the Categories page, the **story count** |
@@ -99,7 +99,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Contact panel** | The tinted block holding the contact form |
 | **Field** | Any text box, dropdown or message box |
 | **Primary button** | Solid blue: Subscribe, Send message |
-| **Outline button** | See-through pill with a thin border: "View all", "All stories" |
+| **Outline button** | Pill with a thin border: "View all", "All stories" |
 | **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
 
 ## Colors
@@ -114,16 +114,16 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text | `--mist` |
 | **Clay** | `#A18A6F` | Link hover | `--clay` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
-| **Linen** | `#F0EFE9` | Panels, search button, social buttons | `--linen` |
+| **Linen** | `#F0EFE9` | Panels, search field, social buttons | `--linen` |
 | **Sand** | `#E9E7DD` | Borders, and fields inside panels | `--outline`, `--sand` |
 
 ## Type
 
 | Name | Font | Used for |
 | --- | --- | --- |
-| **Serif** | Oranienbaum | Wordmark, page headlines, section headings, category names |
-| **Sans** | Geist | Almost everything else |
-| **Display** | Inter Display | Headings inside prose, mobile menu, About lists |
+| **Headline font** | Oranienbaum | Wordmark, page headlines, section headings, category names |
+| **Text font** | Geist | Everything else, including headings inside prose |
+| **Code font** | JetBrains Mono | Code blocks and inline code |
 
 ## Shape, space and motion
 
@@ -177,5 +177,5 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | "The newsletter" | Rail newsletter form or newsletter panel | The exact name, or "both newsletter forms" |
 | "The card" | Story card or category card | The exact name, or "all cards" |
 | "The panel" | Newsletter panel or contact panel | The exact name, or "both panels" |
-| "The buttons" | Primary, outline, search, menu, social or share buttons | The kind of button |
+| "The buttons" | Primary, outline, menu, social or share buttons | The kind of button |
 | "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |
