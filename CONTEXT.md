@@ -113,7 +113,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
-| **Linen** | `#F0EFE9` | Panels, search field, social buttons | `--linen` |
+| **Linen** | `#F0EFE9` | Panels, search field, social buttons, date badges | `--linen` |
 | **Sand** | `#E9E7DD` | Borders, and fields inside panels | `--outline`, `--sand` |
 
 ## Type

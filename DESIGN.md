@@ -229,7 +229,7 @@ components:
     width: 50px
     height: 54px
   date-badge-month:
-    backgroundColor: "{colors.surface-container-high}"
+    backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
     height: 20px
   input-newsletter:
@@ -287,8 +287,8 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 - **Slate (`on-surface`, #374557):** Headlines, card titles, navigation, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
-- **Linen (`surface-container`, #F0EFE9):** Search pill, newsletter field, social buttons and large panels.
-- **Sand (`surface-container-high`, #E9E7DD):** Fields inside panels, the month strip, and outline button hover. The same value is the `outline` for borders and horizontal rules.
+- **Linen (`surface-container`, #F0EFE9):** Search pill, newsletter field, social buttons, the month strip and large panels.
+- **Sand (`surface-container-high`, #E9E7DD):** Fields inside panels, and outline button hover. The same value is the `outline` for borders and horizontal rules.
 
 ### Contrast
 
@@ -430,7 +430,7 @@ Three parts in a row: date badge, text, and a 150px-wide image. The title and ex
 
 ### Date badge
 
-A 50×54px outlined tile with the month on a Sand strip and the day below. On mobile it overlays the card image's bottom-right corner, with a near-white (#FCFCFC) fill behind the day.
+A 50×54px outlined tile with the month on a Linen strip and the day below. On mobile it overlays the card image's bottom-right corner, with a near-white (#FCFCFC) fill behind the day.
 
 ### Category card
 
