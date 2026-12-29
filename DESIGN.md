@@ -364,7 +364,7 @@ There are two exceptions:
 
 Corners are soft, and the radius follows the size and role of the element.
 
-Cards, photos, fields and buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
+Cards, photos, fields, Subscribe and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
 
 | Squircle | Round fallback | Use |
 | --- | --- | --- |
@@ -372,7 +372,6 @@ Cards, photos, fields and buttons use squircle corners (`corner-shape: squircle`
 | 18px | 10px | Fields and the Subscribe button |
 | 20px | 12px | Photos |
 | 28px | 16px | Story and category cards |
-| Full | Full | Search, outline, menu, social and contact Submit buttons |
 
 These keep ordinary round corners:
 
@@ -380,7 +379,7 @@ These keep ordinary round corners:
 | --- | --- |
 | 8px | Date badge |
 | 16px | Panels and the search dialog |
-| Full | Portrait, story counts and bullets |
+| Full | Pill buttons (Search, outline and contact Submit), circular buttons (menu and social), portrait, story counts and bullets |
 
 Icons are simple rounded blue outlines, about 36px in category cards.
 
@@ -434,7 +433,7 @@ Two per row on desktop, 24px apart. A blue icon sits at the top, with a serif na
 - **Primary:** Blue with near-white text. Subscribe is a rectangle with the same corners as its field; the contact form's Submit is a larger pill.
 - **Outline:** Transparent pill with a Sand border and Mist label, for secondary actions.
 - **Search:** Linen pill with an icon and label.
-- **Social:** 44px Linen squircles with Slate icons.
+- **Social:** 44px Linen circles with Slate icons.
 
 ### Forms
 

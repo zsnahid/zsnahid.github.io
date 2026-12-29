@@ -178,7 +178,6 @@ hr {
 	padding: 0 16px;
 	border: 1px solid var(--outline);
 	border-radius: 9999px;
-	corner-shape: squircle;
 	background: transparent;
 	color: var(--mist);
 	font: var(--body-sm);
