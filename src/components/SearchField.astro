@@ -341,9 +341,6 @@ import Icon from './Icon.astro';
 		.panel:has(.status:not(:empty)) {
 			animation: fade-in 200ms var(--ease);
 		}
-		:global(.first-load) .search {
-			animation: fade-in 500ms var(--ease-surface) 700ms backwards;
-		}
 	}
 	@media (width >= 810px) and (prefers-reduced-motion: no-preference) {
 		/* Follows .search, which is already animating */

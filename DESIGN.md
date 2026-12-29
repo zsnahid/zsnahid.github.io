@@ -149,10 +149,6 @@ motion:
     duration: 300ms
     delay: 0ms
     timingFunction: cubic-bezier(0.44, 0, 0.56, 1)
-  header-enter:
-    duration: 500ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.44, 0, 0.34, 0.98)
   scroll-fade:
     duration: 800ms
     delay: 0ms
@@ -404,7 +400,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later, newsletter form at 0.3s. The content column follows: section heading at 0.65s, first card at 0.75s, then a card every 0.09s. On desktop, About's intro also enters line by line, 75ms apart.
 - **Story entry:** On desktop, the image, then the author (0.2–0.4s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
 - **Column divider:** Does not animate.
-- **Header:** On the first page of a visit only, the bar fades in over 500ms, then the wordmark (0.2s), nav links (0.3s, 0.1s apart) and Search (0.7s).
+- **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, cards, gallery photos, the newsletter panel) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
 - **Hover:** Links turn Clay over 200ms. The lines around a card turn Blue, and outline, social and share buttons fill with Sand, on a 400ms spring with a slight bounce. The story count fills with Linen. Pointing at a date badge swaps the month and day for the year. Cards do not lift or scale.
 - **Mobile menu:** Unrolls from under the header over 400ms and rolls back up; the icon's lines turn on a 500/60 spring.

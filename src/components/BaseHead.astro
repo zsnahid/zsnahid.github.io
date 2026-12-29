@@ -38,15 +38,9 @@ const { title, description, image = FallbackImage, type = 'website' } = Astro.pr
 <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
 <Font cssVariable="--font-code" />
 
-<!-- Before the first paint: .js turns on the scroll fade, and .first-load the header's entry, which
-     is skipped when coming from another page of this site. -->
+<!-- Before the first paint: .js turns on the scroll fade -->
 <script is:inline>
 	document.documentElement.classList.add('js');
-	if (
-		performance.getEntriesByType('navigation')[0]?.type === 'reload' ||
-		!document.referrer.startsWith(location.origin + '/')
-	)
-		document.documentElement.classList.add('first-load');
 </script>
 <!-- Holds the page transition until the new page's content is there to show -->
 <link rel="expect" href="#main" blocking="render" />

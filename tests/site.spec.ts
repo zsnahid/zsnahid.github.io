@@ -275,7 +275,6 @@ test.describe('motion', () => {
 		}).toPass();
 		const moving: string[] = await page.evaluate(() => (window as any).moving);
 		expect(moving.filter((name) => name.includes('site-header'))).toEqual([]);
-		await expect(page.locator('html')).not.toHaveClass(/first-load/);
 	});
 
 	test('pointing at a date badge shows the year, and it still opens the story', async ({ page }) => {

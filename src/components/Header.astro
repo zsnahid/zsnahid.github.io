@@ -28,9 +28,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			</button>
 			<ul id="site-menu" class="links" popover>
 				{
-					links.map(({ href, label }, i) => (
+					links.map(({ href, label }) => (
 						<li>
-							<a href={href} style={`--delay:${300 + i * 100}ms`} aria-current={path === href ? 'page' : undefined}>
+							<a href={href} aria-current={path === href ? 'page' : undefined}>
 								{label}
 							</a>
 						</li>
@@ -171,23 +171,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 				@starting-style {
 					clip-path: inset(0 0 100%);
 				}
-			}
-		}
-	}
-	/* First page of a visit: the bar fades in, then its parts from left to right */
-	@media (prefers-reduced-motion: no-preference) {
-		:global(.first-load) header {
-			animation: fade-in 500ms var(--ease-surface) backwards;
-		}
-		@media (width >= 1200px) {
-			:global(.first-load) :is(.home, .tagline) {
-				animation: fade-in 700ms var(--ease-surface) 200ms backwards;
-			}
-			:global(.first-load) .links a {
-				animation: fade-in 500ms var(--ease-surface) var(--delay) backwards;
-			}
-			:global(.first-load) .links li + li::before {
-				animation: fade-in 500ms var(--ease-surface) 300ms backwards;
 			}
 		}
 	}
