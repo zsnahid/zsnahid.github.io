@@ -29,7 +29,8 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		min-height: 250px;
 		padding: 27px;
 		border: 1px solid var(--outline);
-		border-radius: 16px;
+		border-radius: var(--card-radius);
+		corner-shape: squircle;
 		transition: border-color 200ms var(--ease);
 	}
 	article:hover {
@@ -65,7 +66,8 @@ const count = (await getPosts()).filter((post) => post.data.category === slug).l
 		content: '';
 		position: absolute;
 		inset: -1px;
-		border-radius: 16px;
+		border-radius: var(--card-radius);
+		corner-shape: squircle;
 	}
 	h3 a:focus-visible {
 		outline: 0;

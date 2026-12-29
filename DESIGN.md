@@ -109,6 +109,8 @@ rounded:
   md: 10px
   lg: 12px
   xl: 16px
+  card: 28px
+  photo: 20px
   full: 9999px
 spacing:
   xs: 4px
@@ -196,14 +198,14 @@ components:
   card-story:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.card}"
     padding: "{spacing.lg}"
   card-story-hover:
     borderColor: "{colors.primary}"
   card-category:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.card}"
     padding: "{spacing.xl}"
     height: 250px
   card-category-hover:
@@ -365,8 +367,9 @@ Corners are soft, and the radius follows the size and role of the element.
 | 4px | Article share buttons |
 | 8px | Date badge |
 | 10px | Fields and the Subscribe button |
-| 12px | Photos |
-| 16px | Cards, panels and the search dialog |
+| 20px squircle | Photos, with `corner-shape: squircle`. 12px round corners where browsers lack support |
+| 28px squircle | Story and category cards, with `corner-shape: squircle`. 16px round corners where browsers lack support |
+| 16px | Panels and the search dialog |
 | Full | Search, outline and social buttons, portrait, bullets |
 
 Icons are simple rounded blue outlines, about 36px in category cards.
