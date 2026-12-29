@@ -3,7 +3,7 @@ version: alpha
 name: Perspective
 description: >-
   Calm, personal editorial blog system. Warm paper background, condensed serif
-  headlines, neutral grotesque text, hairline borders and one electric blue accent.
+  headlines, neutral grotesque text, thin borders and one electric blue accent.
 colors:
   primary: "#0B4FFF"
   primary-hover: "#336DFF"
@@ -265,7 +265,7 @@ Four things carry the identity:
 1. **Warm paper, not white.** Everything sits on one off-white background.
 2. **Serif for voice, sans for information.** Condensed Instrument Serif speaks; Geist does the work.
 3. **One blue.** It marks actions, icons and article titles. The dot on the "i" in the wordmark is the same blue.
-4. **Hairlines, not shadows.** Structure comes from thin warm borders and generous space.
+4. **Thin lines, not shadows.** Structure comes from thin warm borders and generous space.
 
 Color otherwise comes from photography. When a rule is missing, choose the quieter option.
 
@@ -277,7 +277,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 - **Midnight Ink (`on-surface`, #041626):** Headlines, card titles, navigation and typed input.
 - **Slate (`secondary` / `on-surface-variant`, #374557):** Article text, form labels, category names and social icons.
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links and outline button labels.
-- **Clay (`tertiary`, #A18A6F):** Text link hover. At 20% opacity it draws the vertical page divider.
+- **Clay (`tertiary`, #A18A6F):** Text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
 - **Linen (`surface-container`, #F0EFE9):** Search pill, newsletter field, social buttons and large panels.
 - **Sand (`surface-container-high`, #E9E7DD):** Fields inside panels, the month strip, and outline button hover. The same value is the `outline` for borders and horizontal rules.
@@ -406,7 +406,7 @@ Both fades are plain CSS, so text never depends on JavaScript to become visible.
 
 ### Header
 
-A sticky 75px Paper bar with a hairline below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. The current page's link is Blue. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
+A sticky 75px Paper bar with a thin line below. The wordmark and a small descriptor sit left; slash-separated links and the Search pill sit right. The current page's link is Blue. The mobile menu expands down from the header with 32px links, and the menu icon becomes a close icon.
 
 ### Section heading
 

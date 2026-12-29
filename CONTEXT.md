@@ -40,7 +40,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Header** | The bar that stays at the top | `Header.astro` |
 | **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on story pages, `Story.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
-| **Divider** | The thin line between the two: vertical on desktop, horizontal below | `Page.astro` |
+| **Column divider** | The line between the left rail and the content column: vertical on desktop, horizontal on smaller screens | `Page.astro` |
 | **Section** | A section heading with its content, such as "Recent Stories" | `Section.astro` |
 | **Footer** | Everything from the footer wordmark down | `Footer.astro` |
 
@@ -134,7 +134,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Pill** | Fully rounded ends: Search, outline buttons, Send message |
 | **Circle** | Menu button, social buttons, portrait |
 | **Radius** | How large a corner's curve is |
-| **Hairline** | A 1px border or line. Not the Hairline skill, below |
+| **Thin line** | Any other 1px line or border, such as the one under the header or around a card |
 | **Page margin** | Space between the content and the screen edge |
 | **Section gap** | Vertical space between sections |
 | **Padding** / **gap** | Space inside a part / space between parts |
@@ -160,7 +160,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Spec** | `DESIGN.md`, the design rules |
 | **Token** | A named design value, such as a color or radius, kept in one place |
 | **Codicons**, **Simple Icons** | The sources of the interface icons and the brand logos |
-| **Hairline skill** | The tool that makes interactive line figures: `/hairline-create`, `/hairline-adopt` |
+| **Hairline** | The tool that makes interactive line figures: `/hairline-create`, `/hairline-adopt` |
 | **Checks** | The type check and browser tests that must pass before a deploy |
 | **Commit** | Save a change to the project's history on this computer |
 | **Push** | Send commits to GitHub. Pushing to `main` starts a deploy |
