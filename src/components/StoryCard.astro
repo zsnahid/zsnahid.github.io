@@ -31,7 +31,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 				class="thumb"
 				src={heroImage}
 				widths={[300, 450, 800]}
-				sizes="(width >= 810px) 150px, calc(100vw - 64px)"
+				sizes="(width >= 810px) 150px, calc(100vw - 32px)"
 				alt=""
 			/>
 		)
@@ -44,8 +44,9 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
-		padding: 15px;
-		border: 1px solid;
+		padding-block: 15px;
+		border: 0 solid;
+		border-block-width: 1px;
 		border-color: var(--edges, var(--outline));
 		transition: border-color 400ms var(--spring-hover);
 	}
@@ -159,7 +160,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		.has-image time {
 			position: absolute;
 			top: 153px;
-			right: 23px;
+			right: 8px;
 			border-color: var(--on-primary);
 			background: var(--on-primary);
 		}
@@ -169,7 +170,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 			flex-direction: row;
 			gap: 16px;
 			min-height: 196px;
-			padding: 23px;
+			padding-block: 23px;
 		}
 		.excerpt {
 			max-width: 350px;

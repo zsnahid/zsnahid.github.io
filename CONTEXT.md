@@ -76,7 +76,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Section heading** | The title above a list |
 | **Story card** | One story in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
 | **Byline** | "Category / 2 min read", at the bottom of a story card |
-| **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, sharp corners |
+| **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
 | **Category card** | One category: **category icon**, name, description and, on the Categories page, the **story count** |
 
 ### Story page

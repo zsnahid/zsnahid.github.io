@@ -188,15 +188,15 @@ hr {
 }
 
 /* Lists of cards */
-/* Joined cards: neighbours overlap by 1px to share a border. Borders on the outside of the group
-   are transparent until hover. The cards read --edges. */
+/* Joined cards: neighbours overlap by 1px to share a line. The lines above and below the group are
+   transparent until hover. The cards have no space or line at the sides, except beside the line
+   between two columns. They read --edges. */
 .stories,
 .category-grid {
 	display: grid;
 }
 :is(.stories, .category-grid) > * {
-	--edges: var(--top, var(--outline)) var(--right, transparent) var(--bottom, var(--outline))
-		var(--left, transparent);
+	--edges: var(--top, var(--outline)) var(--outline) var(--bottom, var(--outline));
 }
 :is(.stories, .category-grid) > :first-child {
 	--top: transparent;
@@ -207,7 +207,7 @@ hr {
 :is(.stories, .category-grid) > :not(:first-child) {
 	margin-top: -1px;
 }
-/* Keeps the whole hover border and focus outline above the neighbours */
+/* Keeps the hover lines and focus outline above the neighbours */
 :is(.stories, .category-grid) > :is(:hover, :focus-within) {
 	z-index: 1;
 }
@@ -220,11 +220,13 @@ hr {
 		margin-top: 0;
 	}
 	.category-grid > :nth-child(odd):not(:last-child) {
-		--right: var(--outline);
+		padding-right: 27px;
+		border-right-width: 1px;
 	}
 	.category-grid > :nth-child(even) {
-		--left: var(--outline);
 		margin-left: -1px;
+		padding-left: 27px;
+		border-left-width: 1px;
 	}
 	.category-grid > :nth-last-child(2) {
 		--bottom: transparent;
