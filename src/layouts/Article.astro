@@ -1,6 +1,5 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { Image } from 'astro:assets';
 import ArticleOutline from '../components/ArticleOutline.astro';
 import ShareLinks from '../components/ShareLinks.astro';
 import { CATEGORIES } from '../lib/categories';
@@ -13,28 +12,11 @@ interface Props {
 	headings: MarkdownHeading[];
 }
 const { post, next, headings } = Astro.props;
-const { title, description, pubDate, updatedDate, category, heroImage, heroCaption } = post.data;
+const { title, description, pubDate, updatedDate, category, heroImage } = post.data;
 ---
 
 <Page title={title} description={description} image={heroImage} variant="article">
-	<div slot="rail" class="aside">
-		{
-			heroImage && (
-				<figure class="hero enter">
-					<Image
-						src={heroImage}
-						widths={[500, 960]}
-						sizes="(width >= 1200px) 500px, calc(100vw - 32px)"
-						alt=""
-						loading="eager"
-						fetchpriority="high"
-					/>
-					{heroCaption && <figcaption>{heroCaption}</figcaption>}
-				</figure>
-			)
-		}
-		<div class="outline-wrap"><ArticleOutline headings={headings} /></div>
-	</div>
+	<div slot="rail" class="outline-wrap"><ArticleOutline headings={headings} /></div>
 
 	<article>
 		<header class="article-head">
@@ -53,20 +35,10 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		{
 			next && (
 				<aside class="next" aria-label="Next article">
-					<div>
-						<p>Next Article</p>
-						<h2>
-							<a href={postUrl(next)}>{next.data.title}</a>
-						</h2>
-					</div>
-					{next.data.heroImage && (
-						<Image
-							src={next.data.heroImage}
-							widths={[240, 800]}
-							sizes="(width >= 810px) 117px, calc(100vw - 32px)"
-							alt=""
-						/>
-					)}
+					<p>Next Article</p>
+					<h2>
+						<a href={postUrl(next)}>{next.data.title}</a>
+					</h2>
 				</aside>
 			)
 		}
@@ -74,16 +46,6 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 </Page>
 
 <style>
-	/* Below 1200px these wrappers dissolve so Page can order the pieces in one column. */
-	.aside,
-	article {
-		display: contents;
-	}
-	/* Entry order: down the single column, or on desktop the photo first, then the text column */
-	.hero {
-		--rise: 40px;
-		--delay: 0.3s;
-	}
 	.summary {
 		--delay: 0.1s;
 	}
@@ -94,27 +56,6 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 	.prose {
 		--delay: 0.4s;
 		max-width: none;
-	}
-	.hero {
-		position: relative;
-		overflow: hidden;
-		border-radius: var(--photo-radius);
-		corner-shape: squircle;
-	}
-	.hero img {
-		width: 100%;
-		height: 300px;
-		object-fit: cover;
-	}
-	/* Darkens the photo's lower edge so the caption stays readable */
-	figcaption {
-		position: absolute;
-		inset: auto 0 0;
-		padding: 80px 16px 14px;
-		background: linear-gradient(transparent, rgb(55 69 87 / 0.95));
-		color: var(--on-primary);
-		font: var(--caption);
-		text-align: center;
 	}
 	h1.headline {
 		color: var(--primary);
@@ -134,14 +75,12 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		margin-top: 8px;
 		font: var(--body-sm);
 	}
-	.head-rule,
-	.outline-wrap {
+	.head-rule {
+		--delay: 0.3s;
 		display: none;
 	}
 	.next {
 		position: relative;
-		display: grid;
-		gap: 24px;
 		margin-top: 48px;
 		padding-block: 48px;
 		border-block: 1px solid var(--outline);
@@ -161,69 +100,11 @@ const { title, description, pubDate, updatedDate, category, heroImage, heroCapti
 		position: absolute;
 		inset: 0;
 	}
-	.next img {
-		width: 100%;
-		height: 300px;
-		border-radius: var(--photo-radius);
-		corner-shape: squircle;
-		object-fit: cover;
-	}
-	@media (width >= 810px) {
-		.hero img {
-			height: 480px;
-		}
-		.next {
-			align-items: center;
-		}
-		.next:has(img) {
-			grid-template-columns: 117px 1fr;
-		}
-		.next img {
-			order: -1;
-			height: 117px;
-		}
-	}
 	@media (width >= 1200px) {
-		.hero {
-			--delay: 0s;
-		}
-		h1 {
-			--delay: 0.65s;
-		}
-		.summary {
-			--delay: 0.75s;
-		}
-		:is(.meta, .updated) {
-			--delay: 0.85s;
-		}
-		.head-rule {
-			--delay: 0.95s;
-		}
-		.prose {
-			--delay: 1.05s;
-		}
-		article {
-			display: block;
-		}
-		.aside {
-			display: flex;
-			flex-direction: column;
-			height: 100%;
-		}
-		/* The photo gives up height first when the window is short */
-		.hero {
-			flex: 0 1000 524px;
-			min-height: 200px;
-			margin-bottom: 24px;
-		}
-		.hero img {
-			height: 100%;
-		}
-		/* Scrolls when a long outline doesn't fit under the photo */
 		.outline-wrap {
 			display: flex;
 			flex-direction: column;
-			min-height: 0;
+			height: 100%;
 		}
 		.head-rule {
 			display: block;

@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { CATEGORIES } from '../lib/categories';
 import { type Post, postUrl, readingTime } from '../lib/posts';
 
@@ -7,10 +6,10 @@ interface Props {
 	post: Post;
 }
 const { post } = Astro.props;
-const { title, description, pubDate, category, heroImage } = post.data;
+const { title, description, pubDate, category } = post.data;
 ---
 
-<article class:list={['card reveal', { 'has-image': heroImage }]}>
+<article class="card reveal">
 	<time datetime={pubDate.toISOString()}>
 		<span class="month">{pubDate.toLocaleDateString('en-US', { month: 'short' })}</span>
 		<span class="day">{pubDate.getDate()}</span>
@@ -25,26 +24,14 @@ const { title, description, pubDate, category, heroImage } = post.data;
 			<span>{readingTime(post)}</span>
 		</div>
 	</div>
-	{
-		heroImage && (
-			<Image
-				class="thumb"
-				src={heroImage}
-				widths={[300, 450, 800]}
-				sizes="(width >= 810px) 150px, calc(100vw - 32px)"
-				alt=""
-			/>
-		)
-	}
 </article>
 
 <style>
 	.card {
 		position: relative;
 		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		padding-block: 15px;
+		gap: 16px;
+		padding-block: 23px;
 		border: 0 solid;
 		border-block-width: 1px;
 		border-color: var(--edges, var(--outline));
@@ -142,41 +129,11 @@ const { title, description, pubDate, category, heroImage } = post.data;
 		color: var(--mist);
 		font: var(--body-sm);
 	}
-	.thumb {
-		width: 100%;
-		height: 200px;
-		border-radius: var(--photo-radius);
-		corner-shape: squircle;
-		object-fit: cover;
-	}
-	@media (width < 810px) {
-		.thumb {
-			order: -1;
-		}
-		.has-image time {
-			position: absolute;
-			top: 153px;
-			right: 8px;
-			border-color: var(--on-primary);
-			background: var(--on-primary);
-		}
-	}
 	@media (width >= 810px) {
-		.card {
-			flex-direction: row;
-			gap: 16px;
-			min-height: 196px;
-			padding-block: 23px;
-		}
 		.excerpt {
 			max-width: 350px;
 			-webkit-line-clamp: 2;
 			line-clamp: 2;
-		}
-		.thumb {
-			width: 150px;
-			height: 148px;
-			margin-left: 16px;
 		}
 	}
 </style>

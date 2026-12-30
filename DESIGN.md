@@ -270,7 +270,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
 | `body-md` | Intros, main buttons |
 | `body-sm` | Category links, excerpts, bylines, form fields, the article outline |
-| `caption` | Copyright, opt-out note, photo credit, slash separators |
+| `caption` | Copyright, opt-out note, slash separators |
 
 Desktop values are the default; `md` and `sm` hold tablet and mobile overrides. The page headline is largest on tablet (54px), where it has the full page width, and drops to 48px in the narrow desktop rail.
 
@@ -285,14 +285,13 @@ A centered container (1248px maximum) holds two columns split by a 1px vertical 
 - **Left rail, 400px, sticky:** Portrait or page image, headline, and short text. It stays fixed 148px from the top as articles scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
-The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px image rail and a text column of up to 650px, with a gap of about 100px. On tablet and mobile, article text fills the page between its margins.
+The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px rail for the outline and a text column of up to 650px, with a gap of about 100px. On tablet and mobile, article text fills the page between its margins.
 
 ### Tablet, 810–1199px, and mobile, below 810px
 
 - The layout becomes one column and a horizontal rule, running from one screen edge to the other, replaces the vertical line.
 - Page margins are 48px on tablet and 16px on mobile.
-- On mobile, article cards stack with a full-width 200px image on top, and the date badge sits over the image's bottom-right corner.
-- Articles run in one column: title, summary, metadata, image, text, share buttons, next article.
+- Articles run in one column: title, summary, metadata, text, share buttons, next article.
 - The 404 page shows only the numeral, message and one button, centered, without the article list or footer.
 
 ### Rhythm
@@ -338,7 +337,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 
 - **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later. The content column follows: section heading or category links at 0.65s, first card at 0.75s, then a card every 0.09s.
-- **Article entry:** On desktop, the image, then the article outline (0.2s), title (0.65s), summary, metadata, rule and text, 0.1s apart. In one column, the title comes first and the image at 0.3s.
+- **Article entry:** Title, summary, metadata, rule and text, 0.1s apart, with the article outline at 0.2s.
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, and articles after the eighth in a list) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
@@ -372,18 +371,18 @@ A plain `headline-md` title, with no bullet.
 
 ### Article card
 
-Three parts in a row: date badge, text, and a 150px-wide image. The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. The content runs the full width of the column, with no side padding.
+The date badge, then the text. No image (this blog's choice). The title and excerpt are each cut off after two lines; on mobile the excerpt gets three. The byline sits at the bottom. The whole card is one link. Cards in a list are joined: a single line separates neighbours, the outside of the group has no border, and every corner is sharp. The content runs the full width of the column, with no side padding.
 
 ### Article list (this blog's addition)
 
 Home and category pages. Category links in `body-sm` sit on a Sand line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
-- **Featured article:** The newest one. A 150px square photo, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the photo goes on top, 200px high.
-- **Article row:** A 16px Blue category icon, the date, a 16px medium-weight title and the reading time. Dates take the same 150px as the photo, so titles line up. On mobile the title goes below the date and reading time.
+- **Featured article:** The newest one. The category icon and date, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
+- **Article row:** A 16px Blue category icon, the date, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Date badge
 
-A 50×54px outlined tile with the month on a Linen strip and the day below. On mobile it overlays the card image's bottom-right corner, with a near-white (#FCFCFC) fill behind the day.
+A 50×54px outlined tile with the month on a Linen strip and the day below.
 
 ### Buttons
 
@@ -398,7 +397,7 @@ A 50×54px outlined tile with the month on a Linen strip and the day below. On m
 
 ### Article
 
-On desktop, a tall image with the photo credit overlaid stays in the left rail, with the article outline below: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The mark rolls like a notched wheel: it springs from link to link with a slight bounce (420/29) and lights up every section it passes, at most 24 a second. The image gives up height to fit it, and a very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons and the next article follow. On tablet and mobile, the image moves below the metadata and there is no outline.
+No main picture (this blog's choice). On desktop, the article outline stays in the left rail: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The mark rolls like a notched wheel: it springs from link to link with a slight bounce (420/29) and lights up every section it passes, at most 24 a second. A very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons and the next article follow. On tablet and mobile, there is no outline.
 
 ### Search field
 

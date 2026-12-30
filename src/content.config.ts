@@ -15,9 +15,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			category: z.enum(CATEGORY_SLUGS),
+			// Not shown on the site: the picture in link previews when an article is shared
 			heroImage: z.optional(image()),
-			// Shown over the image on the article page, e.g. a photo credit
-			heroCaption: z.string().optional(),
 		}),
 });
 

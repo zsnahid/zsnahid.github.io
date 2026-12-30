@@ -67,10 +67,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is |
 | --- | --- |
 | **Section heading** | The title above a list |
-| **Article card** | One article in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
+| **Article card** | One article in a list. Contains the **date badge**, **card title**, **excerpt** and **byline** |
 | **Article list** | On Home and category pages: the category links, the featured article and the article rows (`ArticleList.astro`) |
 | **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
-| **Featured article** | The newest article in the list, shown larger, with its photo and the **featured label**. |
+| **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label** |
 | **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. Article cards are on All articles and 404 |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
@@ -82,10 +82,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Article title** | The blue headline |
 | **Summary** | The grey text under it. The same text is the excerpt on an article card |
 | **Metadata** | Date / category / reading time |
-| **Hero image** | The article's main picture, with an optional **caption** over it. The same picture is the thumbnail on an article card |
 | **Prose** | The article's own text, including its headings, code blocks and images |
 | **Share buttons** | The square buttons under "Share this article" |
-| **Article outline** | On desktop, the list of the article's main headings under the hero image. The **current section** is bold and blue, with a blue bar beside it |
+| **Article outline** | On desktop, the list of the article's main headings in the left rail. The **current section** is bold and blue, with a blue bar beside it |
 | **Next article** | The link to another article near the end |
 
 ### Forms and buttons
@@ -165,6 +164,5 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | If you say | It could mean | Say instead |
 | --- | --- | --- |
 | "The title" | Blog title, page headline, card title or article title | The exact name |
-| "The image" | Lead image, hero image, or thumbnail | The exact name |
 | "The buttons" | Primary, outline, social or share buttons | The kind of button |
 | "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |

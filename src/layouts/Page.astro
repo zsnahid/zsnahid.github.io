@@ -78,23 +78,12 @@ const isArticle = variant === 'article';
 	}
 
 	@media (width < 1200px) {
-		/* The article's title, photo and text interleave, so both columns dissolve into one. */
-		.article main {
-			display: flex;
-			flex-direction: column;
-		}
-		.article :is(.rail, .content) {
-			display: contents;
-		}
-		.article .divider {
+		/* An article's rail only holds its outline, which is for desktop */
+		.article :is(.rail, .divider) {
 			display: none;
 		}
 		.article :global(.article-head) {
-			order: -1;
 			margin-bottom: 40px;
-		}
-		.article :global(.hero) {
-			margin-bottom: 48px;
 		}
 		.not-found :is(.divider, .content, .end) {
 			display: none;
@@ -146,7 +135,7 @@ const isArticle = variant === 'article';
 				top: var(--page-top);
 			}
 		}
-		/* An article's photo and outline shrink to fit, so its rail can stay in place sooner. */
+		/* An article's outline scrolls when it doesn't fit, so its rail can stay in place sooner. */
 		@media (540px <= height < 700px) {
 			.article .rail {
 				position: sticky;
