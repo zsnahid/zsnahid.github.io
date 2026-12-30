@@ -293,6 +293,27 @@ test('column divider is in the same place on every page', async ({ page, request
 	}
 });
 
+test('footer reaches the bottom of the window on short pages', async ({ page }) => {
+	for (const [width, height] of [
+		[1440, 1400],
+		[1024, 1800],
+		[390, 2000],
+	]) {
+		await page.setViewportSize({ width, height });
+		for (const slug of CATEGORY_SLUGS) {
+			await page.goto(`/categories/${slug}/`);
+			// Empty the list, so the page is short however many articles the category has
+			await page.locator('.articles').evaluate((list) => list.replaceChildren());
+			const { bottom, scroll } = await page.evaluate(() => ({
+				bottom: document.querySelector('footer')!.getBoundingClientRect().bottom,
+				scroll: document.documentElement.scrollHeight,
+			}));
+			expect(Math.abs(bottom - height), `${slug} at ${width}px`).toBeLessThanOrEqual(1);
+			expect(scroll, `${slug} at ${width}px`).toBe(height);
+		}
+	}
+});
+
 test('left column stays in place down to the footer', async ({ page }) => {
 	await page.goto('/blog/');
 	const top = () =>

@@ -51,7 +51,12 @@ const isArticle = variant === 'article';
 </html>
 
 <style>
+	/* At least as tall as the window, so the footer ends at the bottom however short the page is */
 	.page {
+		display: grid;
+		grid-template-rows: 1fr auto;
+		grid-template-columns: minmax(0, 1fr);
+		min-height: calc(100svh - var(--header-height));
 		max-width: calc(1248px + 2 * var(--page-margin));
 		margin-inline: auto;
 		padding: calc(var(--page-top) - var(--header-height)) var(--page-margin) 0;
@@ -92,11 +97,9 @@ const isArticle = variant === 'article';
 
 	@media (width >= 1200px) {
 		.page {
-			display: grid;
 			grid-template-columns: 400px minmax(54px, 198px) minmax(600px, 650px);
 			grid-template-rows: auto 1fr;
 			align-items: start;
-			min-height: calc(100vh - var(--header-height));
 		}
 		main {
 			display: contents;
@@ -124,6 +127,9 @@ const isArticle = variant === 'article';
 		.content,
 		.end {
 			grid-column: 3;
+		}
+		.end {
+			align-self: end;
 		}
 		/* On short windows the rail scrolls with the page, so nothing is cut off. */
 		@media (min-height: 700px) {

@@ -410,7 +410,7 @@ A 110px Linen pill with an icon and the word "Search". Clicking it widens it in 
 
 ### Footer
 
-The newsletter form, a one-line description, social buttons, a column of links, then a rule with copyright and legal links.
+Ends at the bottom of the window when a page is too short to fill it, and follows the content otherwise. The newsletter form, a one-line description, social buttons, a column of links, then a rule with copyright and legal links.
 
 ## Do's and Don'ts
 
