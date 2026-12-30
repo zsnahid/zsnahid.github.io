@@ -11,3 +11,13 @@ const observer = new IntersectionObserver((entries) => {
 	opening = false;
 });
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+
+// Going back or forward can show the browser's saved copy of a page, whose entry has already
+// played. Restart it, so the page comes in the same way as after clicking a link.
+addEventListener('pageshow', ({ persisted }) => {
+	if (!persisted) return;
+	const parts = document.querySelectorAll<HTMLElement>('.enter, .entering .articles > :nth-child(-n + 8)');
+	for (const part of parts) part.style.animation = 'none';
+	document.body.offsetWidth; // applies the change before it is undone
+	for (const part of parts) part.style.animation = '';
+});

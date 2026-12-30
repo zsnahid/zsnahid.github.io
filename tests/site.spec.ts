@@ -341,6 +341,34 @@ test.describe('motion', () => {
 		expect(moving.filter((name) => name.includes('site-header'))).toEqual([]);
 	});
 
+	test('going back plays the entry again', async ({ playwright, baseURL }) => {
+		// Playwright turns off the browser's saved copies of pages, which are what this is about
+		const browser = await playwright.chromium.launch({
+			channel: 'chrome',
+			ignoreDefaultArgs: ['--disable-back-forward-cache'],
+		});
+		const page = await browser.newPage({ baseURL });
+		await page.goto('/');
+		await page.evaluate(() => {
+			addEventListener('pageshow', ({ persisted }) => {
+				requestAnimationFrame(() => {
+					const parts = [...document.querySelectorAll('.enter, .entering .articles > *')];
+					const hidden = parts.filter((part) => Number(getComputedStyle(part).opacity) < 0.2);
+					(window as any).back = { persisted, replayed: hidden.length === parts.length };
+				});
+			});
+		});
+		await page.locator('.articles h3 a').first().click();
+		await expect(page).toHaveURL(/blog/);
+		await page.waitForTimeout(1000); // let the page transition finish
+		await page.evaluate(() => history.back()).catch(() => {});
+		await expect
+			.poll(() => page.evaluate(() => (window as any).back).catch(() => undefined))
+			.toEqual({ persisted: true, replayed: true });
+		await expect(page.locator('.headline')).toHaveCSS('opacity', '1');
+		await browser.close();
+	});
+
 	test('pointing at a date badge shows the year, and it still opens the article', async ({ page }) => {
 		await page.goto('/blog/');
 		const card = page.locator('.card').first();
