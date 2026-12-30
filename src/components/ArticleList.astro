@@ -1,6 +1,7 @@
 ---
 import { CATEGORIES, CATEGORY_SLUGS, type CategorySlug } from '../lib/categories';
-import { type Post, postUrl, readingTime, shortDate } from '../lib/posts';
+import { getPosts, type Post, postUrl, readingTime, shortDate } from '../lib/posts';
+import EmptyState from './EmptyState.astro';
 import Icon from './Icon.astro';
 
 /** Category links above a list of articles. The first article is the featured one. */
@@ -12,6 +13,8 @@ interface Props {
 }
 const { posts, current } = Astro.props;
 const [featured, ...rest] = posts;
+/** With nothing to show, a few articles from the other categories take the place of the rows. */
+const rows = featured ? rest : (await getPosts()).slice(0, 3);
 const tabs = [
 	{ name: 'All', href: '/', active: !current },
 	...CATEGORY_SLUGS.map((slug) => ({
@@ -37,27 +40,37 @@ const tabs = [
 			}
 		</ul>
 	</nav>
+	{!featured && <EmptyState category={current} />}
 	{
-		featured ? (
-			<div class="articles">
-				<article class="featured reveal">
-					<div class="date">
-						<Icon name={CATEGORIES[featured.data.category].icon} />
-						<time datetime={featured.data.pubDate.toISOString()}>{shortDate(featured.data.pubDate)}</time>
-					</div>
-					<div class="text">
-						<p class="label">
-							<span>Featured</span>
-							<span>{CATEGORIES[featured.data.category].name}</span>
-						</p>
-						<h3>
-							<a href={postUrl(featured)}>{featured.data.title}</a>
-						</h3>
-						<p class="excerpt">{featured.data.description}</p>
-					</div>
-					<span class="length">{readingTime(featured)}</span>
-				</article>
-				{rest.map((post) => (
+		!featured && rows.length > 0 && (
+			<h3 class="elsewhere enter" style="--delay:0.84s">
+				Meanwhile, in other categories
+			</h3>
+		)
+	}
+	{
+		rows.length + posts.length > 0 && (
+			<div class="articles" style={!featured && '--delay:0.83s'}>
+				{featured && (
+					<article class="featured reveal">
+						<div class="date">
+							<Icon name={CATEGORIES[featured.data.category].icon} />
+							<time datetime={featured.data.pubDate.toISOString()}>{shortDate(featured.data.pubDate)}</time>
+						</div>
+						<div class="text">
+							<p class="label">
+								<span>Featured</span>
+								<span>{CATEGORIES[featured.data.category].name}</span>
+							</p>
+							<h3>
+								<a href={postUrl(featured)}>{featured.data.title}</a>
+							</h3>
+							<p class="excerpt">{featured.data.description}</p>
+						</div>
+						<span class="length">{readingTime(featured)}</span>
+					</article>
+				)}
+				{rows.map((post) => (
 					<article class="row reveal">
 						<div class="date">
 							<Icon name={CATEGORIES[post.data.category].icon} />
@@ -78,8 +91,6 @@ const tabs = [
 					</article>
 				))}
 			</div>
-		) : (
-			<p class="empty muted">No articles here yet. Check back soon.</p>
 		)
 	}
 	<slot />
@@ -106,8 +117,10 @@ const tabs = [
 		border-color: var(--primary);
 		color: var(--primary);
 	}
-	.empty {
-		margin-top: 24px;
+	.elsewhere {
+		padding-top: 32px;
+		border-top: 1px solid var(--outline);
+		font: var(--title-md);
 	}
 
 	article {

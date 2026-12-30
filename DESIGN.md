@@ -381,6 +381,10 @@ Home and category pages. Category links in `body-sm` sit on a Sand line, 24px ap
 - **Featured article:** The newest one. The category icon and date, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
 - **Article row:** A 16px Blue category icon, the date, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
+### Empty state (this blog's addition)
+
+Holds the first article's place in a list that has none, in the featured article's columns: the category icon and "No date yet", then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration, since the category figure is already beside it. On category pages, a Sand line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
+
 ### Category figure (this blog's addition)
 
 An isometric line drawing that leads the rail of each category page, up to 400px wide on desktop and 340px below that. Outlines are Mist, inner lines are paler tints of it, solids are filled with Paper, and one edge at a time is Blue. The read-out sits at its top right in `caption`. Each has one gesture: the notepad's sheets peel back, the ball climbs the stairs, the gears turn together and coast to a stop, and a book slides off the shelf.

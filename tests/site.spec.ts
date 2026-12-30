@@ -165,8 +165,11 @@ test('category links filter the articles and feature the newest one', async ({ p
 		await categories.getByText(name, { exact: true }).click();
 		await expect(categories.and(page.locator('[aria-current=page]'))).toHaveText(name);
 		const expected = articles.filter(({ category }) => name === 'All' || category === name);
-		await expect(titles).toHaveText(
-			(name === 'All' ? expected.slice(0, 10) : expected).map(({ title }) => title),
+		// An empty category says so, and suggests the newest articles from the others
+		const shown = expected.length ? expected.slice(0, name === 'All' ? 10 : undefined) : articles.slice(0, 3);
+		await expect(titles).toHaveText(shown.map(({ title }) => title));
+		await expect(page.getByRole('heading', { name: `Nothing in ${name} yet` })).toHaveCount(
+			expected.length ? 0 : 1,
 		);
 		await expect(page.locator('.articles').getByText('Featured', { exact: true })).toHaveCount(
 			expected.length ? 1 : 0,

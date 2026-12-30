@@ -1,0 +1,72 @@
+---
+import { CATEGORIES, type CategorySlug } from '../lib/categories';
+import Icon from './Icon.astro';
+
+/** Holds the place of the first article in a list that has none. Laid out like the featured article. */
+interface Props {
+	/** The category with no articles; leave out when the whole blog has none. */
+	category?: CategorySlug;
+}
+const { category } = Astro.props;
+---
+
+<div class="empty enter" style="--delay:0.75s">
+	<p class="date">
+		<Icon name={category ? CATEGORIES[category].icon : 'edit'} />
+		No date yet
+	</p>
+	<div>
+		<h3>{category ? `Nothing in ${CATEGORIES[category].name} yet` : 'No articles yet'}</h3>
+		<p class="text">
+			When the first one is ready, it will show up here and in the RSS feed.
+		</p>
+		<a class="button-outline" href="/rss.xml"><Icon name="rss" />RSS feed</a>
+	</div>
+</div>
+
+<style>
+	.empty {
+		display: grid;
+		gap: 16px 24px;
+		align-items: start;
+		padding-block: 24px 32px;
+	}
+	.date {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+		color: var(--mist);
+		font: var(--body-sm);
+	}
+	.date :global(svg) {
+		flex: none;
+		color: var(--primary);
+	}
+	h3 {
+		color: var(--slate);
+		font: var(--headline-md);
+		text-wrap: balance;
+	}
+	.text {
+		max-width: 350px;
+		margin-top: 8px;
+		color: var(--mist);
+		font: var(--body-sm);
+		text-wrap: pretty;
+	}
+	.button-outline {
+		gap: 8px;
+		margin-top: 24px;
+	}
+
+	@media (width >= 810px) {
+		/* The same columns as the articles in ArticleList */
+		.empty {
+			grid-template-columns: 150px 1fr;
+		}
+		/* Centers the date on the headline's first line */
+		.date {
+			min-height: 46px;
+		}
+	}
+</style>

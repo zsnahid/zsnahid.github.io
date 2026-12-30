@@ -74,6 +74,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
 | **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label** |
 | **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. It **expands** to show the excerpt under the pointer. Article cards are on All articles and 404 |
+| **Empty state** | What a list shows when it has no articles: "No date yet", a headline, a short note and an RSS button, laid out like the featured article (`EmptyState.astro`). On category pages, up to three article rows follow, under "Meanwhile, in other categories" |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
 
