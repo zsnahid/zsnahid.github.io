@@ -341,7 +341,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, and articles after the eighth in a list) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline, social and share buttons fill with Sand on a 400ms spring with a slight bounce. Pointing at a date badge swaps the month and day for the year. Cards have no hover effect of their own for now.
+- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline, social and share buttons fill with Sand on a 400ms spring with a slight bounce. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article and article cards have no hover effect of their own.
 - **Search field:** Widens to the left over 400ms without a bounce, and narrows the same way. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Form fields gain a 1px Blue border over 300ms.
 - **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it.

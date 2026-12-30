@@ -173,6 +173,24 @@ test('category links filter the articles and feature the newest one', async ({ p
 	}
 });
 
+test('pointing at an article row shows its excerpt, and the featured article stays as it is', async ({ page }) => {
+	await page.goto('/');
+	const height = (part: Locator) => part.evaluate((el) => el.getBoundingClientRect().height);
+	const [featured, row] = [page.locator('.articles > .featured'), page.locator('.articles > .row').first()];
+	const closed = await height(row);
+	const before = await height(featured);
+	await row.hover();
+	await expect.poll(() => height(row)).toBeGreaterThan(closed + 20);
+	await expect(row.locator('.more')).toHaveCSS('opacity', '1');
+	await featured.hover();
+	await expect.poll(() => height(row)).toBeCloseTo(closed, 0);
+	expect(await height(featured)).toBe(before);
+	await row.getByRole('link').focus();
+	await page.keyboard.press('Shift+Tab');
+	await page.keyboard.press('Tab');
+	await expect.poll(() => height(row)).toBeGreaterThan(closed + 20);
+});
+
 test('reading progress bar follows the scroll', async ({ page, request }) => {
 	await page.setViewportSize({ width: 1440, height: 500 });
 	await page.goto((await newestArticle(request)).url);

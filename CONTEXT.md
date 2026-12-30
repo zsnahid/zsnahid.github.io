@@ -71,7 +71,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Article list** | On Home and category pages: the category links, the featured article and the article rows (`ArticleList.astro`) |
 | **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
 | **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label** |
-| **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. Article cards are on All articles and 404 |
+| **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. It **expands** to show the excerpt under the pointer. Article cards are on All articles and 404 |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
 

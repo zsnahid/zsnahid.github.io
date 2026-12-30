@@ -64,9 +64,16 @@ const tabs = [
 							<span class="sr-only">{CATEGORIES[post.data.category].name}</span>
 							<time datetime={post.data.pubDate.toISOString()}>{shortDate(post.data.pubDate)}</time>
 						</div>
-						<h3>
-							<a href={postUrl(post)}>{post.data.title}</a>
-						</h3>
+						<div class="text">
+							<h3>
+								<a href={postUrl(post)}>{post.data.title}</a>
+							</h3>
+							<div class="more">
+								<div>
+									<p class="excerpt">{post.data.description}</p>
+								</div>
+							</div>
+						</div>
 						<span class="length">{readingTime(post)}</span>
 					</article>
 				))}
@@ -148,20 +155,17 @@ const tabs = [
 	article {
 		grid-template-columns: 1fr auto;
 		gap: 8px 16px;
-		align-items: center;
+		align-items: start;
 		padding-block: 19px;
 	}
-	.text,
-	.row h3 {
+	.text {
 		grid-row: 2;
 		grid-column: 1 / -1;
+		min-width: 0;
 	}
 	.featured {
 		row-gap: 16px;
 		padding-block: 23px;
-	}
-	.text {
-		min-width: 0;
 	}
 	/* Two joined halves, like the date badge */
 	.label {
@@ -196,7 +200,38 @@ const tabs = [
 	}
 
 	.row h3 {
-		font: 500 16px/1.3 var(--font-text);
+		font: 500 16px/21px var(--font-text);
+	}
+	.row > :is(.date, .length) {
+		line-height: 21px;
+	}
+	/* A row's excerpt is folded away until the row is pointed at or reached with the keyboard.
+	   Touch screens can't point, so rows stay closed there. */
+	.more {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	.more > div {
+		min-height: 0;
+		overflow: hidden;
+	}
+	.row:has(a:focus-visible) .more {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+	@media (hover: hover) {
+		.row:hover .more {
+			grid-template-rows: 1fr;
+			opacity: 1;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.more {
+			transition:
+				grid-template-rows 400ms var(--spring-open),
+				opacity 300ms var(--ease);
+		}
 	}
 	.date {
 		display: flex;
@@ -217,15 +252,11 @@ const tabs = [
 			grid-template-columns: 150px 1fr auto;
 			column-gap: 24px;
 		}
-		.text,
-		.row h3 {
+		.text {
 			grid-row: auto;
 			grid-column: auto;
 		}
 		/* The date and reading time line up with the label */
-		.featured {
-			align-items: start;
-		}
 		.featured > :is(.date, .length) {
 			line-height: 28px;
 		}
