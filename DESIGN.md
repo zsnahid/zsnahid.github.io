@@ -164,13 +164,10 @@ components:
     rounded: "{rounded.full}"
     padding: 12px 20px
     height: 42px
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+  button-text:
+    textColor: "{colors.primary}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.control}"
-    height: 48px
-    width: 120px
+    height: 44px
   button-outline:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface-muted}"
@@ -197,11 +194,11 @@ components:
     textColor: "{colors.on-surface}"
     height: 20px
   input-newsletter:
-    backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
+    borderColor: "{colors.on-surface-muted}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.control}"
-    padding: 12px 12px 12px 16px
+    rounded: "{rounded.none}"
+    padding: 0px 96px 0px 0px
     height: 48px
   button-social:
     backgroundColor: "{colors.surface-container}"
@@ -234,11 +231,11 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is Subscribe's hover fill.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, category icons, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
-- **Linen (`surface-container`, #F0EFE9):** Search pill, newsletter field, social buttons and the date badge's month strip.
+- **Linen (`surface-container`, #F0EFE9):** Search pill, social buttons and the date badge's month strip.
 - **Sand (`surface-container-high`, #E9E7DD):** Outline button hover. The same value is the `outline` for borders and horizontal rules.
 
 ### Contrast
@@ -270,7 +267,7 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
 | `body-md` | Intros, main buttons |
 | `body-sm` | Category links, excerpts, bylines, form fields, the article outline |
-| `caption` | Copyright, opt-out note, slash separators |
+| `caption` | Copyright, slash separators |
 
 Desktop values are the default; `md` and `sm` hold tablet and mobile overrides. The page headline is largest on tablet (54px), where it has the full page width, and drops to 48px in the narrow desktop rail.
 
@@ -303,7 +300,7 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 
 ## Elevation & Depth
 
-The interface is flat. Cards share the page color and are separated only by 1px Sand lines. Depth comes from tone: Paper, then Linen, then Sand. Fields always sit one step darker than whatever is behind them.
+The interface is flat. Cards share the page color and are separated only by 1px Sand lines. Depth comes from tone: Paper, then Linen, then Sand. Filled fields always sit one step darker than whatever is behind them.
 
 There is one exception:
 
@@ -313,12 +310,12 @@ There is one exception:
 
 Except on cards, corners are soft, and the radius follows the size and role of the element.
 
-Photos, fields, Subscribe and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
+Photos, the skip link and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
 
 | Squircle | Round fallback | Use |
 | --- | --- | --- |
 | 7px | 4px | Article share buttons |
-| 18px | 10px | Fields and the Subscribe button |
+| 18px | 10px | The skip link |
 | 20px | 12px | Photos |
 
 Article cards have sharp corners. These parts keep ordinary round corners:
@@ -344,7 +341,8 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Scroll into view:** Everything after the first section (headings, and articles after the eighth in a list) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
 - **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline, social and share buttons fill with Sand on a 400ms spring with a slight bounce. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article and article cards have no hover effect of their own.
 - **Search field:** Widens to the left over 400ms without a bounce, and narrows the same way. Results fade in over 200ms, and their height eases to fit new ones.
-- **Focus:** Form fields gain a 1px Blue border over 300ms.
+- **Focus:** The search field gains a 1px Blue border over 300ms, and the newsletter form's line turns Blue and 2px thick.
+- **Flourish (this blog's addition):** Once the address in the newsletter form is complete, a Blue pen goes over the line in 1.1s and signs it with a loop. It waits for an ending such as ".com" and a short pause in the typing, and never holds up sending. Under `prefers-reduced-motion` the signed line just appears.
 - **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it.
 
 Under `prefers-reduced-motion`, in print and without JavaScript, content is simply visible. Browsers without cross-document view transitions (Firefox) load the next page directly, then play the entry. **Recommendation:** Give links and buttons a visible 2px Blue `:focus-visible` outline.
@@ -356,7 +354,7 @@ Under `prefers-reduced-motion`, in print and without JavaScript, content is simp
 - **Capitalization:** Title Case for section headings and article titles; sentence case for page headlines, descriptions and form labels. Button labels are mixed on the site ("View all", "Load More"). **Recommendation:** use sentence case for all of them.
 - **Terminology:** Posts are "articles" in headings and counts ("8 articles").
 - **Actions:** One to three plain words: "Subscribe", "All articles", "Back home".
-- **Reassurance:** Put a brief note under sign-up forms: "You can unsubscribe at any time."
+- **Reassurance:** Put a brief note with sign-up forms: "You can unsubscribe at any time."
 - **Metadata:** `Category / 2 min read`, separated by pale slashes. No author name, since the blog has one writer. Cards split dates into month and day; articles write them out ("June 29, 2026").
 - **Emoji:** Keep them out of navigation, cards and buttons.
 
@@ -395,13 +393,13 @@ A 50×54px outlined tile with the month on a Linen strip and the day below.
 
 ### Buttons
 
-- **Primary:** Blue with near-white text. Subscribe is a rectangle with the same corners as its field.
+- **Text:** Blue 500-weight text without a box, turning Slate on hover: Subscribe. (This blog's choice: the template has a solid blue button.)
 - **Outline:** Paper pill with a Sand border and Mist label, for secondary actions.
 - **Social:** 44px Linen circles with Slate icons.
 
 ### Forms
 
-- **Newsletter:** A Linen field and Subscribe button side by side, 8px apart, with the opt-out note below, 400px wide at the top of the footer.
+- **Newsletter (this blog's choice):** A 28px Oranienbaum headline, a sentence in Mist that includes the opt-out note, and a line to write on, with Subscribe at its right end. The line is 1px Mist. 400px wide at the top of the footer.
 - **Errors (this blog's addition):** Error and success states were not observed on the site. An invalid field gets a #B3261E border with a short message in the same color below it. Form status is plain Slate text under the button.
 
 ### Article
