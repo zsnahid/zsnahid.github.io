@@ -94,9 +94,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Newsletter form** | The email field and Subscribe button at the top of the footer |
+| **Newsletter form** | The small headline at the top of the footer, with a line to write an email address on and Subscribe as blue text at its end |
 | **Field** | Any text box |
-| **Primary button** | Solid blue: Subscribe |
+| **Text button** | Blue text without a box: Subscribe |
 | **Outline button** | Pill with a thin border: "All articles", "Back home" |
 | **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
 

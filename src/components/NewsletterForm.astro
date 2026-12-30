@@ -3,11 +3,8 @@ import { NEWSLETTER_FORM_ACTION } from '../consts';
 ---
 
 <div class="newsletter">
-	<p>
-		Get new articles before
-		<br />
-		everyone else. Join the list.
-	</p>
+	<h2>Join the list.</h2>
+	<p>Get new articles before everyone else. You can unsubscribe at any time.</p>
 	<form method="post" action={NEWSLETTER_FORM_ACTION || undefined} data-form>
 		<div class="control">
 			<input
@@ -21,9 +18,8 @@ import { NEWSLETTER_FORM_ACTION } from '../consts';
 				required
 			/>
 			<span class="field-error" id="newsletter-error">Enter an email address like name@email.com.</span>
+			<button type="submit">Subscribe</button>
 		</div>
-		<button type="submit">Subscribe</button>
-		<p class="note">You can unsubscribe at any time.</p>
 		<p class="form-status" role="status"></p>
 	</form>
 </div>
@@ -33,55 +29,84 @@ import { NEWSLETTER_FORM_ACTION } from '../consts';
 </script>
 
 <style>
-	form {
-		display: grid;
-		grid-template-columns: 1fr 120px;
-		gap: 8px;
+	.newsletter {
+		max-width: 400px;
 	}
+	h2 {
+		color: var(--slate);
+		font: 400 28px/1.2 var(--font-headline);
+	}
+	h2 + p {
+		margin-top: 8px;
+		color: var(--mist);
+		text-wrap: pretty;
+	}
+	form {
+		margin-top: 20px;
+	}
+	.control {
+		position: relative;
+	}
+	/* A line to write on, which turns Blue while in use */
 	input {
+		display: block;
 		width: 100%;
 		height: 48px;
-		padding: 12px 12px 12px 16px;
-		border: 1px solid transparent;
-		border-radius: var(--control-radius);
-		corner-shape: squircle;
-		background: var(--linen);
+		padding: 0 96px 0 0;
+		border: 0;
+		border-bottom: 1px solid var(--mist);
+		border-radius: 0;
+		outline: 0;
+		background: none;
 		color: var(--slate);
-		transition: border-color 300ms var(--ease);
+		transition:
+			border-color 300ms var(--ease),
+			box-shadow 300ms var(--ease);
+	}
+	input:focus {
+		border-color: var(--primary);
+		box-shadow: 0 1px var(--primary);
+	}
+	input:user-invalid {
+		border-color: var(--error);
+		box-shadow: 0 1px var(--error);
+	}
+	/* Shadows aren't drawn in forced colors */
+	@media (forced-colors: active) {
+		input:focus {
+			outline: 2px solid;
+		}
+	}
+	button {
+		position: absolute;
+		top: 2px;
+		right: 0;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--primary);
+		font-weight: 500;
+		transition: color 200ms var(--ease);
+	}
+	button:hover {
+		color: var(--slate);
 	}
 	input::placeholder {
 		color: var(--mist);
 		opacity: 1;
 	}
-	input:focus {
-		border-color: var(--primary);
-	}
-	button {
-		height: 48px;
-		border: 0;
-		border-radius: var(--control-radius);
-		corner-shape: squircle;
-		background: var(--primary);
-		color: var(--on-primary);
-		transition: background-color 200ms var(--ease);
-	}
-	button:hover {
-		background: var(--primary-hover);
-	}
-	.note {
-		margin-top: 4px;
-		color: var(--mist);
-		font: var(--caption);
-	}
 	.form-status {
 		color: var(--slate);
 		font: var(--body-sm);
 	}
-	.newsletter > p {
-		margin-bottom: 16px;
-		color: var(--mist);
+	.form-status:not(:empty) {
+		margin-top: 8px;
 	}
-	:is(.note, .form-status) {
-		grid-column: 1 / -1;
+	/* iOS zooms the page when a field with smaller text is focused */
+	@media (pointer: coarse) {
+		input {
+			font-size: 16px;
+		}
 	}
 </style>
