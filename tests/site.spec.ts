@@ -155,6 +155,20 @@ test('unconnected newsletter form says nothing was sent', async ({ page }) => {
 	await expect(form.getByRole('status')).toContainText('nothing was sent');
 });
 
+test('the writing line is signed once the address is complete', async ({ page }) => {
+	await page.goto('/blog/');
+	const form = page.locator('.newsletter form');
+	const field = form.getByLabel('Email address');
+	await field.fill('test@e');
+	await page.waitForTimeout(500);
+	await expect(form).not.toHaveAttribute('data-complete');
+	await field.fill('test@example.com');
+	await expect(form).toHaveAttribute('data-complete');
+	await expect(page.locator('.newsletter .flourish path')).toHaveCSS('opacity', '1');
+	await field.fill('');
+	await expect(form).not.toHaveAttribute('data-complete');
+});
+
 test('category links filter the articles and feature the newest one', async ({ page, request }) => {
 	const articles: { title: string; category: string }[] = await (await request.get('/search.json')).json();
 	const categories = page.getByRole('navigation', { name: 'Categories' }).getByRole('link');

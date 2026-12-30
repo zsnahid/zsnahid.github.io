@@ -95,6 +95,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is |
 | --- | --- |
 | **Newsletter form** | The small headline at the top of the footer, with a line to write an email address on and Subscribe as blue text at its end |
+| **Flourish** | The loop drawn into the newsletter form's line once the address is complete |
 | **Field** | Any text box |
 | **Text button** | Blue text without a box: Subscribe |
 | **Outline button** | Pill with a thin border: "All articles", "Back home" |
