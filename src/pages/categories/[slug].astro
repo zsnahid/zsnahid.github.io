@@ -1,8 +1,7 @@
 ---
+import ArticleList from '../../components/ArticleList.astro';
 import Icon from '../../components/Icon.astro';
 import Rail from '../../components/Rail.astro';
-import Section from '../../components/Section.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
 import Page from '../../layouts/Page.astro';
 import { CATEGORIES, CATEGORY_SLUGS } from '../../lib/categories';
 import { getPosts } from '../../lib/posts';
@@ -17,14 +16,11 @@ const posts = (await getPosts()).filter((post) => post.data.category === slug);
 ---
 
 <Page title={name} description={description}>
-	<Rail slot="rail" headline={name} form>
+	<Rail slot="rail" headline={name}>
 		<div slot="lead" class="icon"><Icon name={icon} size={48} /></div>
 		<p>{description}</p>
 	</Rail>
-	<Section title="Recent Articles" delay={0.65}>
-		<div class="articles">{posts.map((post) => <ArticleCard post={post} />)}</div>
-		{posts.length === 0 && <p class="muted">No articles here yet. Check back soon.</p>}
-	</Section>
+	<ArticleList posts={posts} current={slug} />
 </Page>
 
 <style>

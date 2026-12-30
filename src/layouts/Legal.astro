@@ -8,23 +8,14 @@ type Props = MarkdownLayoutProps<{ title: string; description: string; updated: 
 const { title, description, updated } = Astro.props.frontmatter;
 ---
 
-<Page title={title} description={description} newsletter="never">
+<Page title={title} description={description}>
 	<Rail slot="rail" headline={title}>
-		<p>Questions about this page? Send them through the <a href="/contact/">contact page</a>.</p>
-		<p class="updated">Last updated<strong>{longDate(new Date(updated))}</strong></p>
+		<p>Last updated<strong>{longDate(new Date(updated))}</strong></p>
 	</Rail>
 	<div class="prose enter" style="--delay:0.65s"><slot /></div>
 </Page>
 
 <style>
-	a {
-		color: var(--primary);
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-	.updated {
-		margin-top: 32px;
-	}
 	strong {
 		display: block;
 		margin-top: 4px;

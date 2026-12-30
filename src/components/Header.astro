@@ -7,14 +7,6 @@ interface Props {
 	progress?: boolean;
 }
 const { progress = false } = Astro.props;
-
-const links = [
-	{ href: '/', label: 'Home' },
-	{ href: '/about/', label: 'About' },
-	{ href: '/categories/', label: 'Categories' },
-	{ href: '/contact/', label: 'Contact' },
-];
-const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <header>
@@ -22,31 +14,11 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		<a class="home" href="/" aria-label={`${SITE_TITLE}, home`}><Wordmark /></a>
 		<span class="tagline">{SITE_TAGLINE}</span>
 		<SearchField />
-		<nav aria-label="Main">
-			<button class="menu" type="button" popovertarget="site-menu" aria-label="Menu">
-				<span></span><span></span>
-			</button>
-			<ul id="site-menu" class="links" popover>
-				{
-					links.map(({ href, label }) => (
-						<li>
-							<a href={href} aria-current={path === href ? 'page' : undefined}>
-								{label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</nav>
 	</div>
 	{progress && <div class="track"><div class="progress" data-progress /></div>}
 </header>
 
 <script>
-	// The menu is only a popover below 1200px, so close it when the inline links take over.
-	const menu = document.getElementById('site-menu');
-	matchMedia('(width >= 1200px)').addEventListener('change', () => menu?.hidePopover());
-
 	// Browsers without scroll-driven animations
 	const bar = document.querySelector<HTMLElement>('[data-progress]');
 	if (
@@ -99,81 +71,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		color: var(--slate);
 		font: var(--caption);
 	}
-	.menu {
-		position: relative;
-		display: block;
-		width: 40px;
-		height: 40px;
-		margin-left: 8px;
-		border: 0;
-		border-radius: 50%;
-		background: var(--primary);
-	}
-	.menu span {
-		position: absolute;
-		top: 19px;
-		left: 12px;
-		width: 16px;
-		height: 2px;
-		border-radius: 1px;
-		background: var(--on-primary);
-		translate: 0 -3.5px;
-		transition:
-			translate 600ms var(--spring-slow),
-			rotate 600ms var(--spring-slow);
-	}
-	.menu span + span {
-		translate: 0 3.5px;
-	}
-	nav:has(:popover-open) .menu span {
-		translate: 0 0;
-		rotate: 45deg;
-	}
-	nav:has(:popover-open) .menu span + span {
-		rotate: -45deg;
-	}
-	.links a[aria-current] {
-		color: var(--primary);
-	}
-
-	@media (width < 1200px) {
-		.links {
-			position: fixed;
-			inset: var(--header-height) 0 auto;
-			width: 100%;
-			max-width: none;
-			max-height: calc(100dvh - var(--header-height));
-			margin: -1px 0 0;
-			padding: 8px var(--page-margin) 16px;
-			overflow: auto;
-			border: 0;
-			border-bottom: 1px solid var(--outline);
-			background: var(--surface);
-			color: var(--slate);
-		}
-		.links a {
-			display: block;
-			padding: 12px 0;
-			font: 400 32px/1.3 var(--font-text);
-			letter-spacing: -0.015em;
-		}
-		@media (prefers-reduced-motion: no-preference) {
-			/* Unrolls from under the header, and rolls back up */
-			.links {
-				clip-path: inset(0 0 100%);
-				transition:
-					clip-path 400ms var(--spring-menu),
-					display 400ms allow-discrete,
-					overlay 400ms allow-discrete;
-			}
-			.links:popover-open {
-				clip-path: inset(0);
-				@starting-style {
-					clip-path: inset(0 0 100%);
-				}
-			}
-		}
-	}
 	@media (width >= 810px) {
 		.home {
 			font-size: 34px;
@@ -189,32 +86,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			color: var(--mist);
 		}
 	}
-	@media (width >= 1200px) {
-		.menu {
-			display: none;
-		}
-		nav {
-			order: 1;
-			margin-left: auto;
-		}
-		.links {
-			position: static;
-			display: flex;
-			padding: 0;
-			border: 0;
-			background: none;
-			color: var(--slate);
-			font: var(--body-sm);
-			overflow: visible;
-		}
-		.links li + li::before {
-			content: '/';
-			content: '/' / '';
-			margin-inline: 20px;
-			color: #d5d2c6;
-		}
-	}
-
 	.progress {
 		position: absolute;
 		inset: auto 0 -1px;

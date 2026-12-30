@@ -15,13 +15,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | Address | What it is |
 | --- | --- | --- |
-| **Home** | `/` | Introduction, featured articles, recent articles, categories |
+| **Home** | `/` | Introduction, then the article list with every category |
 | **All articles** | `/blog/` | Every article, newest first |
-| **Featured** | `/featured/` | Articles marked `featured: true` |
-| **Categories** | `/categories/` | All category cards, with article counts |
-| **Category page** | `/categories/notes/` | The articles in one category |
+| **Category page** | `/categories/notes/` | The article list with one category |
 | **Article page** | `/blog/first-post/` | One article, open for reading |
-| **About**, **Contact** | `/about/`, `/contact/` | |
 | **Legal pages** | `/legal/…/` | Privacy policy and terms of service |
 | **404** | any wrong address | "Page not found" |
 
@@ -29,9 +26,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | Width | Layout |
 | --- | --- | --- |
-| **Mobile** | below 810px | One column, menu button |
-| **Tablet** | 810–1199px | One column, menu button, wider margins |
-| **Desktop** | 1200px and up | Two columns, links in the header |
+| **Mobile** | below 810px | One column |
+| **Tablet** | 810–1199px | One column, wider margins |
+| **Desktop** | 1200px and up | Two columns |
 
 ## Page layout
 
@@ -41,8 +38,8 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on article pages, `Article.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
 | **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge | `Page.astro` |
-| **Section** | A section heading with its content, such as "Recent Articles" | `Section.astro` |
-| **Footer** | Everything from the footer wordmark down | `Footer.astro` |
+| **Section** | A section heading with its content, such as "All Articles" | `Section.astro` |
+| **Footer** | Everything from the newsletter form down | `Footer.astro` |
 
 ## Parts
 
@@ -50,13 +47,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Wordmark** | The blog title drawn as a logo. The **footer wordmark** is the huge, half-blurred one |
+| **Wordmark** | The blog title drawn as a logo. |
 | **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
-| **Nav links** | Home, About, Categories, Contact. The **current link** is blue |
 | **Search field** | The pill in the header. Clicking it makes it wider, ready for typing |
 | **Search results** | The box of matching articles that drops down below the search field |
-| **Menu button** | The round blue button on mobile and tablet |
-| **Mobile menu** | The large links it opens, on tablet too |
 | **Reading progress bar** | The thin blue line under the header on article pages |
 
 ### Left rail
@@ -64,10 +58,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is |
 | --- | --- |
 | **Portrait** | The round author picture, or initials |
-| **Lead image** | The large picture at the top of the rail on All articles, Featured, Categories, About and Contact |
+| **Lead image** | The large picture at the top of the rail on All articles |
 | **Page headline** | The page's largest text, in the headline font |
 | **Intro** | The short grey text under the page headline |
-| **Rail newsletter form** | The email field and Subscribe button at the bottom of the rail; desktop only |
 
 ### Lists
 
@@ -75,9 +68,12 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | --- | --- |
 | **Section heading** | The title above a list |
 | **Article card** | One article in a list. Contains the **date badge**, **card title**, **excerpt**, **byline** and **thumbnail** |
+| **Article list** | On Home and category pages: the category links, the featured article and the article rows (`ArticleList.astro`) |
+| **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
+| **Featured article** | The newest article in the list, shown larger, with its photo and the **featured label**. |
+| **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. Article cards are on All articles and 404 |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
-| **Category card** | One category: **category icon**, name, description and, on the Categories page, the **article count** |
 
 ### Article page
 
@@ -96,11 +92,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Newsletter panel** | The large tinted block above the footer. Separate from the rail newsletter form |
-| **Contact panel** | The tinted block holding the contact form |
-| **Field** | Any text box, dropdown or message box |
-| **Primary button** | Solid blue: Subscribe, Send message |
-| **Outline button** | Pill with a thin border: "View all", "All articles" |
+| **Newsletter form** | The email field and Subscribe button at the top of the footer |
+| **Field** | Any text box |
+| **Primary button** | Solid blue: Subscribe |
+| **Outline button** | Pill with a thin border: "All articles", "Back home" |
 | **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
 
 ## Colors
@@ -113,14 +108,14 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
-| **Linen** | `#F0EFE9` | Panels, search field, social buttons, date badges | `--linen` |
-| **Sand** | `#E9E7DD` | Borders, and fields inside panels | `--outline`, `--sand` |
+| **Linen** | `#F0EFE9` | Email field, search field, social buttons, date badges | `--linen` |
+| **Sand** | `#E9E7DD` | Borders, outline button hover | `--outline`, `--sand` |
 
 ## Type
 
 | Name | Font | Used for |
 | --- | --- | --- |
-| **Headline font** | Oranienbaum | Wordmark, page headlines, section headings, category names |
+| **Headline font** | Oranienbaum | Wordmark, page headlines, section headings |
 | **Text font** | Geist | Everything else, including headings inside prose |
 | **Code font** | JetBrains Mono | Code blocks and inline code |
 
@@ -129,8 +124,8 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | Name | What it means here |
 | --- | --- |
 | **Squircle** | A corner that curves more gradually than a round one: images, fields, Subscribe, share buttons. Safari and Firefox show round corners |
-| **Pill** | Fully rounded ends: Search, outline buttons, Send message |
-| **Circle** | Menu button, social buttons, portrait |
+| **Pill** | Fully rounded ends: Search, outline buttons |
+| **Circle** | Social buttons, portrait |
 | **Radius** | How large a corner's curve is |
 | **Thin line** | Any other 1px line or border, such as the one under the header or around a card |
 | **Page margin** | Space between the content and the screen edge |
@@ -138,7 +133,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Padding** / **gap** | Space inside a part / space between parts |
 | **Page transition** | The old page dropping and fading away while the new one appears, after clicking a link |
 | **Entry** | Parts rising and fading in one after another when a page opens |
-| **Scroll fade** | Parts further down the page fading in the first time they enter the window |
+| **Scroll fade** | Articles after the eighth in a list fading in the first time they enter the window |
 | **Hover** / **focus** | How a part looks under the pointer / when reached with the keyboard |
 
 ## Content
@@ -148,7 +143,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | **Article** | A blog post. Some files and code say "post" or "blog" |
 | **Frontmatter** | The settings between `---` lines at the top of a post: title, description, date, category and so on |
 | **Category** | Every article has exactly one. Defined in `src/lib/categories.ts` |
-| **Site details** | Title, tagline, author, social links and form addresses, all in `src/consts.ts` |
+| **Site details** | Title, tagline, author, social links and the newsletter form's address, all in `src/consts.ts` |
 | **Placeholder** | Stand-in content still to be replaced, such as "Untitled" and "Your Name" |
 
 ## Working on the site
@@ -170,9 +165,6 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | If you say | It could mean | Say instead |
 | --- | --- | --- |
 | "The title" | Blog title, page headline, card title or article title | The exact name |
-| "The image" | Lead image, hero image, thumbnail or gallery photo | The exact name |
-| "The newsletter" | Rail newsletter form or newsletter panel | The exact name, or "both newsletter forms" |
-| "The card" | Article card or category card | The exact name, or "all cards" |
-| "The panel" | Newsletter panel or contact panel | The exact name, or "both panels" |
-| "The buttons" | Primary, outline, menu, social or share buttons | The kind of button |
+| "The image" | Lead image, hero image, or thumbnail | The exact name |
+| "The buttons" | Primary, outline, social or share buttons | The kind of button |
 | "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |

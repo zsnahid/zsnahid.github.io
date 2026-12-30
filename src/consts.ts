@@ -23,8 +23,7 @@ export const SOCIAL_LINKS: { label: string; icon: IconName; href: string }[] = [
 ];
 
 /**
- * GitHub Pages can't process forms. Set these to the URLs given by a form or
- * newsletter service. While empty, the forms tell visitors nothing was sent.
+ * GitHub Pages can't process forms. Set this to the URL given by a newsletter
+ * service. While empty, the form tells visitors nothing was sent.
  */
 export const NEWSLETTER_FORM_ACTION = '';
-export const CONTACT_FORM_ACTION = '';

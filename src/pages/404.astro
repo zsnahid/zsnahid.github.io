@@ -7,13 +7,12 @@ import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Page title="Page not found" description="This page does not exist." variant="not-found" newsletter="never">
+<Page title="Page not found" description="This page does not exist." variant="not-found">
 	<div slot="rail" class="message">
 		<h1 class="enter"><span aria-hidden="true">404</span><span class="sr-only">Page not found</span></h1>
 		<p class="enter" style="--delay:0.2s">The page or article you’re looking for may have been moved or no longer exists.</p>
-		<div class="actions enter" style="--delay:0.3s">
+		<div class="enter" style="--delay:0.3s">
 			<a class="button-outline home" href="/">Back home</a>
-			<a class="button-outline" href="/contact/">Let me know</a>
 		</div>
 	</div>
 	<Section title="My latest articles aren’t missing" delay={0.65}>
@@ -38,10 +37,6 @@ const posts = (await getPosts()).slice(0, 3);
 	p {
 		max-width: 300px;
 		color: var(--mist);
-	}
-	.actions {
-		display: flex;
-		gap: 8px;
 	}
 	.home {
 		background: var(--linen);

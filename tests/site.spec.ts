@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Locator, type Page, test } from '@playwright/test';
-import { CONTACT_FORM_ACTION } from '../src/consts';
+import { NEWSLETTER_FORM_ACTION } from '../src/consts';
 
 // Read real articles from the site so these tests don't depend on particular posts.
 async function newestArticle(request: APIRequestContext) {
@@ -118,59 +118,59 @@ test.describe('search', () => {
 		await expect(search).not.toHaveClass(/open/);
 	});
 
-	test('nav links still work while it is open', async ({ page }) => {
-		await page.goto('/');
+	test('the wordmark still works while it is open', async ({ page }) => {
+		await page.goto('/blog/');
 		const { input } = parts(page);
 		await input.click();
 		await expect.poll(() => width(input)).toBeGreaterThan(200);
-		const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' });
+		const link = page.locator('header .home');
 		await link.hover();
 		await page.mouse.down();
 		await page.waitForTimeout(500); // a slow press: the link must not move away
 		await page.mouse.up();
-		await expect(page).toHaveURL('/about/');
+		await expect(page).toHaveURL('/');
 	});
 });
 
-test('mobile menu opens, closes and navigates', async ({ page }) => {
-	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/');
-	const button = page.getByRole('button', { name: 'Menu' });
-	const link = page.getByRole('navigation').getByRole('link', { name: 'About' });
-	await expect(link).toBeHidden();
-	await button.click();
-	await expect(link).toBeVisible();
-	await button.click();
-	await expect(link).toBeHidden();
-	await button.click();
-	await link.click();
-	await expect(page).toHaveURL('/about/');
-});
-
-test('contact form explains missing fields, then clears the errors', async ({ page }) => {
-	await page.goto('/contact/');
-	const form = page.locator('form', { has: page.getByLabel('Message') });
+test('newsletter form explains a missing email, then clears the error', async ({ page }) => {
+	await page.goto('/blog/');
+	const form = page.locator('.newsletter form');
 	const errors = form.locator('.field-error:visible');
 	await expect(errors).toHaveCount(0);
 	await form.getByRole('button').click();
-	await expect(errors).toHaveCount(3);
-	await expect(form.getByLabel('Full name')).toHaveAttribute('aria-invalid', 'true');
+	await expect(errors).toHaveCount(1);
+	await expect(form.getByLabel('Email address')).toHaveAttribute('aria-invalid', 'true');
 
-	await form.getByLabel('Full name').fill('Test');
-	await form.getByLabel('Email').fill('test@example.com');
-	await form.getByLabel('Message').fill('Hello');
+	await form.getByLabel('Email address').fill('test@example.com');
 	await expect(errors).toHaveCount(0);
 });
 
-test('unconnected contact form says nothing was sent', async ({ page }) => {
-	test.skip(CONTACT_FORM_ACTION !== '', 'The form is connected to a service');
-	await page.goto('/contact/');
-	const form = page.locator('form', { has: page.getByLabel('Message') });
-	await form.getByLabel('Full name').fill('Test');
-	await form.getByLabel('Email').fill('test@example.com');
-	await form.getByLabel('Message').fill('Hello');
+test('unconnected newsletter form says nothing was sent', async ({ page }) => {
+	test.skip(NEWSLETTER_FORM_ACTION !== '', 'The form is connected to a service');
+	await page.goto('/blog/');
+	const form = page.locator('.newsletter form');
+	await form.getByLabel('Email address').fill('test@example.com');
 	await form.getByRole('button').click();
 	await expect(form.getByRole('status')).toContainText('nothing was sent');
+});
+
+test('category links filter the articles and feature the newest one', async ({ page, request }) => {
+	const articles: { title: string; category: string }[] = await (await request.get('/search.json')).json();
+	const categories = page.getByRole('navigation', { name: 'Categories' }).getByRole('link');
+	const titles = page.locator('.articles h3');
+	await page.goto('/');
+	await expect(titles).toHaveText(articles.slice(0, 10).map(({ title }) => title));
+	for (const name of await categories.allInnerTexts()) {
+		await categories.getByText(name, { exact: true }).click();
+		await expect(categories.and(page.locator('[aria-current=page]'))).toHaveText(name);
+		const expected = articles.filter(({ category }) => name === 'All' || category === name);
+		await expect(titles).toHaveText(
+			(name === 'All' ? expected.slice(0, 10) : expected).map(({ title }) => title),
+		);
+		await expect(page.locator('.articles').getByText('Featured', { exact: true })).toHaveCount(
+			expected.length ? 1 : 0,
+		);
+	}
 });
 
 test('reading progress bar follows the scroll', async ({ page, request }) => {
@@ -222,7 +222,7 @@ test('article outline lights up every section on the way to a far one', async ({
 });
 
 test('left column stays in place down to the footer', async ({ page }) => {
-	await page.goto('/');
+	await page.goto('/blog/');
 	const top = () =>
 		page.locator('main > .rail').evaluate((rail) => Math.round(rail.getBoundingClientRect().top));
 	const start = await top();
@@ -232,12 +232,26 @@ test('left column stays in place down to the footer', async ({ page }) => {
 });
 
 test.describe('motion', () => {
+	// The first eight articles enter on load and only later ones fade in on scroll, so repeat the
+	// last article to get a long enough list however few the blog has.
+	async function openLongList(page: Page) {
+		await page.route('/blog/', async (route) => {
+			const response = await route.fetch();
+			const html = await response.text();
+			const end = html.lastIndexOf('</article>') + '</article>'.length;
+			const card = html.slice(html.lastIndexOf('<article', end), end);
+			await route.fulfill({ response, body: html.slice(0, end) + card.repeat(10) + html.slice(end) });
+		});
+		await page.goto('/blog/');
+		await expect.poll(() => page.locator('.articles > .reveal').count()).toBeGreaterThan(10);
+	}
+
 	const style = (element: Locator, property: string) =>
 		element.evaluate((node, name) => getComputedStyle(node).getPropertyValue(name), property);
 
 	test('parts further down fade in once they enter the window', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 500 });
-		await page.goto('/');
+		await openLongList(page);
 		const card = page.locator('.reveal:visible').last();
 		expect(await style(card, 'opacity')).toBe('0');
 		await card.scrollIntoViewIfNeeded();
@@ -249,7 +263,7 @@ test.describe('motion', () => {
 	test('everything is visible from the start with reduced motion', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.setViewportSize({ width: 1440, height: 500 });
-		await page.goto('/');
+		await openLongList(page);
 		expect(await style(page.locator('.reveal:visible').last(), 'opacity')).toBe('1');
 		const animations = await page.evaluate(() => document.getAnimations().length);
 		expect(animations).toBe(0);
@@ -257,7 +271,7 @@ test.describe('motion', () => {
 
 	test('everything is visible without JavaScript', async ({ browser, baseURL }) => {
 		const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
-		await page.goto('/');
+		await openLongList(page);
 		await expect(page.locator('.reveal:visible').last()).toHaveCSS('opacity', '1');
 		await page.close();
 	});
@@ -270,7 +284,7 @@ test.describe('motion', () => {
 					if (animation.timeline === document.timeline) animation.finish();
 			});
 			const hidden = await page
-				.locator(':is(.enter, .divider, .entering .card):visible')
+				.locator(':is(.enter, .divider, .entering .articles > *):visible')
 				.evaluateAll((parts) =>
 					parts.filter((part) => {
 						const { opacity, translate, scale } = getComputedStyle(part);
@@ -299,9 +313,9 @@ test.describe('motion', () => {
 		});
 		// On a busy machine Chrome sometimes drops the transition and just opens the page, so try again.
 		await expect(async () => {
-			await page.goto('/');
-			await page.getByRole('navigation').getByRole('link', { name: 'About' }).click();
-			await expect(page).toHaveURL('/about/');
+			await page.goto('/blog/');
+			await page.locator('header .home').click();
+			await expect(page).toHaveURL('/');
 			await expect
 				.poll(() => page.evaluate(() => (window as any).moving), { timeout: 1500 })
 				.toEqual(

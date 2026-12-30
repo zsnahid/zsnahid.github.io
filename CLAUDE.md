@@ -29,10 +29,10 @@ Every push to `main` deploys to https://zsnahid.github.io through `.github/workf
 
 Static Astro site implementing `DESIGN.md`. Personal details, page copy, photos, legal pages and sample posts are still placeholders.
 
-- **Site details:** `src/consts.ts` holds the title, author, social links and form endpoints. While `NEWSLETTER_FORM_ACTION` or `CONTACT_FORM_ACTION` is empty, `src/scripts/forms.ts` blocks that form's submission and says nothing was sent.
+- **Site details:** `src/consts.ts` holds the title, author, social links and the newsletter form's endpoint. While `NEWSLETTER_FORM_ACTION` is empty, `src/scripts/forms.ts` blocks the form's submission and says nothing was sent.
 - **Posts:** `src/content/blog/*.{md,mdx}`, validated by the schema in `src/content.config.ts`. The file name becomes the post's `id` and its URL, `/blog/<id>/`. `heroImage` is a path relative to the post file, so images go in `src/assets/` for optimization, not `public/`. Read posts through `src/lib/posts.ts`, which sorts them and builds URLs and reading times.
-- **Categories:** defined only in `src/lib/categories.ts`. Its keys are the allowed `category` frontmatter values and the `/categories/<slug>/` URLs.
-- **Page shell:** every page uses `src/layouts/Page.astro`, which has a sticky left rail (`slot="rail"`, usually filled by `Rail.astro`) and a right column that ends with the newsletter panel and footer. `Article.astro` and `Legal.astro` build on it.
+- **Categories:** defined only in `src/lib/categories.ts`. Its keys are the allowed `category` frontmatter values and the `/categories/<slug>/` URLs. There is no `/categories/` index page: `ArticleList.astro`, used by Home and the category pages, puts the category links above the articles and features the newest one.
+- **Page shell:** every page uses `src/layouts/Page.astro`, which has a sticky left rail (`slot="rail"`, usually filled by `Rail.astro`) and a right column that ends with the footer, which includes the newsletter form. `Article.astro` and `Legal.astro` build on it.
 - **Article pages below 1200px:** the rail and content wrappers become `display: contents` so the title, photo and text can be reordered into one column. Changing the markup in `Article.astro` affects that order.
 - **Search:** `SearchField.astro`, in the header, fetches `/search.json`, generated at build by `src/pages/search.json.ts`.
 - **Icons:** `src/lib/icons.ts` imports SVGs from `@vscode/codicons` (interface) and `simple-icons` (brands), which are inlined at build time. To add one, import it there. Codicons require the credit on the terms page; keep it when replacing that page's placeholder text.

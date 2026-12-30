@@ -122,8 +122,8 @@ import Icon from './Icon.astro';
 		close();
 	});
 
-	// Closes when a press outside ends or the keyboard moves on. Closing as a press starts would
-	// slide the nav links away from under the pointer before the click lands.
+	// Closes when a press outside ends or the keyboard moves on. Closing as a press starts could
+	// move the header under the pointer before the click lands.
 	let pressing = false;
 	addEventListener('pointerdown', () => (pressing = true), true);
 	addEventListener('pointercancel', () => (pressing = false), true);
@@ -176,7 +176,7 @@ import Icon from './Icon.astro';
 		position: absolute;
 		z-index: 1;
 		inset-block: 0;
-		right: calc(var(--page-margin) + 48px);
+		right: var(--page-margin);
 		display: flex;
 		width: 110px;
 		height: 42px;
@@ -191,7 +191,7 @@ import Icon from './Icon.astro';
 			border-color 300ms var(--ease);
 	}
 	.open .field {
-		width: calc(100% - 2 * var(--page-margin) - 48px);
+		width: calc(100% - 2 * var(--page-margin));
 	}
 	.search:not(.open) .field:hover {
 		background: var(--sand);
@@ -322,19 +322,13 @@ import Icon from './Icon.astro';
 			width: 100%;
 		}
 	}
-	@media (width >= 1200px) {
-		.search {
-			order: 2;
-			margin-left: 24px;
-		}
-	}
 	@media (prefers-reduced-motion: no-preference) {
 		.search {
-			transition: width 400ms var(--spring-menu);
+			transition: width 400ms var(--spring-search);
 		}
 		.field {
 			transition:
-				width 400ms var(--spring-menu),
+				width 400ms var(--spring-search),
 				background-color 200ms var(--ease),
 				border-color 300ms var(--ease);
 		}

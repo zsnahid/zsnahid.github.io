@@ -17,5 +17,8 @@ export function readingTime(post: Post): string {
 
 export const articleCount = (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`;
 
+export const shortDate = (date: Date) =>
+	date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
 export const longDate = (date: Date) =>
 	date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });

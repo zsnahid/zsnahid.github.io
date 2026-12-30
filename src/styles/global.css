@@ -4,7 +4,6 @@
 	--primary-hover: #336dff;
 	--on-primary: #fcfcfc;
 	--surface: #faf9f5;
-	--surface-translucent: #faf9f599;
 	--linen: #f0efe9;
 	--sand: #e9e7dd;
 	--slate: #374557;
@@ -187,48 +186,25 @@ hr {
 
 /* Lists of cards */
 /* Joined cards: neighbours overlap by 1px to share a line. The lines above and below the group are
-   transparent. The cards have no space or line at the sides, except beside the line between two
-   columns. They read --edges. */
-.articles,
-.category-grid {
+   transparent. The cards have no space or line at the sides. They read --edges. */
+.articles {
 	display: grid;
 }
-:is(.articles, .category-grid) > * {
+.articles > * {
 	--edges: var(--top, var(--outline)) var(--outline) var(--bottom, var(--outline));
 }
-:is(.articles, .category-grid) > :first-child {
+.articles > :first-child {
 	--top: transparent;
 }
-:is(.articles, .category-grid) > :last-child {
+.articles > :last-child {
 	--bottom: transparent;
 }
-:is(.articles, .category-grid) > :not(:first-child) {
+.articles > :not(:first-child) {
 	margin-top: -1px;
 }
 /* Keeps the focus outline above the neighbours */
-:is(.articles, .category-grid) > :focus-within {
+.articles > :focus-within {
 	z-index: 1;
-}
-@media (width >= 810px) {
-	.category-grid {
-		grid-template-columns: 1fr 1fr;
-	}
-	.category-grid > :nth-child(2) {
-		--top: transparent;
-		margin-top: 0;
-	}
-	.category-grid > :nth-child(odd):not(:last-child) {
-		padding-right: 27px;
-		border-right-width: 1px;
-	}
-	.category-grid > :nth-child(even) {
-		margin-left: -1px;
-		padding-left: 27px;
-		border-left-width: 1px;
-	}
-	.category-grid > :nth-last-child(2) {
-		--bottom: transparent;
-	}
 }
 .section-action {
 	display: flex;

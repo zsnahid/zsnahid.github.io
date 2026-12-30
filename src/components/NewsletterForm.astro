@@ -1,29 +1,13 @@
 ---
 import { NEWSLETTER_FORM_ACTION } from '../consts';
-
-interface Props {
-	/** Unique on the page: two forms can appear together. */
-	id: string;
-	/** `rail` puts the button beside the field; `panel` is the large Linen block. */
-	variant: 'rail' | 'panel';
-}
-const { id, variant } = Astro.props;
 ---
 
-<div class:list={['newsletter', variant, { reveal: variant === 'panel' }]}>
-	{
-		variant === 'panel' ? (
-			<h2>
-				Get new articles before everyone else. <span>Join the list.</span>
-			</h2>
-		) : (
-			<p>
-				Get new articles before
-				<br />
-				everyone else. Join the list.
-			</p>
-		)
-	}
+<div class="newsletter">
+	<p>
+		Get new articles before
+		<br />
+		everyone else. Join the list.
+	</p>
 	<form method="post" action={NEWSLETTER_FORM_ACTION || undefined} data-form>
 		<div class="control">
 			<input
@@ -33,13 +17,13 @@ const { id, variant } = Astro.props;
 				placeholder="name@email.com"
 				autocomplete="email"
 				aria-label="Email address"
-				data-error={`${id}-error`}
+				data-error="newsletter-error"
 				required
 			/>
-			<span class="field-error" id={`${id}-error`}>Enter an email address like name@email.com.</span>
+			<span class="field-error" id="newsletter-error">Enter an email address like name@email.com.</span>
 		</div>
 		<button type="submit">Subscribe</button>
-		<p class="note">Only the good stuff. One click if you ever want out.</p>
+		<p class="note">You can unsubscribe at any time.</p>
 		<p class="form-status" role="status"></p>
 	</form>
 </div>
@@ -51,6 +35,7 @@ const { id, variant } = Astro.props;
 <style>
 	form {
 		display: grid;
+		grid-template-columns: 1fr 120px;
 		gap: 8px;
 	}
 	input {
@@ -60,6 +45,7 @@ const { id, variant } = Astro.props;
 		border: 1px solid transparent;
 		border-radius: var(--control-radius);
 		corner-shape: squircle;
+		background: var(--linen);
 		color: var(--slate);
 		transition: border-color 300ms var(--ease);
 	}
@@ -91,38 +77,11 @@ const { id, variant } = Astro.props;
 		color: var(--slate);
 		font: var(--body-sm);
 	}
-	.rail > p {
+	.newsletter > p {
 		margin-bottom: 16px;
 		color: var(--mist);
 	}
-	.rail form {
-		grid-template-columns: 1fr 120px;
-	}
-	.rail input {
-		background: var(--linen);
-	}
-	.rail :is(.note, .form-status) {
+	:is(.note, .form-status) {
 		grid-column: 1 / -1;
-	}
-	.panel {
-		padding: 24px;
-		border-radius: 16px;
-		background: var(--linen);
-	}
-	.panel h2 {
-		margin-bottom: 48px;
-		color: var(--slate);
-		font: var(--headline-md);
-	}
-	.panel h2 span {
-		color: var(--mist);
-	}
-	.panel input {
-		background: var(--sand);
-	}
-	@media (width >= 810px) {
-		.panel {
-			padding: 48px max(48px, 50% - 229px);
-		}
 	}
 </style>

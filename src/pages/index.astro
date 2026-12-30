@@ -1,21 +1,18 @@
 ---
+import ArticleList from '../components/ArticleList.astro';
 import Avatar from '../components/Avatar.astro';
-import CategoryCard from '../components/CategoryCard.astro';
 import Rail from '../components/Rail.astro';
-import Section from '../components/Section.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import { AUTHOR, SITE_DESCRIPTION } from '../consts';
 import Page from '../layouts/Page.astro';
-import { CATEGORY_SLUGS } from '../lib/categories';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
-const featured = posts.filter((post) => post.data.featured).slice(0, 4);
-const recent = posts.filter((post) => !featured.includes(post)).slice(0, 8);
+/** Older articles are on the All articles page. */
+const LIMIT = 10;
 ---
 
-<Page description={SITE_DESCRIPTION} newsletter="narrow">
-	<Rail slot="rail" headline={`Hey! I’m ${AUTHOR.name}.<br>I write things down here.`} form>
+<Page description={SITE_DESCRIPTION}>
+	<Rail slot="rail" headline={`Hey! I’m ${AUTHOR.name}.<br>I write things down here.`}>
 		<div slot="lead" class="portrait"><Avatar size={120} /></div>
 		<p>
 			A short, friendly introduction goes here. Say who you are, what you write about, and why someone
@@ -23,38 +20,17 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 8);
 		</p>
 	</Rail>
 
-	{
-		featured.length > 0 && (
-			<Section title="Featured Articles" action={{ label: 'View all', href: '/featured/' }} delay={0.65}>
-				<div class="articles">
-					{featured.map((post) => (
-						<ArticleCard post={post} />
-					))}
-				</div>
-			</Section>
-		)
-	}
-	{
-		recent.length > 0 && (
-			<Section title="Recent Articles" delay={featured.length ? undefined : 0.65}>
-				<div class="articles">
-					{recent.map((post) => (
-						<ArticleCard post={post} />
-					))}
-				</div>
+	<ArticleList posts={posts.slice(0, LIMIT)}>
+		{
+			posts.length > LIMIT && (
 				<div class="section-action">
 					<a class="button-outline" href="/blog/">
 						All articles
 					</a>
 				</div>
-			</Section>
-		)
-	}
-	<Section title="Categories">
-		<div class="category-grid">
-			{CATEGORY_SLUGS.map((slug) => <CategoryCard slug={slug} />)}
-		</div>
-	</Section>
+			)
+		}
+	</ArticleList>
 </Page>
 
 <style>

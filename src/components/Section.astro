@@ -1,18 +1,16 @@
 ---
 interface Props {
 	title: string;
-	action?: { label: string; href: string };
 	/** Seconds before the heading enters on page load, with the first list after it. Without it,
 	    the section fades in on scroll. */
 	delay?: number;
 }
-const { title, action, delay } = Astro.props;
+const { title, delay } = Astro.props;
 ---
 
 <section class:list={{ entering: delay !== undefined }} style={delay !== undefined && `--delay:${delay}s`}>
 	<div class:list={['head', delay === undefined ? 'reveal' : 'enter']}>
 		<h2>{title}</h2>
-		{action && <a class="button-outline" href={action.href}>{action.label}</a>}
 	</div>
 	<slot />
 </section>
@@ -21,8 +19,6 @@ const { title, action, delay } = Astro.props;
 	.head {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
 		min-height: 42px;
 		margin-bottom: 16px;
 	}

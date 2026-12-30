@@ -8,9 +8,7 @@
 	/* 400ms, bounce 0.2 */
 	--spring-hover: linear(0, 0.015 2%, 0.066 4.5%, 0.176 8%, 0.527 17.5%, 0.67 22%, 0.783 26.5%, 0.869 31%, 0.934 36%, 0.982 42%, 1.009 50%, 1.013 64.5%, 1);
 	/* 400ms, no bounce */
-	--spring-menu: linear(0, 0.015 2%, 0.066 4.5%, 0.186 8.5%, 0.45 16.5%, 0.59 21.5%, 0.702 26.5%, 0.794 32%, 0.87 38.5%, 0.928 46.5%, 0.968 57%, 0.992 74.5%, 1);
-	/* 600ms, stiffness 500, damping 60 */
-	--spring-slow: linear(0, 0.017 1.5%, 0.074 3.5%, 0.381 11.5%, 0.523 16%, 0.635 20.5%, 0.729 25.5%, 0.811 31.5%, 0.88 39%, 0.932 48.5%, 0.97 62%, 0.993 85.5%, 1);
+	--spring-search: linear(0, 0.015 2%, 0.066 4.5%, 0.186 8.5%, 0.45 16.5%, 0.59 21.5%, 0.702 26.5%, 0.794 32%, 0.87 38.5%, 0.928 46.5%, 0.968 57%, 0.992 74.5%, 1);
 }
 
 @keyframes fade-in {
@@ -73,30 +71,30 @@
 	}
 
 	/* The first list on a page enters card by card instead. Later cards keep the scroll fade. */
-	.entering :is(.articles, .category-grid) > :nth-child(-n + 8) {
+	.entering .articles > :nth-child(-n + 8) {
 		opacity: 1;
 		animation: enter 1100ms var(--spring-enter) calc(var(--delay) + 100ms + 90ms * var(--index, 0))
 			backwards;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(2) {
+	.entering .articles > :nth-child(2) {
 		--index: 1;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(3) {
+	.entering .articles > :nth-child(3) {
 		--index: 2;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(4) {
+	.entering .articles > :nth-child(4) {
 		--index: 3;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(5) {
+	.entering .articles > :nth-child(5) {
 		--index: 4;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(6) {
+	.entering .articles > :nth-child(6) {
 		--index: 5;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(7) {
+	.entering .articles > :nth-child(7) {
 		--index: 6;
 	}
-	.entering :is(.articles, .category-grid) > :nth-child(8) {
+	.entering .articles > :nth-child(8) {
 		--index: 7;
 	}
 }

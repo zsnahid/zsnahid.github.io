@@ -1,9 +1,7 @@
 // Shared behaviour for every <form data-form>: keeps aria-invalid in step with the
 // :user-invalid styles, and says so when a form has no service behind it yet.
 
-type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-
-function sync(field: Field) {
+function sync(field: HTMLInputElement) {
 	const invalid = field.matches(':user-invalid');
 	field.setAttribute('aria-invalid', String(invalid));
 	// Describe the field by its error only while the error is shown.
@@ -13,7 +11,7 @@ function sync(field: Field) {
 
 document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
 	const status = form.querySelector('.form-status')!;
-	form.querySelectorAll<Field>('.field').forEach((field) => {
+	form.querySelectorAll<HTMLInputElement>('.field').forEach((field) => {
 		sync(field);
 		for (const type of ['blur', 'input', 'change', 'invalid']) {
 			field.addEventListener(type, () => sync(field));

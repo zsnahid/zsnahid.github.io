@@ -10,7 +10,7 @@ const posts = await getPosts();
 ---
 
 <Page title="All articles" description="Every article on this blog, newest first.">
-	<Rail slot="rail" headline="Everything so far, newest first." image={image} form>
+	<Rail slot="rail" headline="Everything so far, newest first." image={image}>
 		<p>{articleCount(posts.length)} and counting.</p>
 	</Rail>
 	<Section title="All Articles" delay={0.65}>

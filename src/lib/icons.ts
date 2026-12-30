@@ -4,7 +4,6 @@ import book from '@vscode/codicons/src/icons/book.svg?raw';
 import close from '@vscode/codicons/src/icons/close.svg?raw';
 import edit from '@vscode/codicons/src/icons/edit.svg?raw';
 import link from '@vscode/codicons/src/icons/link.svg?raw';
-import mail from '@vscode/codicons/src/icons/mail.svg?raw';
 import mortarBoard from '@vscode/codicons/src/icons/mortar-board.svg?raw';
 import packageIcon from '@vscode/codicons/src/icons/package.svg?raw';
 import rss from '@vscode/codicons/src/icons/rss.svg?raw';
@@ -22,7 +21,6 @@ export const icons = {
 	close,
 	edit,
 	link,
-	mail,
 	'mortar-board': mortarBoard,
 	package: packageIcon,
 	rss,
