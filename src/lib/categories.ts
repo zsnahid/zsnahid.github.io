@@ -18,7 +18,7 @@ export const CATEGORIES = {
 	projects: {
 		name: 'Projects',
 		icon: 'package',
-		figure: 'blocks',
+		figure: 'gears',
 		description: 'What I am building, and how it is going.',
 	},
 	reading: {

@@ -383,7 +383,7 @@ Home and category pages. Category links in `body-sm` sit on a Sand line, 24px ap
 
 ### Category figure (this blog's addition)
 
-An isometric line drawing that leads the rail of each category page, up to 400px wide on desktop and 340px below that. Outlines are Mist, inner lines are paler tints of it, solids are filled with Paper, and one edge at a time is Blue. The read-out sits at its top right in `caption`. Each has one gesture: the notepad's sheets peel back, the ball climbs the stairs, the blocks land in place, and a book slides off the shelf.
+An isometric line drawing that leads the rail of each category page, up to 400px wide on desktop and 340px below that. Outlines are Mist, inner lines are paler tints of it, solids are filled with Paper, and one edge at a time is Blue. The read-out sits at its top right in `caption`. Each has one gesture: the notepad's sheets peel back, the ball climbs the stairs, the gears turn together and coast to a stop, and a book slides off the shelf.
 
 ### Date badge
 
