@@ -221,6 +221,18 @@ test('article outline lights up every section on the way to a far one', async ({
 	}
 });
 
+test('column divider is in the same place on every page', async ({ page, request }) => {
+	for (const width of [1200, 1440, 1920]) {
+		await page.setViewportSize({ width, height: 900 });
+		const places: Record<string, number> = {};
+		for (const path of ['/', '/blog/', (await newestArticle(request)).url]) {
+			await page.goto(path);
+			places[path] = (await page.locator('main > .divider').boundingBox())!.x;
+		}
+		expect(new Set(Object.values(places)).size, `${width}px: ${JSON.stringify(places)}`).toBe(1);
+	}
+});
+
 test('left column stays in place down to the footer', async ({ page }) => {
 	await page.goto('/blog/');
 	const top = () =>

@@ -285,7 +285,7 @@ A centered container (1248px maximum) holds two columns split by a 1px vertical 
 - **Left rail, 400px, sticky:** Portrait or page image, headline, and short text. It stays fixed 148px from the top as articles scroll.
 - **Right column, 650px:** Sections, cards and the footer. The footer belongs to this column and does not span the page.
 
-The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. Articles use a 500px rail for the outline and a text column of up to 650px, with a gap of about 100px. On tablet and mobile, article text fills the page between its margins.
+The line sits midway in the roughly 200px gap between columns and runs from the header to the bottom of the page. It is in the same place on every page, articles included. On tablet and mobile, article text fills the page between its margins.
 
 ### Tablet, 810–1199px, and mobile, below 810px
 

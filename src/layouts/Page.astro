@@ -13,7 +13,7 @@ interface Props {
 	title?: string;
 	description: string;
 	image?: ImageMetadata;
-	/** `article` widens the rail, narrows the text and adds the reading progress bar. */
+	/** `article` adds the reading progress bar and shows the rail only on desktop. */
 	variant?: 'default' | 'article' | 'not-found';
 }
 const { title, description, image, variant = 'default' } = Astro.props;
@@ -97,9 +97,6 @@ const isArticle = variant === 'article';
 			grid-template-rows: auto 1fr;
 			align-items: start;
 			min-height: calc(100vh - var(--header-height));
-		}
-		.page.article {
-			grid-template-columns: minmax(400px, 500px) minmax(80px, 98px) minmax(540px, 650px);
 		}
 		main {
 			display: contents;
