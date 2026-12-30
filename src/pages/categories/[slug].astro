@@ -1,6 +1,6 @@
 ---
 import ArticleList from '../../components/ArticleList.astro';
-import Icon from '../../components/Icon.astro';
+import CategoryFigure from '../../components/CategoryFigure.astro';
 import Rail from '../../components/Rail.astro';
 import Page from '../../layouts/Page.astro';
 import { CATEGORIES, CATEGORY_SLUGS } from '../../lib/categories';
@@ -11,21 +11,14 @@ export function getStaticPaths() {
 }
 
 const { slug } = Astro.props;
-const { name, icon, description } = CATEGORIES[slug];
+const { name, icon, figure, description } = CATEGORIES[slug];
 const posts = (await getPosts()).filter((post) => post.data.category === slug);
 ---
 
 <Page title={name} description={description}>
 	<Rail slot="rail" headline={name}>
-		<div slot="lead" class="icon"><Icon name={icon} size={48} /></div>
+		<CategoryFigure slot="lead" figure={figure} icon={icon} />
 		<p>{description}</p>
 	</Rail>
 	<ArticleList posts={posts} current={slug} />
 </Page>
-
-<style>
-	.icon {
-		margin-bottom: 20px;
-		color: var(--primary);
-	}
-</style>

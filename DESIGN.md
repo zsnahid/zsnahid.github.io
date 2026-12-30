@@ -234,7 +234,7 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category page icons, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is Subscribe's hover fill.
+- **Electric Blue (`primary`, #0B4FFF):** Primary buttons, category icons, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is Subscribe's hover fill.
 - **Slate (`on-surface`, #374557):** Headlines, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
@@ -329,7 +329,7 @@ Article cards have sharp corners. These parts keep ordinary round corners:
 | 16px | The search results |
 | Full | The search field, outline buttons, the circular social buttons and portrait |
 
-Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): thin outlines with soft corners, drawn on a 16px grid. Use them at 16px in buttons, 48px as a category page's lead; article rows use 16px too. Brand logos are [Simple Icons](https://simpleicons.org) at 16px.
+Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons): thin outlines with soft corners, drawn on a 16px grid. Use them at 16px in buttons and article rows. Brand logos are [Simple Icons](https://simpleicons.org) at 16px.
 
 ## Motion & Micro-interaction
 
@@ -338,6 +338,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Page transition:** The old page drops 60px and fades out over 800ms, cleared by a soft wipe from top to bottom. The new page fades in over 600ms behind the same wipe. The header doesn't move.
 - **Entry:** Parts rise 20px (images and the 404 numeral 40px) while fading in, on a 300/60 spring that settles in about 1.1s. The left rail goes first: image at 0s, headline at 0.1s (0.2s under a lead image), intro 0.1s later. The content column follows: section heading or category links at 0.65s, first card at 0.75s, then a card every 0.09s.
 - **Article entry:** Title, summary, metadata, rule and text, 0.1s apart, with the article outline at 0.2s.
+- **Category figure:** Plays its tour once after the entry, about ten seconds, then moves only under the pointer. Under `prefers-reduced-motion` it doesn't play, and answers the pointer without moving in between.
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, and articles after the eighth in a list) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
@@ -379,6 +380,10 @@ Home and category pages. Category links in `body-sm` sit on a Sand line, 24px ap
 
 - **Featured article:** The newest one. The category icon and date, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
 - **Article row:** A 16px Blue category icon, the date, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
+
+### Category figure (this blog's addition)
+
+An isometric line drawing that leads the rail of each category page, up to 400px wide on desktop and 340px below that. Outlines are Mist, inner lines are paler tints of it, solids are filled with Paper, and one edge at a time is Blue. The read-out sits at its top right in `caption`. Each has one gesture: the notepad's sheets peel back, the ball climbs the stairs, the blocks land in place, and a book slides off the shelf.
 
 ### Date badge
 

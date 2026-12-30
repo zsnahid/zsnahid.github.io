@@ -13,4 +13,4 @@ Explain in plain words who owns the content here, how others may quote or reuse 
 
 ## Credits
 
-Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their colors and sizes were changed. Brand logos are from [Simple Icons](https://simpleicons.org) and belong to their owners.
+Interface icons are [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their colors and sizes were changed. The line figures on category pages run on [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, used under the [MIT License](/licenses/hairline.txt). Brand logos are from [Simple Icons](https://simpleicons.org) and belong to their owners.

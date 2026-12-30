@@ -59,6 +59,8 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | --- | --- |
 | **Portrait** | The round author picture, or initials |
 | **Lead image** | The large picture at the top of the rail on All articles |
+| **Category figure** | The line drawing above the page headline on category pages: the **notepad** (Notes), **stairs** (Tutorials), **blocks** (Projects) and **bookshelf** (Reading). It plays its **tour** once, then answers the pointer |
+| **Read-out** | The small grey words at the figure's top right, such as "sheet 07", naming what is under the pointer |
 | **Page headline** | The page's largest text, in the headline font |
 | **Intro** | The short grey text under the page headline |
 
@@ -103,7 +105,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, field focus borders | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, field focus borders, the bright edge in a category figure | `--primary` |
 | **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |

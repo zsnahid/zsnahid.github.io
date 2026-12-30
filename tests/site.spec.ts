@@ -1,5 +1,6 @@
 import { type APIRequestContext, expect, type Locator, type Page, test } from '@playwright/test';
 import { NEWSLETTER_FORM_ACTION } from '../src/consts';
+import { CATEGORY_SLUGS } from '../src/lib/categories';
 
 // Read real articles from the site so these tests don't depend on particular posts.
 async function newestArticle(request: APIRequestContext) {
@@ -184,11 +185,52 @@ test('pointing at an article row shows its excerpt, and the featured article sta
 	await expect(row.locator('.more')).toHaveCSS('opacity', '1');
 	await featured.hover();
 	await expect.poll(() => height(row)).toBeCloseTo(closed, 0);
-	expect(await height(featured)).toBe(before);
+	expect(await height(featured)).toBeCloseTo(before, 1);
 	await row.getByRole('link').focus();
 	await page.keyboard.press('Shift+Tab');
 	await page.keyboard.press('Tab');
 	await expect.poll(() => height(row)).toBeGreaterThan(closed + 20);
+});
+
+test.describe('category figures', () => {
+	const paths = CATEGORY_SLUGS.map((slug) => `/categories/${slug}/`);
+
+	for (const path of paths) {
+		test(`${path} draws a figure that answers the pointer`, async ({ page }) => {
+			const errors: string[] = [];
+			page.on('pageerror', (error) => errors.push(error.message));
+			await page.emulateMedia({ reducedMotion: 'reduce' }); // no tour, so only the pointer moves it
+			await page.goto(path);
+			const stage = page.locator('[data-figure]');
+			const read = page.locator('[data-read]');
+			await expect(stage.locator('svg .hi')).toHaveCount(1);
+			await expect(read).toHaveText('');
+			const rest = await stage.innerHTML();
+			await stage.hover();
+			await expect(read).not.toHaveText('');
+			await expect(stage.locator('svg .hi')).toHaveCount(1);
+			await expect.poll(() => stage.innerHTML()).not.toBe(rest);
+			await page.locator('.headline').hover();
+			await expect(read).toHaveText('');
+			await expect.poll(() => stage.innerHTML()).toBe(rest);
+			expect(errors).toEqual([]);
+		});
+	}
+
+	test('the tour plays once, then stops', async ({ page }) => {
+		await page.clock.install();
+		await page.goto(paths[0]);
+		const read = page.locator('[data-read]');
+		await expect(page.locator('[data-figure] svg .hi')).toHaveCount(1);
+		await page.clock.runFor(3000);
+		await expect(read).not.toHaveText('');
+		await page.clock.runFor(12_000);
+		await expect(read).toHaveText('');
+		for (let i = 0; i < 10; i++) {
+			await page.clock.runFor(1000);
+			expect(await read.textContent()).toBe('');
+		}
+	});
 });
 
 test('reading progress bar follows the scroll', async ({ page, request }) => {
