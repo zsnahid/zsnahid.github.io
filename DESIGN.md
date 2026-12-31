@@ -13,7 +13,7 @@ colors:
   on-surface: "#374557"
   on-surface-muted: "#596577"
   outline: "#F0EFE9"
-  divider-vertical: "#59657733"
+  divider-vertical: "#F0EFE9"
 typography:
   display-404:
     fontFamily: Oranienbaum
@@ -232,9 +232,9 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 
 - **Electric Blue (`primary`, #0B4FFF):** Subscribe, the "Featured" label, the one bright edge in a category figure, the current category and article section, next-article titles, links in article text, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, article titles, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
-- **Mist (`on-surface-muted`, #596577):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content. (This blog's choice: the template's Mist is a lighter #748296.)
+- **Mist (`on-surface-muted`, #596577):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. (This blog's choice: the template's Mist is a lighter #748296.)
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
-- **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the date badge's month strip, outline button hover and the active search result. The same value is the `outline` for borders and horizontal rules. (This blog's choice: the template uses a darker #E9E7DD for borders and hover.)
+- **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the date badge's month strip, outline button hover and the active search result. The same value is the `outline` for borders, horizontal rules and the column divider. (This blog's choice: the template uses a darker #E9E7DD for borders and hover, and a grey column divider.)
 
 ### Contrast
 
