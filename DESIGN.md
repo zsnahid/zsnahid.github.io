@@ -10,10 +10,9 @@ colors:
   on-primary: "#FCFCFC"
   surface: "#FAF9F5"
   surface-container: "#F0EFE9"
-  surface-container-high: "#E9E7DD"
   on-surface: "#374557"
-  on-surface-muted: "#748296"
-  outline: "#E9E7DD"
+  on-surface-muted: "#596577"
+  outline: "#F0EFE9"
   divider-vertical: "#59657733"
 typography:
   display-404:
@@ -177,7 +176,7 @@ components:
     padding: 12px 16px
     height: 42px
   button-outline-hover:
-    backgroundColor: "{colors.surface-container-high}"
+    backgroundColor: "{colors.surface-container}"
   card-article:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.outline}"
@@ -222,7 +221,7 @@ Four things carry the identity:
 
 1. **Warm paper, not white.** Everything sits on one off-white background.
 2. **Serif for voice, sans for information.** Oranienbaum speaks; Geist does the work.
-3. **One blue.** It marks actions, icons and article titles.
+3. **One blue.** It marks actions, active states and the way to the next article.
 4. **Thin lines, not shadows.** Structure comes from thin warm borders and generous space.
 
 Color otherwise comes from photography. When a rule is missing, choose the quieter option.
@@ -231,12 +230,11 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
-- **Slate (`on-surface`, #374557):** Headlines, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
-- **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright edge in a category figure, the current category and article section, next-article titles, links in article text, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
+- **Slate (`on-surface`, #374557):** Headlines, article titles, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
+- **Mist (`on-surface-muted`, #596577):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content. (This blog's choice: the template's Mist is a lighter #748296.)
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
-- **Linen (`surface-container`, #F0EFE9):** Search pill, social buttons and the date badge's month strip.
-- **Sand (`surface-container-high`, #E9E7DD):** Outline button hover. The same value is the `outline` for borders and horizontal rules.
+- **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the "Featured" label, the date badge's month strip, outline button hover and the active search result. The same value is the `outline` for borders and horizontal rules. (This blog's choice: the template uses a darker #E9E7DD for borders and hover.)
 
 ### Contrast
 
@@ -246,11 +244,10 @@ The palette is warm neutrals, cool navy-slate text and one saturated accent. The
 | Blue on Paper | 5.6:1 | Pass |
 | White on Blue | 5.7:1 | Pass |
 | White on hover blue | 4.3:1 | Fail |
-| Mist on Paper | 3.7:1 | Fail |
-| Mist on Linen | 3.4:1 | Fail |
-| Mist on Sand | 3.2:1 | Fail |
+| Mist on Paper | 5.6:1 | Pass |
+| Mist on Linen | 5.1:1 | Pass |
 
-**Recommendation:** Mist is used on the site at 12–16px, below AA. This blog darkens Mist to #596577, which passes AA on Paper, Linen and Sand (5.6, 5.1 and 4.8:1).
+Mist is used at 12–16px, where the template's #748296 fails AA (3.7:1 on Paper). That is why this blog darkens it.
 
 ## Typography
 
@@ -300,11 +297,11 @@ The line sits midway in the roughly 200px gap between columns and runs from the 
 
 ## Elevation & Depth
 
-The interface is flat. Cards share the page color and are separated only by 1px Sand lines. Depth comes from tone: Paper, then Linen, then Sand. Filled fields always sit one step darker than whatever is behind them.
+The interface is flat. Cards share the page color and are separated only by 1px Linen lines. Depth comes from tone: Paper, then Linen. Filled fields always sit one step darker than whatever is behind them.
 
 There is one exception:
 
-- **Search results:** Paper, Sand border, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.12)` shadow. The page behind stays as it is.
+- **Search results:** Paper, Linen border, 16px radius, `0 20px 40px rgba(0, 0, 0, 0.12)` shadow. The page behind stays as it is.
 
 ## Shapes
 
@@ -339,7 +336,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Everything after the first section (headings, and articles after the eighth in a list) fades in over 800ms the first time it enters the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline, social and share buttons fill with Sand on a 400ms spring with a slight bounce. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article and article cards have no hover effect of their own.
+- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Outline buttons fill with Linen on a 400ms spring with a slight bounce. The search field and the social and share buttons are already Linen, so their icons and text turn Mist instead. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article and article cards have no hover effect of their own.
 - **Search field:** Widens to the left over 400ms without a bounce, and narrows the same way. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** The search field gains a 1px Blue border over 300ms, and the newsletter form's line turns Blue and 2px thick.
 - **Flourish (this blog's addition):** Once the address in the newsletter form is complete, a Blue pen goes over the line in 1.1s and signs it with a loop. It waits for an ending such as ".com" and a short pause in the typing, and never holds up sending. Under `prefers-reduced-motion` the signed line just appears.
@@ -374,14 +371,14 @@ The date badge, then the text. No image (this blog's choice). The title and exce
 
 ### Article list (this blog's addition)
 
-Home and category pages. Category links in `body-sm` sit on a Sand line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
+Home and category pages. Category links in `body-sm` sit on a Linen line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
 - **Featured article:** The newest one. The category icon and date in Mist, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
 - **Article row:** A 16px category icon and the date, both in Mist, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Empty state (this blog's addition)
 
-Holds the first article's place in a list that has none, in the featured article's columns: the category icon and "No date yet" in Mist, then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration, since the category figure is already beside it. On category pages, a Sand line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
+Holds the first article's place in a list that has none, in the featured article's columns: the category icon and "No date yet" in Mist, then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration, since the category figure is already beside it. On category pages, a Linen line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
 
 ### Category figure (this blog's addition)
 
@@ -394,7 +391,7 @@ A 50×54px outlined tile with the month on a Linen strip and the day below.
 ### Buttons
 
 - **Text:** Blue 500-weight text without a box, turning Slate on hover: Subscribe. (This blog's choice: the template has a solid blue button.)
-- **Outline:** Paper pill with a Sand border and Mist label, for secondary actions.
+- **Outline:** Paper pill with a Linen border and Mist label, for secondary actions.
 - **Social:** 44px Linen circles with Slate icons.
 
 ### Forms
@@ -404,11 +401,11 @@ A 50×54px outlined tile with the month on a Linen strip and the day below.
 
 ### Article
 
-No main picture (this blog's choice). On desktop, the article outline stays in the left rail: "In this article" and a link to each main heading in Mist, along a 2px Sand line. The section being read is Blue and semibold, and its part of the line is Blue. The mark rolls like a notched wheel: it springs from link to link with a slight bounce (420/29) and lights up every section it passes, at most 24 a second. A very long outline scrolls. Articles without main headings have no outline. On the right come the blue title, Mist summary, metadata, rule and text. Share buttons and the next article follow. On tablet and mobile, there is no outline.
+No main picture (this blog's choice). On desktop, the article outline stays in the left rail: "In this article" and a link to each main heading in Mist, along a 2px Linen line. The section being read is Blue and semibold, and its part of the line is Blue. The mark rolls like a notched wheel: it springs from link to link with a slight bounce (420/29) and lights up every section it passes, at most 24 a second. A very long outline scrolls. Articles without main headings have no outline. On the right come the Slate title, Mist summary, metadata, rule and text. Share buttons and the next article follow. On tablet and mobile, there is no outline.
 
 ### Search field
 
-A 110px Linen pill with an icon and the word "Search". Clicking it widens it in place: to 360px on tablet and desktop, and across the header, over the wordmark, on mobile. It then has a Blue border and a close button. Results drop down just below the header at the same width, showing the title, category and description, with the active row in Sand. A click outside, Esc or the close button narrows it again and clears it. (This blog's choice: the template opens a dialog over a darkened page.)
+A 110px Linen pill with an icon and the word "Search". Clicking it widens it in place: to 360px on tablet and desktop, and across the header, over the wordmark, on mobile. It then has a Blue border and a close button. Results drop down just below the header at the same width, showing the title, category and description, with the active row in Linen. A click outside, Esc or the close button narrows it again and clears it. (This blog's choice: the template opens a dialog over a darkened page.)
 
 ### Footer
 
@@ -416,8 +413,8 @@ Ends at the bottom of the window when a page is too short to fill it, and follow
 
 ## Do's and Don'ts
 
-- Do keep Paper as the background, and use Linen or Sand to add tone.
-- Do reserve blue for actions, active states, icons and article titles.
+- Do keep Paper as the background, and use Linen to add tone.
+- Do reserve blue for actions, active states and next-article titles, not for icons or other titles.
 - Do keep the left rail focused on one image, one headline and one action.
 - Do let photography supply any extra color.
 - Don't add shadows, gradients or lift effects to cards.

@@ -82,7 +82,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Article title** | The blue headline |
+| **Article title** | The headline |
 | **Summary** | The grey text under it. The same text is the excerpt on an article card |
 | **Metadata** | Date / category / reading time |
 | **Prose** | The article's own text, including its headings, code blocks and images |
@@ -107,12 +107,11 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Primary buttons, icons, article titles, field focus borders, the bright edge in a category figure | `--primary` |
-| **Slate** | `#374557` | Headlines, card titles, article text, labels | `--slate` |
+| **Electric Blue** | `#0B4FFF` | Subscribe, the current category and section, next-article titles, links in article text, field focus borders, the bright edge in a category figure | `--primary` |
+| **Slate** | `#374557` | Headlines, article titles, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
-| **Linen** | `#F0EFE9` | Email field, search field, social buttons, date badges | `--linen` |
-| **Sand** | `#E9E7DD` | Borders, outline button hover | `--outline`, `--sand` |
+| **Linen** | `#F0EFE9` | Search field, social and share buttons, avatar circle, date badges, borders, outline button hover | `--linen`, `--outline` |
 
 ## Type
 
@@ -169,4 +168,4 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 | --- | --- | --- |
 | "The title" | Blog title, page headline, card title or article title | The exact name |
 | "The buttons" | Primary, outline, social or share buttons | The kind of button |
-| "The grey" | Mist, which is text, or Linen or Sand, which are backgrounds | The color name |
+| "The grey" | Mist, which is text, or Linen, which is for backgrounds and lines | The color name |
