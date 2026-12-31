@@ -155,18 +155,24 @@ test('unconnected newsletter form says nothing was sent', async ({ page }) => {
 	await expect(form.getByRole('status')).toContainText('nothing was sent');
 });
 
-test('the writing line is signed once the address is complete', async ({ page }) => {
+test('the writing line is signed only after subscribing', async ({ page }) => {
+	// Keeps the page open if the form is connected to a service
+	await page.route('**/*', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()));
 	await page.goto('/blog/');
 	const form = page.locator('.newsletter form');
 	const field = form.getByLabel('Email address');
-	await field.fill('test@e');
-	await page.waitForTimeout(500);
-	await expect(form).not.toHaveAttribute('data-complete');
+	const flourish = form.locator('.flourish path');
+	await form.getByRole('button').click();
+	await expect(form).not.toHaveAttribute('data-submitted');
 	await field.fill('test@example.com');
-	await expect(form).toHaveAttribute('data-complete');
-	await expect(page.locator('.newsletter .flourish path')).toHaveCSS('opacity', '1');
-	await field.fill('');
-	await expect(form).not.toHaveAttribute('data-complete');
+	await page.waitForTimeout(500);
+	await expect(flourish).toHaveCSS('opacity', '0');
+	await form.getByRole('button').click();
+	await expect(flourish).toHaveCSS('opacity', '1');
+	await expect(flourish).toHaveCSS('stroke-dashoffset', '0px');
+	await field.fill('test@example.org');
+	await expect(flourish).toHaveCSS('opacity', '0');
+	await expect(form.getByRole('status')).toBeEmpty();
 });
 
 test('category links filter the articles and feature the newest one', async ({ page, request }) => {
