@@ -221,7 +221,7 @@ Four things carry the identity:
 
 1. **Warm paper, not white.** Everything sits on one off-white background.
 2. **Serif for voice, sans for information.** Oranienbaum speaks; Geist does the work.
-3. **One blue.** It marks actions, active states and the way to the next article.
+3. **One blue.** It marks actions, active states, the featured article and the way to the next article.
 4. **Thin lines, not shadows.** Structure comes from thin warm borders and generous space.
 
 Color otherwise comes from photography. When a rule is missing, choose the quieter option.
@@ -230,11 +230,11 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright edge in a category figure, the current category and article section, next-article titles, links in article text, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the "Featured" label, the one bright edge in a category figure, the current category and article section, next-article titles, links in article text, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, article titles, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #596577):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content. (This blog's choice: the template's Mist is a lighter #748296.)
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
-- **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the "Featured" label, the date badge's month strip, outline button hover and the active search result. The same value is the `outline` for borders and horizontal rules. (This blog's choice: the template uses a darker #E9E7DD for borders and hover.)
+- **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the date badge's month strip, outline button hover and the active search result. The same value is the `outline` for borders and horizontal rules. (This blog's choice: the template uses a darker #E9E7DD for borders and hover.)
 
 ### Contrast
 
@@ -373,7 +373,7 @@ The date badge, then the text. No image (this blog's choice). The title and exce
 
 Home and category pages. Category links in `body-sm` sit on a Linen line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
-- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
+- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label ("Featured" in Paper on Blue, then the category in Mist), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
 - **Article row:** A 16px category icon and the date, both in Mist, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Empty state (this blog's addition)
@@ -414,7 +414,7 @@ Ends at the bottom of the window when a page is too short to fill it, and follow
 ## Do's and Don'ts
 
 - Do keep Paper as the background, and use Linen to add tone.
-- Do reserve blue for actions, active states and next-article titles, not for icons or other titles.
+- Do reserve blue for actions, active states, the "Featured" label and next-article titles, not for icons or other titles.
 - Do keep the left rail focused on one image, one headline and one action.
 - Do let photography supply any extra color.
 - Don't add shadows, gradients or lift effects to cards.

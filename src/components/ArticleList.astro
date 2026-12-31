@@ -184,18 +184,20 @@ const tabs = [
 	.label {
 		display: flex;
 		width: fit-content;
-		overflow: hidden;
-		border: 1px solid var(--outline);
-		border-radius: 8px;
 		color: var(--mist);
 		font: 400 12px/26px var(--font-text);
 	}
 	.label span {
 		padding-inline: 10px;
+		border: 1px solid var(--outline);
+		border-left: 0;
+		border-radius: 0 8px 8px 0;
 	}
 	.label span:first-child {
-		background: var(--linen);
-		color: var(--slate);
+		border: 1px solid var(--primary);
+		border-radius: 8px 0 0 8px;
+		background: var(--primary);
+		color: var(--surface);
 	}
 	.featured h3 {
 		margin-top: 12px;

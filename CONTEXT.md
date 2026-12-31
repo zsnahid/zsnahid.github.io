@@ -107,7 +107,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Subscribe, the current category and section, next-article titles, links in article text, field focus borders, the bright edge in a category figure | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Subscribe, the "Featured" label, the current category and section, next-article titles, links in article text, field focus borders, the bright edge in a category figure | `--primary` |
 | **Slate** | `#374557` | Headlines, article titles, card titles, article text, labels | `--slate` |
 | **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
