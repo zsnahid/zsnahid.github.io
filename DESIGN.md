@@ -373,7 +373,7 @@ The date badge, then the text. No image (this blog's choice). The title and exce
 
 Home and category pages. Category links in `body-sm` sit on a Linen line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
-- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label with sharp corners ("Featured" in Paper on Blue, then the category in Mist with a Blue border), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
+- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label in 12px Geist capitals, spaced 0.08em apart, with sharp corners ("Featured" in Paper on Blue, then the category in Mist with a Blue border), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
 - **Article row:** A 16px category icon and the date, both in Mist, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Empty state (this blog's addition)
