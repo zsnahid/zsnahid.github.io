@@ -52,6 +52,12 @@ const { figure, icon } = Astro.props;
 	:global(html:not(.js)) :is(.stage, .read) {
 		display: none;
 	}
+	@media (width < 810px) {
+		:global(html.js) .figure {
+			translate: none;
+			margin-inline: auto;
+		}
+	}
 	@media (width >= 1200px) {
 		.figure {
 			max-width: none;
