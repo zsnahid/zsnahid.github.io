@@ -14,7 +14,7 @@ const posts = await getPosts();
 	<Rail slot="rail" headline="Everything so far, newest first." image={image}>
 		<p>{articleCount(posts.length)} and counting.</p>
 	</Rail>
-	<Section title="All Articles" delay={0.65}>
+	<Section title="All articles" delay={0.65}>
 		{
 			posts.length ? (
 				<div class="articles">
