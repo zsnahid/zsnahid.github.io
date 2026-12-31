@@ -6,8 +6,10 @@ import { Image } from 'astro:assets';
 interface Props {
 	headline: string;
 	image?: ImageMetadata;
+	/** A smaller headline, for pages where the featured article leads. */
+	quiet?: boolean;
 }
-const { headline, image } = Astro.props;
+const { headline, image, quiet } = Astro.props;
 const delay = image ? 0.2 : 0.1;
 ---
 
@@ -25,7 +27,7 @@ const delay = image ? 0.2 : 0.1;
 	)
 }
 {Astro.slots.has('lead') && <div class="enter"><slot name="lead" /></div>}
-<h1 class="headline enter" style={`--delay:${delay}s`} set:html={headline} />
+<h1 class:list={['headline', 'enter', { quiet }]} style={`--delay:${delay}s`} set:html={headline} />
 <div class="text enter" style={`--delay:calc(${delay}s + 0.1s)`}><slot /></div>
 
 <style>
@@ -38,10 +40,17 @@ const delay = image ? 0.2 : 0.1;
 		corner-shape: squircle;
 		object-fit: cover;
 	}
+	.quiet {
+		font: 400 28px/1.2 var(--font-headline);
+		letter-spacing: 0;
+	}
 	.text {
 		margin-top: 16px;
 		color: var(--mist);
 		text-wrap: pretty;
+	}
+	.quiet + .text {
+		margin-top: 12px;
 	}
 	@media (width >= 810px) {
 		.image {

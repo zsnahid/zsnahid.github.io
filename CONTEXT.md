@@ -61,7 +61,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Lead image** | The large picture at the top of the rail on All articles |
 | **Category figure** | The line drawing above the page headline on category pages: the **notepad** (Notes), **stairs** (Tutorials), **gears** (Projects) and **bookshelf** (Reading). It plays its **tour** once, then answers the pointer |
 | **Read-out** | The small grey words at the figure's top right, such as "sheet 07" or "step 3", naming what is under the pointer |
-| **Page headline** | The page's largest text, in the headline font |
+| **Page headline** | The headline in the left rail, in the headline font. Small on Home and category pages, where the featured article leads; the page's largest text elsewhere |
 | **Intro** | The short grey text under the page headline |
 
 ### Lists

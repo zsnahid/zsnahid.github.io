@@ -266,7 +266,7 @@ Mist is used at 12–16px, where the template's #748296 fails AA (3.7:1 on Paper
 
 | Token | Use |
 | --- | --- |
-| `headline-lg` | One page headline or article title (`h1`), and the featured article title |
+| `headline-lg` | The page headline or article title (`h1`), and the featured article title. On Home and category pages, where the featured article leads, the page headline is 28px instead |
 | `headline-md` | Section headings, next-article title, empty state headline |
 | `title-md` | Article card title, "Meanwhile, in other categories" |
 | `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
@@ -275,7 +275,7 @@ Mist is used at 12–16px, where the template's #748296 fails AA (3.7:1 on Paper
 | `body-sm` | Category links, excerpts, bylines, metadata, dates and reading times, search, outline buttons, form messages, the article outline, footer text |
 | `caption` | Tagline, copyright and legal links, the figure's read-out, the search result count |
 
-Desktop values are the default; `md` and `sm` hold tablet and mobile overrides. The page headline is largest on tablet (54px), where it has the full page width, and drops to 48px in the narrow desktop rail.
+Desktop values are the default; `md` and `sm` hold tablet and mobile overrides. On All articles and legal pages, the page headline is largest on tablet (54px), where it has the full page width, and drops to 48px in the narrow desktop rail. On Home and category pages it is 28px at every size, like the newsletter form's headline.
 
 The 404 numeral is an oversized one-off, so `display-404` leaves its size open. It is 200px on desktop, and 40% of the window's width below that, between 180px and 360px.
 

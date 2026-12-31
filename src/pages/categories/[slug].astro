@@ -16,7 +16,7 @@ const posts = (await getPosts()).filter((post) => post.data.category === slug);
 ---
 
 <Page title={name} description={description}>
-	<Rail slot="rail" headline={name}>
+	<Rail slot="rail" quiet headline={name}>
 		<CategoryFigure slot="lead" figure={figure} icon={icon} />
 		<p>{description}</p>
 	</Rail>
