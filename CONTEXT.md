@@ -15,7 +15,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | Address | What it is |
 | --- | --- | --- |
-| **Home** | `/` | Introduction, then the article list with every category |
+| **Home** | `/` | Introduction, then the article list with the ten newest articles from every category |
 | **All articles** | `/blog/` | Every article, newest first |
 | **Category page** | `/categories/notes/` | The article list with one category |
 | **Article page** | `/blog/first-post/` | One article, open for reading |
@@ -35,11 +35,11 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | Name | What it is | File |
 | --- | --- | --- |
 | **Header** | The bar that stays at the top | `Header.astro` |
-| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page | `Rail.astro`; on article pages, `Article.astro` |
+| **Left rail** | On desktop, the left column that stays in place while you scroll. On smaller screens, the top of the page, except on article pages, where it is hidden | `Rail.astro`; on article pages, `ArticleOutline.astro`; on 404, `404.astro` |
 | **Content column** | On desktop, the right column that scrolls | `Page.astro` |
-| **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge | `Page.astro` |
-| **Section** | A section heading with its content, such as "All Articles" | `Section.astro` |
-| **Footer** | Everything from the newsletter form down | `Footer.astro` |
+| **Column divider** | The line between the left rail and the content column: vertical on desktop, from the header to the bottom of the page; horizontal on smaller screens, from edge to edge. Article pages and 404 only have it on desktop | `Page.astro` |
+| **Section** | A section heading with its content, such as "All articles" | `Section.astro` |
+| **Footer** | Everything from the newsletter form down. On 404 it only shows on desktop | `Footer.astro` |
 
 ## Parts
 
@@ -57,10 +57,10 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Portrait** | The round author picture, or initials |
+| **Portrait** | The round author picture, or initials, on Home |
 | **Lead image** | The large picture at the top of the rail on All articles |
 | **Category figure** | The line drawing above the page headline on category pages: the **notepad** (Notes), **stairs** (Tutorials), **gears** (Projects) and **bookshelf** (Reading). It plays its **tour** once, then answers the pointer |
-| **Read-out** | The small grey words at the figure's top right, such as "sheet 07", naming what is under the pointer |
+| **Read-out** | The small grey words at the figure's top right, such as "sheet 07" or "step 3", naming what is under the pointer |
 | **Page headline** | The page's largest text, in the headline font |
 | **Intro** | The short grey text under the page headline |
 
@@ -68,15 +68,15 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Section heading** | The title above a list |
-| **Article card** | One article in a list. Contains the **date badge**, **card title**, **excerpt** and **byline** |
+| **Section heading** | The title above a list, on All articles and 404 |
+| **Article card** | One article in the lists on All articles and 404. Contains the **date badge**, **card title**, **excerpt** and **byline** |
 | **Article list** | On Home and category pages: the category links, the featured article and the article rows (`ArticleList.astro`) |
 | **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
-| **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label** |
-| **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. It **expands** to show the excerpt under the pointer. Article cards are on All articles and 404 |
+| **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label**: "Featured" on blue, joined to the category in a blue border |
+| **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. It **expands** to show the excerpt under the pointer |
 | **Empty state** | What a list shows when it has no articles: "No date yet", a headline, a short note and an RSS button, laid out like the featured article (`EmptyState.astro`). On category pages, up to three article rows follow, under "Meanwhile, in other categories" |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
-| **Joined cards** | How cards sit in a list: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
+| **Joined cards** | How article cards, and the articles in the article list, sit together: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
 
 ### Article page
 
@@ -84,9 +84,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | --- | --- |
 | **Article title** | The headline |
 | **Summary** | The grey text under it. The same text is the excerpt on an article card |
-| **Metadata** | Date / category / reading time |
+| **Metadata** | Date / category / reading time, with an "Updated" line below if the article has one |
 | **Prose** | The article's own text, including its headings, code blocks and images |
-| **Share buttons** | The square buttons under "Share this article" |
+| **Share buttons** | The soft-cornered square buttons under "Share this article": X, LinkedIn, Facebook and copy link |
 | **Article outline** | On desktop, the list of the article's main headings in the left rail. The **current section** is bold and blue, with a blue bar beside it |
 | **Next article** | The link to another article near the end |
 
@@ -98,7 +98,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Flourish** | The loop drawn into the newsletter form's line once the address is complete |
 | **Field** | Any text box |
 | **Text button** | Blue text without a box: Subscribe |
-| **Outline button** | Pill with a thin border: "All articles", "Back home" |
+| **Outline button** | Pill with a thin border: "All articles", "RSS feed", and "Back home", which is filled |
 | **Social buttons** | The round GitHub, X, LinkedIn and RSS buttons |
 
 ## Colors
@@ -107,17 +107,17 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Subscribe, the "Featured" label, the current category and section, next-article titles, links in article text, field focus borders, the bright edge in a category figure | `--primary` |
-| **Slate** | `#374557` | Headlines, article titles, card titles, article text, labels | `--slate` |
-| **Mist** | `#596577` | Excerpts, bylines, other quiet text, link hover | `--mist` |
-| **Paper** | `#FAF9F5` | Page and card background | `--surface` |
-| **Linen** | `#F0EFE9` | Search field, social and share buttons, avatar circle, date badges, borders, outline button hover | `--linen`, `--outline` |
+| **Electric Blue** | `#0B4FFF` | Subscribe, the "Featured" label, the current category and section, next-article titles, links and the quote line in article text, focus borders and outlines, the flourish, the reading progress bar, the bright part of a category figure | `--primary` |
+| **Slate** | `#374557` | Headlines, article titles, card titles, category links, article text, metadata, social and share icons | `--slate` |
+| **Mist** | `#596577` | Intros, summaries, excerpts, bylines, dates and icons in the article list, footer text, other quiet text, link hover | `--mist` |
+| **Paper** | `#FAF9F5` | Page and card background, the text on the "Featured" label | `--surface` |
+| **Linen** | `#F0EFE9` | Search field, social and share buttons, the portrait's circle, date badges, code, borders, the column divider, "Back home", outline button hover | `--linen`, `--outline` |
 
 ## Type
 
 | Name | Font | Used for |
 | --- | --- | --- |
-| **Headline font** | Oranienbaum | Wordmark, page headlines, section headings |
+| **Headline font** | Oranienbaum | Wordmark, page headlines, article titles, section headings, featured and next article titles, the newsletter form's headline, the 404 numeral |
 | **Text font** | Geist | Everything else, including headings inside prose |
 | **Code font** | JetBrains Mono | Code blocks and inline code |
 
@@ -125,8 +125,8 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | What it means here |
 | --- | --- |
-| **Squircle** | A corner that curves more gradually than a round one: images, fields, Subscribe, share buttons. Safari and Firefox show round corners |
-| **Pill** | Fully rounded ends: Search, outline buttons |
+| **Squircle** | A corner that curves more gradually than a round one: images, share buttons. Browsers that can't draw it show round corners |
+| **Pill** | Fully rounded ends: search field, outline buttons |
 | **Circle** | Social buttons, portrait |
 | **Radius** | How large a corner's curve is |
 | **Thin line** | Any other 1px line or border, such as the one under the header or around a card |
@@ -166,6 +166,6 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | If you say | It could mean | Say instead |
 | --- | --- | --- |
-| "The title" | Blog title, page headline, card title or article title | The exact name |
-| "The buttons" | Primary, outline, social or share buttons | The kind of button |
+| "The title" | Wordmark, page headline, card title or article title | The exact name |
+| "The buttons" | Text, outline, social or share buttons | The kind of button |
 | "The grey" | Mist, which is text, or Linen, which is for backgrounds and lines | The color name |
