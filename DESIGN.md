@@ -231,9 +231,9 @@ Color otherwise comes from photography. When a rule is missing, choose the quiet
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Subscribe, category icons, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright edge in a category figure, article titles, next-article titles, field focus borders, and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, card titles, category links, article text, form labels, typed input and social icons. (This blog's choice: the template sets headlines in a darker navy.)
-- **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
+- **Mist (`on-surface-muted`, #748296):** Excerpts, bylines, placeholders, category icons and dates in the article list, footer links, outline button labels and text link hover. At 20% opacity it draws the column divider between the left rail and the content.
 - **Paper (`surface`, #FAF9F5):** Page, header and cards.
 - **Linen (`surface-container`, #F0EFE9):** Search pill, social buttons and the date badge's month strip.
 - **Sand (`surface-container-high`, #E9E7DD):** Outline button hover. The same value is the `outline` for borders and horizontal rules.
@@ -376,12 +376,12 @@ The date badge, then the text. No image (this blog's choice). The title and exce
 
 Home and category pages. Category links in `body-sm` sit on a Sand line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
-- **Featured article:** The newest one. The category icon and date, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
-- **Article row:** A 16px Blue category icon, the date, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
+- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label ("Featured" on Linen, then the category), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
+- **Article row:** A 16px category icon and the date, both in Mist, a 16px medium-weight title and the reading time. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Empty state (this blog's addition)
 
-Holds the first article's place in a list that has none, in the featured article's columns: the category icon and "No date yet", then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration, since the category figure is already beside it. On category pages, a Sand line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
+Holds the first article's place in a list that has none, in the featured article's columns: the category icon and "No date yet" in Mist, then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration, since the category figure is already beside it. On category pages, a Sand line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
 
 ### Category figure (this blog's addition)
 
