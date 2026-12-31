@@ -5,11 +5,10 @@
 	--on-primary: #fcfcfc;
 	--surface: #faf9f5;
 	--linen: #f0efe9;
-	--sand: #e9e7dd;
 	--slate: #374557;
-	/* DESIGN.md's Mist (#748296), darkened to pass WCAG AA on Paper, Linen and Sand. */
+	/* The template's Mist (#748296), darkened to pass WCAG AA on Paper and Linen. */
 	--mist: #596577;
-	--outline: #e9e7dd;
+	--outline: var(--linen);
 	--error: #b3261e;
 
 	--photo-radius: 12px;
@@ -180,7 +179,7 @@ hr {
 	transition: background-color 400ms var(--spring-hover);
 }
 .button-outline:hover {
-	background: var(--sand);
+	background: var(--linen);
 	color: var(--slate);
 }
 

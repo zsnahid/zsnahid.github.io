@@ -187,14 +187,15 @@ import Icon from './Icon.astro';
 		color: var(--slate);
 		font: var(--body-sm);
 		transition:
-			background-color 200ms var(--ease),
+			color 200ms var(--ease),
 			border-color 300ms var(--ease);
 	}
 	.open .field {
 		width: calc(100% - 2 * var(--page-margin));
 	}
-	.search:not(.open) .field:hover {
-		background: var(--sand);
+	.search:not(.open) .field:hover,
+	.search:not(.open) .field:hover input::placeholder {
+		color: var(--mist);
 	}
 	.field:has(input:focus) {
 		border-color: var(--primary);
@@ -292,7 +293,7 @@ import Icon from './Icon.astro';
 		outline-offset: -2px;
 	}
 	.results :global(a:is(:hover, :focus-visible)) {
-		background: var(--sand);
+		background: var(--linen);
 		color: var(--slate);
 	}
 	.results :global(strong) {
@@ -329,7 +330,7 @@ import Icon from './Icon.astro';
 		.field {
 			transition:
 				width 400ms var(--spring-open),
-				background-color 200ms var(--ease),
+				color 200ms var(--ease),
 				border-color 300ms var(--ease);
 		}
 		.panel:has(.status:not(:empty)) {
@@ -340,7 +341,7 @@ import Icon from './Icon.astro';
 		/* Follows .search, which is already animating */
 		.field {
 			transition:
-				background-color 200ms var(--ease),
+				color 200ms var(--ease),
 				border-color 300ms var(--ease);
 		}
 	}
