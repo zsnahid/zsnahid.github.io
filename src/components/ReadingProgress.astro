@@ -45,7 +45,7 @@
 			--progress: 1;
 		}
 	}
-	:global(:is(.end-mark, .drop)) {
+	:global(.end-mark) {
 		width: 9px;
 		height: 9px;
 		border-radius: 50%;
@@ -64,8 +64,12 @@
 	:global(.end-mark.shown) {
 		opacity: 1;
 	}
-	:global(.drop) {
+	:global(.ink) {
 		position: absolute;
 		z-index: 11;
+		width: 1px;
+		height: 1px;
+		overflow: visible;
+		pointer-events: none;
 	}
 </style>

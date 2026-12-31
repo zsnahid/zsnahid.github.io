@@ -270,7 +270,7 @@ test('the first time an article is finished, the bar leaves an end mark, and onl
 			(window as any).drops = 0;
 			new MutationObserver((changes) => {
 				for (const { addedNodes } of changes)
-					for (const node of addedNodes) if ((node as Element).className === 'drop') (window as any).drops++;
+					for (const node of addedNodes) if ((node as Element).matches?.('.ink')) (window as any).drops++;
 			}).observe(document.body, { childList: true });
 		});
 	const drops = () => page.evaluate(() => (window as any).drops);

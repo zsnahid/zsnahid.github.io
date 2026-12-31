@@ -1,7 +1,11 @@
 // The first time a reader finishes, the bar gathers into a drop that falls to the last line of the
 // article and stays there as its end mark, the way magazines close a story. An article that has
 // been read keeps its mark.
+import { drip } from './ink';
 import { lastPart, readBefore } from './reading';
+
+/** How wide the ink pools on the line before it drips, in px */
+const POOL = 30;
 
 const mark = document.createElement('span');
 mark.className = 'end-mark';
@@ -29,37 +33,22 @@ export async function finish(bar: HTMLElement) {
 	bar.style.transformOrigin = `${middle}px 50%`;
 	const whole = getComputedStyle(bar).scale;
 	const gather = bar.animate(
-		{ scale: [whole, `${size / line.width} 1`] },
+		{ scale: [whole, `${POOL / line.width} 1`] },
 		{ duration: 620, easing: 'cubic-bezier(0.7, 0, 0.3, 1)', fill: 'forwards' },
 	);
 	await gather.finished;
 
-	const drop = document.createElement('span');
-	drop.className = 'drop';
 	// Placed on the page rather than the window, so it lands on the mark even while scrolling
-	drop.style.left = `${x + scrollX}px`;
-	drop.style.top = `${mark.getBoundingClientRect().y + scrollY}px`;
-	document.body.append(drop);
-	const from = bar.getBoundingClientRect().y - mark.getBoundingClientRect().y;
+	const target = mark.getBoundingClientRect();
+	const center = target.y + size / 2;
 	bar.style.visibility = 'hidden';
+	const top = bar.getBoundingClientRect().y;
 	gather.cancel();
 	bar.style.transformOrigin = '';
-
-	// It swells and hangs for a moment, then falls faster and faster
-	await drop.animate(
-		[
-			{ translate: `0 ${from - size / 2}px`, scale: '1 0.25', easing: 'ease-out' },
-			{ translate: `0 ${from + 3}px`, scale: '1 1', offset: 0.3, easing: 'cubic-bezier(0.55, 0, 0.9, 0.5)' },
-			{ translate: '0 0', scale: '0.8 1.35' },
-		],
-		{ duration: 850, fill: 'forwards' },
-	).finished;
-	mark.classList.add('shown');
-	drop.remove();
-	mark.animate(
-		{ scale: ['1.5 0.6', '0.92 1.1', '1 1'], offset: [0, 0.45, 1] },
-		{ duration: 360, easing: 'ease-out' },
+	await new Promise<void>((landed) =>
+		drip(middle + scrollX, center + scrollY, center - top, POOL, landed),
 	);
+	mark.classList.add('shown');
 	// The bar draws itself again from the left
 	bar.style.visibility = '';
 	bar.animate({ scale: ['0 1', getComputedStyle(bar).scale] }, { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
