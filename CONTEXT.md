@@ -72,9 +72,9 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Article card** | One article in the lists on All articles and 404. Contains the **date badge**, **card title**, **excerpt** and **byline** |
 | **Article list** | On Home and category pages: the category links, the featured article and the article rows (`ArticleList.astro`) |
 | **Category links** | All, Notes, Tutorials and so on, above the article list. The **current category** is blue with a blue bar under it |
-| **Featured article** | The newest article in the list, shown larger, with an excerpt and the **featured label**: "Featured" on blue, joined to the category in a blue border |
+| **Featured article** | The newest article in the list, shown much larger and over the full width of the column, with an excerpt and a line of **metadata** below. It has no label |
 | **Article row** | Any other article in the list, on one line: **category icon**, date, title and reading time. It **expands** to show the excerpt under the pointer |
-| **Empty state** | What a list shows when it has no articles: "No date yet", a headline, a short note and an RSS button, laid out like the featured article (`EmptyState.astro`). On category pages, up to three article rows follow, under "Meanwhile, in other categories" |
+| **Empty state** | What a list shows when it has no articles: "No date yet", a headline, a short note and an RSS button, laid out in the columns of the article rows (`EmptyState.astro`). On category pages, up to three article rows follow, under "Meanwhile, in other categories" |
 | **Byline** | "Category / 2 min read", at the bottom of an article card |
 | **Joined cards** | How article cards, and the articles in the article list, sit together: no gap, one thin line between neighbors, no border around the group, no padding at the outer sides, sharp corners |
 
@@ -107,10 +107,10 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Subscribe, the "Featured" label, the current category and section, next-article titles, links and the quote line in article text, focus borders and outlines, the flourish, the reading progress bar, the bright part of a category figure | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Subscribe, the current category and section, next-article titles, links and the quote line in article text, focus borders and outlines, the flourish, the reading progress bar, the bright part of a category figure | `--primary` |
 | **Slate** | `#374557` | Headlines, article titles, card titles, category links, article text, metadata, social and share icons | `--slate` |
 | **Mist** | `#596577` | Intros, summaries, excerpts, bylines, dates and icons in the article list, footer text, other quiet text, link hover | `--mist` |
-| **Paper** | `#FAF9F5` | Page and card background, the text on the "Featured" label | `--surface` |
+| **Paper** | `#FAF9F5` | Page and card background | `--surface` |
 | **Linen** | `#F0EFE9` | Search field, social and share buttons, the portrait's circle, date badges, code, borders, the column divider, "Back home", outline button hover | `--linen`, `--outline` |
 
 ## Type

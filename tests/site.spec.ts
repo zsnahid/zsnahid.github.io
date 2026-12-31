@@ -185,7 +185,7 @@ test('category links filter the articles and feature the newest one', async ({ p
 		await expect(page.getByRole('heading', { name: `Nothing in ${name} yet` })).toHaveCount(
 			expected.length ? 0 : 1,
 		);
-		await expect(page.locator('.articles').getByText('Featured', { exact: true })).toHaveCount(
+		await expect(page.locator('.articles > .featured')).toHaveCount(
 			expected.length ? 1 : 0,
 		);
 	}

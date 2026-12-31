@@ -53,21 +53,15 @@ const tabs = [
 			<div class="articles" style={!featured && '--delay:0.83s'}>
 				{featured && (
 					<article class="featured reveal">
-						<div class="date">
-							<Icon name={CATEGORIES[featured.data.category].icon} />
+						<h3>
+							<a href={postUrl(featured)}>{featured.data.title}</a>
+						</h3>
+						<p class="excerpt">{featured.data.description}</p>
+						<p class="meta slashes">
 							<time datetime={featured.data.pubDate.toISOString()}>{shortDate(featured.data.pubDate)}</time>
-						</div>
-						<div class="text">
-							<p class="label">
-								<span>Featured</span>
-								<span>{CATEGORIES[featured.data.category].name}</span>
-							</p>
-							<h3>
-								<a href={postUrl(featured)}>{featured.data.title}</a>
-							</h3>
-							<p class="excerpt">{featured.data.description}</p>
-						</div>
-						<span class="length">{readingTime(featured)}</span>
+							<span>{CATEGORIES[featured.data.category].name}</span>
+							<span>{readingTime(featured)}</span>
+						</p>
 					</article>
 				)}
 				{rows.map((post) => (
@@ -176,32 +170,31 @@ const tabs = [
 		grid-column: 1 / -1;
 		min-width: 0;
 	}
+	/* Set apart by its size alone, over the full width of the column */
 	.featured {
-		row-gap: 16px;
-		padding-block: 23px;
-	}
-	/* Two joined halves with sharp corners */
-	.label {
-		display: flex;
-		width: fit-content;
-		color: var(--mist);
-		font: 400 12px/26px var(--font-text);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-	.label span {
-		/* The last letter's spacing adds to the right side */
-		padding-inline: 10px calc(10px - 0.08em);
-		border: 1px solid var(--primary);
-	}
-	.label span:first-child {
-		background: var(--primary);
-		color: var(--surface);
+		display: block;
+		padding-block: 31px;
 	}
 	.featured h3 {
-		margin-top: 12px;
-		font: var(--headline-md);
+		font: var(--headline-lg);
+		letter-spacing: -0.03em;
 		text-wrap: balance;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+	@media (hover: hover) {
+		.featured:hover h3 a {
+			color: var(--mist);
+		}
+	}
+	/* Room between the text and the focus outline */
+	.featured h3 a::after {
+		inset-inline: -8px;
+	}
+	.meta {
+		margin-top: 20px;
+		color: var(--mist);
+		font: var(--body-sm);
 	}
 	.excerpt {
 		display: -webkit-box;
@@ -211,6 +204,16 @@ const tabs = [
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
+	}
+
+	.featured .excerpt {
+		max-width: 520px;
+		margin-top: 12px;
+		font: var(--body-md);
+		line-height: 1.45;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		text-wrap: pretty;
 	}
 
 	.row h3 {
@@ -268,10 +271,6 @@ const tabs = [
 		.text {
 			grid-row: auto;
 			grid-column: auto;
-		}
-		/* The date and reading time line up with the label */
-		.featured > :is(.date, .length) {
-			line-height: 28px;
 		}
 	}
 </style>

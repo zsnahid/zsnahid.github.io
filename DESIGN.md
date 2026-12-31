@@ -227,7 +227,7 @@ Four things carry the identity:
 
 1. **Warm paper, not white.** Everything sits on one off-white background.
 2. **Serif for voice, sans for information.** Oranienbaum speaks; Geist does the work.
-3. **One blue.** It marks actions, active states, the featured article and the way to the next article.
+3. **One blue.** It marks actions, active states and the way to the next article.
 4. **Thin lines, not shadows.** Structure comes from thin warm borders and generous space.
 
 Any other color comes from photos: the lead image on All articles, and pictures inside articles. When a rule is missing, choose the quieter option.
@@ -236,10 +236,10 @@ Any other color comes from photos: the lead image on All articles, and pictures 
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the "Featured" label, the one bright part of a category figure, the current category and article section, next-article titles, links and the quote line in article text, focus borders and outlines, the newsletter form's flourish, the skip link and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright part of a category figure, the current category and article section, next-article titles, links and the quote line in article text, focus borders and outlines, the newsletter form's flourish, the skip link and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, article titles, card titles, category links, article text and metadata, the tagline, typed input, and social and share icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #596577):** Intros, summaries, excerpts, bylines, placeholders, the category icons, dates and reading times in the article list, footer text and links, the newsletter form's line, the outlines of category figures, outline button labels and text link hover. (This blog's choice: the template's Mist is a lighter #748296.)
-- **Paper (`surface`, #FAF9F5):** Page, header, cards and search results, and the text on the "Featured" label.
+- **Paper (`surface`, #FAF9F5):** Page, header, cards and search results.
 - **Linen (`surface-container`, #F0EFE9):** Search pill, social and share buttons, the avatar's circle, the date badge's month strip, code in articles, the 404 page's button, outline button hover and the active search result. The same value is the `outline` for borders, horizontal rules and the column divider. (This blog's choice: the template uses a darker #E9E7DD for borders and hover, and a grey column divider.)
 - **Error red (`error`, #B3261E):** Form errors only.
 
@@ -266,8 +266,8 @@ Mist is used at 12–16px, where the template's #748296 fails AA (3.7:1 on Paper
 
 | Token | Use |
 | --- | --- |
-| `headline-lg` | One page headline or article title (`h1`) |
-| `headline-md` | Section headings, featured article title, next-article title, empty state headline |
+| `headline-lg` | One page headline or article title (`h1`), and the featured article title |
+| `headline-md` | Section headings, next-article title, empty state headline |
 | `title-md` | Article card title, "Meanwhile, in other categories" |
 | `article-heading` / `article-body` | Long-form reading only. Headings step down by level: 22px for `h2`, 20px for `h3`, 18px below that |
 | `code-block` | Code blocks in articles. Inline code is 85% of the text around it |
@@ -301,7 +301,7 @@ The line sits midway in the gap between columns, which is 198px and shrinks in n
 
 - 8px between title and excerpt, or between a field and its button
 - 16px between a section heading and its first card
-- No space between cards: one line separates neighbours. 24px above and below the content of an article card or the featured article, 20px in an article row, and none at the sides
+- No space between cards: one line separates neighbours. 24px above and below the content of an article card, 32px in the featured article, 20px in an article row, and none at the sides
 - 96px between major sections and above the footer, or 48px on mobile
 
 ## Elevation & Depth
@@ -314,7 +314,7 @@ There is one exception:
 
 ## Shapes
 
-Except on cards and the "Featured" label, corners are soft, and the radius follows the size and role of the element.
+Except on cards, corners are soft, and the radius follows the size and role of the element.
 
 Photos, the skip link and the share buttons use squircle corners (`corner-shape: squircle`). A squircle cuts less off a corner than a circle does, so its radius is larger to look equally soft. Browsers without support get the round radius.
 
@@ -324,7 +324,7 @@ Photos, the skip link and the share buttons use squircle corners (`corner-shape:
 | 18px | 10px | The skip link |
 | 20px | 12px | Photos |
 
-Article cards, article rows and the "Featured" label have sharp corners. These parts keep ordinary round corners:
+Article cards and article rows have sharp corners. These parts keep ordinary round corners:
 
 | Radius | Use |
 | --- | --- |
@@ -348,7 +348,7 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Column divider:** Does not animate.
 - **Header:** Does not animate when a page opens.
 - **Scroll into view:** Articles after the eighth in a list fade in over 800ms the first time they enter the window. Opacity only, and it doesn't repeat.
-- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Links in article text stay Blue and their underline thickens to 2px. Subscribe turns Slate. Outline buttons fill with Linen on a 400ms spring with a slight bounce, and their labels turn Slate. The search field and the social and share buttons are already Linen, so their icons and text turn Mist instead. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article and article cards have no hover effect of their own.
+- **Hover:** Links turn Mist over 200ms, or Slate if they already rest in Mist. Links in article text stay Blue and their underline thickens to 2px. Subscribe turns Slate. Outline buttons fill with Linen on a 400ms spring with a slight bounce, and their labels turn Slate. The search field and the social and share buttons are already Linen, so their icons and text turn Mist instead. Pointing at a date badge swaps the month and day for the year. Article rows open over 400ms, without a bounce, to show the excerpt; so do rows reached with the keyboard. Touch screens keep them closed. The featured article's title turns Mist. Article cards have no hover effect of their own.
 - **Search field:** Widens to the left over 400ms without a bounce, and narrows the same way. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Links and buttons get a 2px Blue outline when reached with the keyboard, around the whole card or row for an article. The search field gains a 1px Blue border over 300ms, and the newsletter form's line turns Blue and 2px thick.
 - **Flourish (this blog's addition):** Once the address in the newsletter form is complete, a Blue pen goes over the line in 1.1s and signs it with a loop. It waits for an ending such as ".com" and a short pause in the typing, and never holds up sending. Under `prefers-reduced-motion` the signed line just appears.
@@ -360,7 +360,7 @@ Under `prefers-reduced-motion`, in print and without JavaScript, content is simp
 
 - **Tone:** Friendly, direct and lightly playful, in the first person. "Hey! I'm … I write things down here." and "My latest articles aren't missing" set the level. Avoid corporate phrasing.
 - **Headlines:** Short and conversational: "Everything so far, newest first." Category and legal pages just use their name.
-- **Capitalization:** Sentence case for page headlines, descriptions, buttons, links and section headings. Title Case for article titles only. The "Featured" label is in capitals.
+- **Capitalization:** Sentence case for page headlines, descriptions, buttons, links and section headings. Title Case for article titles only.
 - **Terminology:** Posts are "articles" in headings and counts ("8 articles").
 - **Actions:** One to three plain words: "Subscribe", "All articles", "Back home".
 - **Reassurance:** Put a brief note with sign-up forms: "You can unsubscribe at any time."
@@ -385,12 +385,12 @@ Used on All articles and the 404 page. The date badge, then the text. No image (
 
 Home and category pages. Home shows the ten newest articles, with an "All articles" outline button below when there are more; category pages show all of theirs. Category links in `body-sm` sit on a Linen line, 24px apart (16px on mobile); the current one is Blue with a 2px Blue bar over the line. The articles below are joined like cards, newest first:
 
-- **Featured article:** The newest one. The category icon and date in Mist, then a two-part label in 12px Geist capitals, spaced 0.08em apart, with sharp corners ("Featured" in Paper on Blue, then the category in Mist with a Blue border), the title in `headline-md` and a two-line excerpt, with the reading time at the far right. On mobile the text goes below the date and reading time.
+- **Featured article:** The newest one, set apart by size alone. Over the full width of the column: the title in `headline-lg`, up to three lines of excerpt in `body-md`, then the date, category and reading time in Mist, separated by pale slashes. It has no label.
 - **Article row:** A 16px category icon and the date, both in Mist, a 16px medium-weight title and the reading time. Pointing at the row opens it to show a two-line excerpt. Dates take 150px, so titles line up. On mobile the title goes below the date and reading time.
 
 ### Empty state (this blog's addition)
 
-Holds the first article's place in a list that has none, on Home, All articles and category pages, in the featured article's columns: the category icon and "No date yet" in Mist, then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration. On category pages, a Linen line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
+Holds the first article's place in a list that has none, on Home, All articles and category pages, in the article rows' columns: the category icon and "No date yet" in Mist, then a `headline-md` headline, a `body-sm` note in Mist and an outline button to the RSS feed. It has no illustration. On category pages, a Linen line, a `title-md` heading and up to three article rows from the other categories follow, so the page still leads somewhere.
 
 ### Category figure (this blog's addition)
 
