@@ -260,6 +260,45 @@ test('reading progress bar follows the scroll', async ({ page, request }) => {
 	await expect.poll(width).toBeGreaterThan(1400);
 });
 
+test('the first time an article is finished, the bar leaves an end mark, and only then', async ({ page, request }) => {
+	await page.goto((await newestArticle(request)).url);
+	const mark = page.locator('.prose .end-mark');
+	const toEnd = () => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	// Counts the falling drops, which are gone again within a second
+	const countDrops = () =>
+		page.evaluate(() => {
+			(window as any).drops = 0;
+			new MutationObserver((changes) => {
+				for (const { addedNodes } of changes)
+					for (const node of addedNodes) if ((node as Element).className === 'drop') (window as any).drops++;
+			}).observe(document.body, { childList: true });
+		});
+	const drops = () => page.evaluate(() => (window as any).drops);
+
+	// Stop where the text ends, so that the last line is in the window
+	await countDrops();
+	await expect(mark).toHaveCSS('opacity', '0');
+	await page.evaluate(() => {
+		const track = document.querySelector<HTMLElement>('.track')!;
+		scrollTo(0, Math.ceil(parseFloat(track.style.getPropertyValue('--read-end'))));
+	});
+	await expect(mark).toHaveCSS('opacity', '1');
+	expect(await drops()).toBe(1);
+
+	await page.evaluate(() => scrollTo(0, 0));
+	await toEnd();
+	await page.waitForTimeout(1500);
+	expect(await drops()).toBe(1);
+
+	await page.reload();
+	await countDrops();
+	await expect(mark).toHaveCSS('opacity', '1');
+	await page.evaluate(() => scrollTo(0, 0));
+	await toEnd();
+	await page.waitForTimeout(1500);
+	expect(await drops()).toBe(0);
+});
+
 test('article outline links to each main heading and marks the current one', async ({ page, request }) => {
 	const articles: { url: string }[] = await (await request.get('/search.json')).json();
 	for (const { url } of articles) {

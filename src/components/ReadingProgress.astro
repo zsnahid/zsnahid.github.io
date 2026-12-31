@@ -1,0 +1,71 @@
+---
+/** The thin blue line under the header on article pages. The first time a reader finishes, it drips an end mark onto the last line. */
+---
+
+<div class="track" aria-hidden="true">
+	<div class="progress" data-progress></div>
+</div>
+
+<script>
+	import { finish } from '../scripts/finish';
+	import { watchReading } from '../scripts/reading';
+
+	const bar = document.querySelector<HTMLElement>('[data-progress]');
+	if (bar) watchReading(bar, () => finish(bar));
+</script>
+
+<style>
+	.progress {
+		position: absolute;
+		inset: auto 0 -1px;
+		height: 2px;
+		background: var(--primary);
+		transform-origin: 0 50%;
+		scale: var(--progress, 0) 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.progress {
+			transition: scale 300ms ease-out;
+		}
+		@supports (animation-timeline: scroll()) {
+			/* The scroll position drives --progress on the track; the bar trails slightly behind it. */
+			.track {
+				animation: progress auto linear both;
+			}
+			/* Kept in its own rule: the minifier merges it into the shorthand above, which browsers reject.
+			   reading.ts sets --read-end to where the article's text ends. */
+			div.track {
+				animation-timeline: scroll(root);
+				animation-range: 0px var(--read-end, 100%);
+			}
+		}
+	}
+	@keyframes progress {
+		to {
+			--progress: 1;
+		}
+	}
+	:global(:is(.end-mark, .drop)) {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--primary);
+		pointer-events: none;
+	}
+	:global(.end-mark) {
+		display: inline-block;
+		margin-left: 8px;
+		transform-origin: 50% 100%;
+		opacity: 0;
+	}
+	:global(.end-line > .end-mark) {
+		margin-left: 0;
+	}
+	:global(.end-mark.shown) {
+		opacity: 1;
+	}
+	:global(.drop) {
+		position: absolute;
+		z-index: 11;
+	}
+</style>

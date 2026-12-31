@@ -236,7 +236,7 @@ Any other color comes from photos: the lead image on All articles, and pictures 
 
 The palette is warm neutrals, cool navy-slate text and one saturated accent. The site has a single light theme.
 
-- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright part of a category figure, the current category and article section, next-article titles, links and the quote line in article text, focus borders and outlines, the newsletter form's flourish, the skip link and the reading progress bar. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
+- **Electric Blue (`primary`, #0B4FFF):** Subscribe, the one bright part of a category figure, the current category and article section, next-article titles, links and the quote line in article text, focus borders and outlines, the newsletter form's flourish, the skip link, the reading progress bar and the end mark. `primary-hover` (#336DFF) is the template's hover fill for blue buttons, which this blog doesn't use at the moment.
 - **Slate (`on-surface`, #374557):** Headlines, article titles, card titles, category links, article text and metadata, the tagline, typed input, and social and share icons. (This blog's choice: the template sets headlines in a darker navy.)
 - **Mist (`on-surface-muted`, #596577):** Intros, summaries, excerpts, bylines, placeholders, the category icons, dates and reading times in the article list, footer text and links, the newsletter form's line, the outlines of category figures, outline button labels and text link hover. (This blog's choice: the template's Mist is a lighter #748296.)
 - **Paper (`surface`, #FAF9F5):** Page, header, cards and search results.
@@ -352,7 +352,8 @@ Motion is quiet and brief: parts rise a short way into place as they fade in, on
 - **Search field:** Widens to the left over 400ms without a bounce, and narrows the same way. Results fade in over 200ms, and their height eases to fit new ones.
 - **Focus:** Links and buttons get a 2px Blue outline when reached with the keyboard, around the whole card or row for an article. The search field gains a 1px Blue border over 300ms, and the newsletter form's line turns Blue and 2px thick.
 - **Flourish (this blog's addition):** Once the address in the newsletter form is complete, a Blue pen goes over the line in 1.1s and signs it with a loop. It waits for an ending such as ".com" and a short pause in the typing, and never holds up sending. Under `prefers-reduced-motion` the signed line just appears.
-- **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it.
+- **Reading progress:** On articles, a thin blue line along the header's lower edge tracks scroll position, trailing slightly behind it. It is full once the end of the text is well in view, before the footnotes, share buttons and footer.
+- **End mark (this blog's addition):** The first time a reader gets to the end of an article, the reading progress bar gathers into a drop above the last line (620ms), hangs a moment, falls (850ms) and lands after the last word as a 9px Blue dot. The bar then draws itself again from the left. It happens once per article in each browser; from then on the mark is simply there. After a list, table or code block the mark has a line of its own. Under `prefers-reduced-motion` it appears without the fall.
 
 Under `prefers-reduced-motion`, in print and without JavaScript, content is simply visible. The reading progress bar is also left out under `prefers-reduced-motion`. Browsers without cross-document view transitions (Firefox) load the next page directly, then play the entry.
 

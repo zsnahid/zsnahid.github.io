@@ -1,5 +1,6 @@
 ---
 import { SITE_TAGLINE, SITE_TITLE } from '../consts';
+import ReadingProgress from './ReadingProgress.astro';
 import SearchField from './SearchField.astro';
 import Wordmark from './Wordmark.astro';
 
@@ -15,25 +16,8 @@ const { progress = false } = Astro.props;
 		<span class="tagline">{SITE_TAGLINE}</span>
 		<SearchField />
 	</div>
-	{progress && <div class="track"><div class="progress" data-progress /></div>}
+	{progress && <ReadingProgress />}
 </header>
-
-<script>
-	// Browsers without scroll-driven animations
-	const bar = document.querySelector<HTMLElement>('[data-progress]');
-	if (
-		bar &&
-		!CSS.supports('animation-timeline', 'scroll()') &&
-		!matchMedia('(prefers-reduced-motion: reduce)').matches
-	) {
-		const update = () => {
-			const max = document.documentElement.scrollHeight - innerHeight;
-			bar.style.setProperty('--progress', String(max > 0 ? Math.min(1, scrollY / max) : 0));
-		};
-		addEventListener('scroll', update, { passive: true });
-		update();
-	}
-</script>
 
 <style>
 	header {
@@ -84,34 +68,6 @@ const { progress = false } = Astro.props;
 			content: '/' / '';
 			margin-right: 10px;
 			color: var(--mist);
-		}
-	}
-	.progress {
-		position: absolute;
-		inset: auto 0 -1px;
-		height: 2px;
-		background: var(--primary);
-		transform-origin: 0 50%;
-		scale: var(--progress, 0) 1;
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.progress {
-			transition: scale 300ms ease-out;
-		}
-		@supports (animation-timeline: scroll()) {
-			/* The scroll position drives --progress on the track; the bar trails slightly behind it. */
-			.track {
-				animation: progress auto linear both;
-			}
-			/* Kept in its own rule: the minifier merges it into the shorthand above, which browsers reject. */
-			header .track {
-				animation-timeline: scroll(root);
-			}
-		}
-	}
-	@keyframes progress {
-		to {
-			--progress: 1;
 		}
 	}
 </style>

@@ -51,7 +51,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Tagline** | "/ Personal Blog" beside the wordmark; hidden on mobile |
 | **Search field** | The pill in the header. Clicking it makes it wider, ready for typing |
 | **Search results** | The box of matching articles that drops down below the search field |
-| **Reading progress bar** | The thin blue line under the header on article pages |
+| **Reading progress bar** | The thin blue line under the header on article pages. Full where the article's text ends |
 
 ### Left rail
 
@@ -86,6 +86,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 | **Summary** | The grey text under it. The same text is the excerpt on an article card |
 | **Metadata** | Date / category / reading time, with an "Updated" line below if the article has one |
 | **Prose** | The article's own text, including its headings, code blocks and images |
+| **End mark** | The blue dot after the article's last word. The reading progress bar drips it there the first time a reader reaches the end, and it stays for later visits |
 | **Share buttons** | The soft-cornered square buttons under "Share this article": X, LinkedIn, Facebook and copy link |
 | **Article outline** | On desktop, the list of the article's main headings in the left rail. The **current section** is bold and blue, with a blue bar beside it |
 | **Next article** | The link to another article near the end |
@@ -107,7 +108,7 @@ Say the name, not the hex. Each is a variable in `src/styles/global.css`.
 
 | Name | Color | Used for | Variable |
 | --- | --- | --- | --- |
-| **Electric Blue** | `#0B4FFF` | Subscribe, the current category and section, next-article titles, links and the quote line in article text, focus borders and outlines, the flourish, the reading progress bar, the bright part of a category figure | `--primary` |
+| **Electric Blue** | `#0B4FFF` | Subscribe, the current category and section, next-article titles, links and the quote line in article text, focus borders and outlines, the flourish, the reading progress bar, the end mark, the bright part of a category figure | `--primary` |
 | **Slate** | `#374557` | Headlines, article titles, card titles, category links, article text, metadata, social and share icons | `--slate` |
 | **Mist** | `#596577` | Intros, summaries, excerpts, bylines, dates and icons in the article list, footer text, other quiet text, link hover | `--mist` |
 | **Paper** | `#FAF9F5` | Page and card background | `--surface` |
