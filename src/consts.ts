@@ -27,3 +27,6 @@ export const SOCIAL_LINKS: { label: string; icon: IconName; href: string }[] = [
  * service. While empty, the form tells visitors nothing was sent.
  */
 export const NEWSLETTER_FORM_ACTION = '';
+
+/** Set to true to show the newsletter form in the footer. */
+export const SHOW_NEWSLETTER_FORM: boolean = false;

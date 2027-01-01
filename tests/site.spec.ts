@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Locator, type Page, test } from '@playwright/test';
-import { NEWSLETTER_FORM_ACTION } from '../src/consts';
+import { NEWSLETTER_FORM_ACTION, SHOW_NEWSLETTER_FORM } from '../src/consts';
 import { CATEGORY_SLUGS } from '../src/lib/categories';
 
 // Read real articles from the site so these tests don't depend on particular posts.
@@ -134,6 +134,7 @@ test.describe('search', () => {
 });
 
 test('newsletter form explains a missing email, then clears the error', async ({ page }) => {
+	test.skip(!SHOW_NEWSLETTER_FORM, 'The form is hidden');
 	await page.goto('/blog/');
 	const form = page.locator('.newsletter form');
 	const errors = form.locator('.field-error:visible');
@@ -147,6 +148,7 @@ test('newsletter form explains a missing email, then clears the error', async ({
 });
 
 test('unconnected newsletter form says nothing was sent', async ({ page }) => {
+	test.skip(!SHOW_NEWSLETTER_FORM, 'The form is hidden');
 	test.skip(NEWSLETTER_FORM_ACTION !== '', 'The form is connected to a service');
 	await page.goto('/blog/');
 	const form = page.locator('.newsletter form');
@@ -156,6 +158,7 @@ test('unconnected newsletter form says nothing was sent', async ({ page }) => {
 });
 
 test('the writing line is signed only after subscribing', async ({ page }) => {
+	test.skip(!SHOW_NEWSLETTER_FORM, 'The form is hidden');
 	// Keeps the page open if the form is connected to a service
 	await page.route('**/*', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()));
 	await page.goto('/blog/');

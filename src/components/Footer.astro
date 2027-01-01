@@ -1,4 +1,5 @@
 ---
+import { SHOW_NEWSLETTER_FORM } from '../consts';
 import NewsletterForm from './NewsletterForm.astro';
 import SocialLinks from './SocialLinks.astro';
 
@@ -9,7 +10,7 @@ const links = [
 ---
 
 <footer>
-	<div class="signup"><NewsletterForm /></div>
+	{SHOW_NEWSLETTER_FORM && <div class="signup"><NewsletterForm /></div>}
 	<div class="main">
 		<div>
 			<p>Find me here</p>

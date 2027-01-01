@@ -95,7 +95,7 @@ Name the **page**, the **part**, the **screen size** if it matters, and the **ch
 
 | Name | What it is |
 | --- | --- |
-| **Newsletter form** | The small headline at the top of the footer, with a line to write an email address on and Subscribe as blue text at its end |
+| **Newsletter form** | The small headline at the top of the footer, with a line to write an email address on and Subscribe as blue text at its end. Hidden for now by `SHOW_NEWSLETTER_FORM` in `src/consts.ts` |
 | **Flourish** | The loop drawn into the newsletter form's line after clicking Subscribe with a valid address |
 | **Field** | Any text box |
 | **Text button** | Blue text without a box: Subscribe |
